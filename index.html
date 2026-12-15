@@ -78,6 +78,8 @@ h2{font-size:36px;line-height:1.25;letter-spacing:-.3px;margin:6px 0 10px}
 .featured{display:grid;grid-template-columns:1.25fr 1fr;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;cursor:pointer;margin-bottom:26px;transition:box-shadow .2s}
 .featured:hover{box-shadow:0 20px 50px rgba(20,26,38,.1)}
 .featured .pic{background:#eef0fb;padding:26px}
+.featured.flip{grid-template-columns:1fr 1.25fr}
+.featured.flip .pic{order:2;background:#fdf1ea}
 .featured .pic img{border-radius:12px;box-shadow:0 12px 30px rgba(20,26,38,.12)}
 .featured .txt{padding:36px 38px;display:flex;flex-direction:column}
 .featured h3{font-size:27px;line-height:1.35;margin:10px 0 12px}
@@ -151,7 +153,8 @@ footer{text-align:center;color:var(--muted);font-size:13.5px;padding:0 0 40px}
   .metrics .grid{grid-template-columns:repeat(2,1fr)}
   .metric:nth-child(2){border-right:0}
   .metric:nth-child(-n+2){border-bottom:1px solid var(--line)}
-  .featured{grid-template-columns:1fr}
+  .featured,.featured.flip{grid-template-columns:1fr}
+  .featured.flip .pic{order:0}
   .featured .txt{padding:24px}
   .cards{grid-template-columns:repeat(2,1fr)}
   .about{grid-template-columns:1fr;gap:28px}
@@ -300,6 +303,16 @@ const P = [
        p:'Branch staff reported around 270 Odoo issues a month to the IT LINE group, mostly repeats such as wrong dates, VAT mismatches and cancellation requests, each fixed by hand.',
        b:'An in-Odoo assistant with topics designed from real cases. AI classifies the request, then code checks the rules (period locks, payments, deliveries) before acting. Choices are written in plain language with old → new values; anything it cannot fix is escalated to the IT LINE group.',
        r:'Monthly cases dropped from ~270 to ~75 (−72%), and date-fix requests fell from 13% to 3% of all cases.'}},
+ { id:'receipt', cat:['AI','ERP'], tools:['Odoo 14','Python','Gemini 2.5 Flash'], featured:true,
+   stat:{n:'9', th:'จุดตรวจอัตโนมัติในทุกใบ Advance Clear ก่อนกดยืนยันได้', en:'automatic checks on every Advance Clear before it can be posted'},
+   th:{t:'AI ตรวจใบเสร็จในใบเคลียร์เงินทดรอง (Advance Clear)', s:'กดปุ่มเดียว AI อ่านใบเสร็จทุกรูปที่แนบ แยกประเภทเอกสาร แล้วเทียบกับรายการในระบบ 9 ข้อ',
+       p:'พนักงานเคลียร์เงินทดรองด้วยใบเสร็จหลายใบต่อเอกสาร ปนกับสลิปโอน บิลเงินสดลายมือ และใบฝากเงิน ฝ่ายบัญชีต้องเปิดรูปทีละใบตรวจยอด VAT ชื่อบริษัท และเลขที่ใบกำกับเอง',
+       b:'ปุ่ม "ตรวจสอบด้วย AI" ส่งรูปทั้งหมดให้ Gemini แยกเอกสาร 5 ประเภท อ่านใบเสร็จหลายใบในรูปเดียวโดยไม่นับซ้ำ และตรวจบิลลายมือด้วยจำนวน × ราคา กันอ่านเลขผิด จากนั้นโค้ดเทียบกับรายการ 9 ข้อ ได้แก่ ยอดเงิน, VAT, ชื่อ/เลขผู้เสียภาษีบริษัท, เลขที่/วันที่/ร้านค้า, Analytic Account, บิลเงินสด, ที่อยู่ค่าสาธารณูปโภคตรงสาขา และสลิปโอน ข้อที่ไม่ผ่านจะบอกเหตุผลและวิธีแก้เป็นภาษาคน',
+       r:'ใบที่มีใบเสร็จต้องผ่าน AI ก่อนจึงยืนยันได้ ใช้งานจริงครบทั้ง 5 บริษัท และเอกสารราว 30 ไฟล์ตรวจเสร็จในประมาณ 2–3 นาที'},
+   en:{t:'AI receipt checks for expense clearing (Advance Clear)', s:'One click: AI reads every attached receipt, sorts the documents and checks them against the entries on 9 points.',
+       p:'Staff cleared cash advances with many receipts per document, mixed with transfer slips, handwritten cash bills and deposit slips. Accounting opened each image to check amounts, VAT, company name and invoice numbers by hand.',
+       b:'A "Verify with AI" button sends all images to Gemini, which sorts them into 5 document types, reads several receipts in one photo without double-counting, and checks handwritten bills via quantity × price to avoid misreads. Code then checks 9 points: amount, VAT, company name/tax ID, number/date/vendor, analytic account, cash bills, utility address vs branch, and transfer slips. Every failed point comes with a plain-language reason and fix.',
+       r:'Documents with receipts must pass the AI check before posting. Live in all 5 companies; about 30 files are checked in roughly 2–3 minutes.'}},
  { id:'cases', cat:['Data','AI'], tools:['Python','Data Analysis','LLM'],
    th:{t:'วิเคราะห์แชทแจ้งปัญหา IT 22,938 ข้อความ', s:'แปลงแชทกลุ่ม LINE เป็นข้อมูลเคส เพื่อเลือกว่าควรพัฒนาอะไรก่อน',
        p:'ไม่รู้ชัดว่าปัญหาไหนกินเวลา IT มากที่สุด เพราะข้อมูลอยู่ในแชทกลุ่ม LINE ที่ยาวเป็นปี',
@@ -380,10 +393,10 @@ const catHtml = p => p.cat.map(c => `<span class="${c}">${c === 'Data' ? (L()===
 let filter = 'all';
 
 function render(){
-  const f = P.find(p => p.featured), lang = L();
-  const showF = filter === 'all' || f.cat.includes(filter);
-  document.getElementById('featured').innerHTML = !showF ? '' : `
-    <article class="featured" data-id="${f.id}" tabindex="0">
+  const lang = L();
+  document.getElementById('featured').innerHTML = P.filter(p => p.featured).map((f, i) =>
+    (filter === 'all' || f.cat.includes(filter)) ? `
+    <article class="featured ${i % 2 ? 'flip' : ''}" data-id="${f.id}" tabindex="0">
       <div class="pic"><img src="images/${f.id}.png" alt="${esc(f[lang].t)}"></div>
       <div class="txt">
         <div class="cat">${catHtml(f)}<span>${lang==='th'?'ผลงานเด่น':'Featured'}</span></div>
@@ -392,7 +405,7 @@ function render(){
         <div class="result"><b>${f.stat.n}</b><span>${esc(f.stat[lang])}</span></div>
         <div class="more">${lang==='th'?'ดูรายละเอียด →':'Read the case study →'}</div>
       </div>
-    </article>`;
+    </article>` : '').join('');
   document.getElementById('cards').innerHTML = P.filter(p => !p.featured).map(p => `
     <article class="card ${filter==='all'||p.cat.includes(filter)?'':'hide'}" data-id="${p.id}" tabindex="0">
       <div class="pic"><img src="images/${p.id}.png" alt="${esc(p[lang].t)}" loading="lazy"></div>
