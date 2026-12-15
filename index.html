@@ -112,8 +112,12 @@ h2{font-size:36px;line-height:1.25;letter-spacing:-.3px;margin:6px 0 10px}
 /* modal */
 dialog{margin:auto;border:0;border-radius:22px;padding:0;max-width:960px;width:calc(100% - 32px);max-height:calc(100vh - 40px);box-shadow:0 30px 80px rgba(0,0,0,.35)}
 dialog::backdrop{background:rgba(20,26,38,.55);backdrop-filter:blur(3px)}
-.m-pic{background:#eef0f6;padding:24px 24px 0}
-.m-pic img{border-radius:12px 12px 0 0;box-shadow:0 -4px 24px rgba(20,26,38,.08)}
+.m-pic{padding:0;background:#eef0f6}
+.m-pic img{width:100%}
+.thumbs{display:flex;gap:10px;padding:14px 34px 0;flex-wrap:wrap}
+.thumbs button{border:2px solid transparent;border-radius:10px;padding:0;overflow:hidden;cursor:pointer;width:120px;background:none;opacity:.6}
+.thumbs button.on{border-color:var(--accent);opacity:1}
+.thumbs img{display:block;width:100%}
 .m-body{padding:28px 34px 34px}
 .m-body h3{font-size:28px;line-height:1.3;margin:8px 0 18px}
 .m-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -200,9 +204,9 @@ footer{text-align:center;color:var(--muted);font-size:13.5px;padding:0 0 40px}
       </div>
     </div>
     <div class="collage" aria-hidden="true">
-      <img class="c1" src="images/ai-it.png" alt="">
-      <img class="c2" src="images/slip.png" alt="">
-      <img class="c3" src="images/cases.png" alt="">
+      <img class="c1" src="images/real-bills.png" alt="">
+      <img class="c2" src="images/real-receipt.png" alt="">
+      <img class="c3" src="images/real-ai-it-line.png" alt="">
     </div>
   </div>
 </header>
@@ -221,8 +225,8 @@ footer{text-align:center;color:var(--muted);font-size:13.5px;padding:0 0 40px}
     <div class="kicker"><span class="th">ผลงาน</span><span class="en">Selected work</span></div>
     <h2 class="th">งานที่ใช้งานจริงในองค์กร</h2>
     <h2 class="en">Projects in production</h2>
-    <p class="lead th">คลิกที่ผลงานเพื่อดูปัญหา สิ่งที่ทำ และผลลัพธ์ · ภาพเป็นภาพจำลองหน้าจอที่ใช้ข้อมูลสมมติ เพื่อไม่เปิดเผยข้อมูลบริษัท</p>
-    <p class="lead en">Click a project for the problem, what I built and the result. Screens are recreated with sample data to protect company information.</p>
+    <p class="lead th">คลิกที่ผลงานเพื่อดูปัญหา สิ่งที่ทำ ผลลัพธ์ และภาพเพิ่มเติม · ภาพหน้าจอจริงเบลอชื่อบุคคลแล้ว ส่วนภาพจำลองใช้ข้อมูลสมมติ</p>
+    <p class="lead en">Click a project for the problem, what I built, the result and more screens. Real screenshots have personal data blurred; recreated screens use sample data.</p>
 
     <div class="filters" id="filters">
       <button class="on" data-f="all"><span class="th">ทั้งหมด</span><span class="en">All</span></button>
@@ -277,6 +281,7 @@ footer{text-align:center;color:var(--muted);font-size:13.5px;padding:0 0 40px}
 <dialog id="modal">
   <button class="close" id="closeBtn" aria-label="close">✕</button>
   <div class="m-pic"><img id="mImg" src="" alt=""></div>
+  <div class="thumbs" id="mThumbs"></div>
   <div class="m-body">
     <div class="cat" id="mCat"></div>
     <h3 id="mTitle"></h3>
@@ -286,14 +291,14 @@ footer{text-align:center;color:var(--muted);font-size:13.5px;padding:0 0 40px}
       <div><h4 class="th">ผลลัพธ์</h4><h4 class="en">THE RESULT</h4><p id="mRes"></p></div>
     </div>
     <div class="tools" id="mTools"></div>
-    <p class="disclaim th">ภาพเป็นภาพจำลองหน้าจอที่ใช้ข้อมูลสมมติ</p>
-    <p class="disclaim en">Screens recreated with sample data.</p>
+    <p class="disclaim th">ภาพหน้าจอจริงเบลอชื่อบุคคลและเลขบัญชีแล้ว · ภาพที่ไม่ได้ระบุว่าจริงเป็นภาพจำลองที่ใช้ข้อมูลสมมติ</p>
+    <p class="disclaim en">Real screenshots have names and account numbers blurred; other screens are recreated with sample data.</p>
   </div>
 </dialog>
 
 <script>
 const P = [
- { id:'ai-it', cat:['AI','ERP'], tools:['Odoo 14','Python','Gemini API','LINE Messaging API'], featured:true,
+ { id:'ai-it', imgs:['real-ai-it.png','real-ai-it-line.png','ai-it.png'], cat:['AI','ERP'], tools:['Odoo 14','Python','Gemini API','LINE Messaging API'], featured:true,
    stat:{n:'270 → 75', th:'เคสแจ้งปัญหา IT เฉลี่ยต่อเดือน ก่อน → หลังเปิดใช้', en:'average IT cases per month, before → after launch'},
    th:{t:'ผู้ช่วย AI แก้ปัญหาใน Odoo (AI-IT)', s:'ผู้ใช้ทุกสาขาเลือกหัวข้อหรือพิมพ์ปัญหา แล้วบอทตรวจเอกสารและแก้ให้เองตามกฎบัญชี',
        p:'พนักงานสาขาแจ้งปัญหา Odoo เข้ากลุ่ม LINE ของ IT เฉลี่ยเดือนละประมาณ 270 เคส ส่วนใหญ่เป็นเรื่องซ้ำ ๆ เช่น แก้วันที่ ยอด VAT ไม่ตรง หรือขอยกเลิกเอกสาร ทำให้ IT ต้องแก้มือทีละเคส',
@@ -303,7 +308,7 @@ const P = [
        p:'Branch staff reported around 270 Odoo issues a month to the IT LINE group, mostly repeats such as wrong dates, VAT mismatches and cancellation requests, each fixed by hand.',
        b:'An in-Odoo assistant with topics designed from real cases. AI classifies the request, then code checks the rules (period locks, payments, deliveries) before acting. Choices are written in plain language with old → new values; anything it cannot fix is escalated to the IT LINE group.',
        r:'Monthly cases dropped from ~270 to ~75 (−72%), and date-fix requests fell from 13% to 3% of all cases.'}},
- { id:'receipt', cat:['AI','ERP'], tools:['Odoo 14','Python','Gemini 2.5 Flash'], featured:true,
+ { id:'receipt', imgs:['real-receipt.png','receipt.png'], cat:['AI','ERP'], tools:['Odoo 14','Python','Gemini 2.5 Flash'], featured:true,
    stat:{n:'9', th:'จุดตรวจอัตโนมัติในทุกใบ Advance Clear ก่อนกดยืนยันได้', en:'automatic checks on every Advance Clear before it can be posted'},
    th:{t:'AI ตรวจใบเสร็จในใบเคลียร์เงินทดรอง (Advance Clear)', s:'กดปุ่มเดียว AI อ่านใบเสร็จทุกรูปที่แนบ แยกประเภทเอกสาร แล้วเทียบกับรายการในระบบ 9 ข้อ',
        p:'พนักงานเคลียร์เงินทดรองด้วยใบเสร็จหลายใบต่อเอกสาร ปนกับสลิปโอน บิลเงินสดลายมือ และใบฝากเงิน ฝ่ายบัญชีต้องเปิดรูปทีละใบตรวจยอด VAT ชื่อบริษัท และเลขที่ใบกำกับเอง',
@@ -322,7 +327,7 @@ const P = [
        p:'Nobody knew which issues cost IT the most time; the data was buried in a year-long LINE group chat.',
        b:'Exported 22,938 messages, grouped them into 3,761 cases, categorised them, compared before and after the AI assistant, and turned IT\'s real fixes into rules for the bot.',
        r:'After the assistant launched, cancellation/reset requests made up 41% of remaining cases, so that became the next topic to build.'}},
- { id:'slip', cat:['AI','ERP'], tools:['Odoo','Gemini Vision','Python','n8n'],
+ { id:'slip', imgs:['real-slip.png','slip.png'], cat:['AI','ERP'], tools:['Odoo','Gemini Vision','Python','n8n'],
    th:{t:'AI ตรวจสลิปรับชำระกับรายการเดินบัญชี', s:'อ่านสลิปที่แนบในใบรับชำระ แล้วจับคู่กับเงินเข้าจริงในบัญชีธนาคาร',
        p:'ฝ่ายบัญชีต้องเปิดสลิปทีละใบเทียบกับรายการเดินบัญชี และลูกค้าบางรายโอนก้อนเดียวแล้วนำไปตัดหลายใบ ทำให้ตรวจยากและพลาดง่าย',
        b:'AI อ่านยอด วันที่ และบัญชีปลายทางจากสลิป แล้วระบบจับคู่กับ statement ธนาคาร ตรวจเป็นกลุ่มว่ายอดรวมของทุกใบที่ตัดเงินก้อนเดียวกันไม่เกินเงินที่เข้าจริง พร้อมส่งผลลงชีทกระทบยอด',
@@ -349,7 +354,7 @@ const P = [
        p:'Small data changes such as renaming a warehouse waited for IT to log in, with no shared place to track them.',
        b:'A "Command Odoo" tab where users type in column C; an n8n workflow reads it, looks up the record IDs itself, applies the change through the API and writes status and details to columns D–E.',
        r:'Commands are picked up within about a minute, and every request has its history and result in one sheet.'}},
- { id:'bills', cat:['Automation'], tools:['n8n','Gmail','PDF parsing','Google Sheets'],
+ { id:'bills', imgs:['real-bills.png','bills.png'], cat:['Automation'], tools:['n8n','Gmail','PDF parsing','Google Sheets'],
    th:{t:'ดึงบิลค่าน้ำ ค่าไฟ และบัตรเครดิตจากอีเมลลงชีท', s:'อ่าน PDF ที่แนบมากับอีเมลแล้วลงตารางให้อัตโนมัติ',
        p:'บิลค่าน้ำ ค่าไฟของหลายสาขาและใบแจ้งยอดบัตรเครดิตเข้าอีเมลทุกเดือน ต้องเปิดทีละฉบับแล้วคีย์ลงชีท',
        b:'n8n ดึงอีเมลจากผู้ส่งที่กำหนด อ่าน PDF รวมไฟล์ที่ล็อกรหัสผ่าน แก้ปัญหาหน้าซ้ำและอักขระไทยที่เพี้ยนจาก PDF แล้วลงชีทโดยใช้คีย์กันแถวซ้ำ',
@@ -388,6 +393,7 @@ const P = [
 ];
 
 const L = () => document.body.dataset.lang;
+const imgsOf = p => p.imgs || [p.id + '.png'];
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const catHtml = p => p.cat.map(c => `<span class="${c}">${c === 'Data' ? (L()==='th' ? 'ข้อมูล' : 'Data') : c}</span>`).join('');
 let filter = 'all';
@@ -397,7 +403,7 @@ function render(){
   document.getElementById('featured').innerHTML = P.filter(p => p.featured).map((f, i) =>
     (filter === 'all' || f.cat.includes(filter)) ? `
     <article class="featured ${i % 2 ? 'flip' : ''}" data-id="${f.id}" tabindex="0">
-      <div class="pic"><img src="images/${f.id}.png" alt="${esc(f[lang].t)}"></div>
+      <div class="pic"><img src="images/${imgsOf(f)[0]}" alt="${esc(f[lang].t)}"></div>
       <div class="txt">
         <div class="cat">${catHtml(f)}<span>${lang==='th'?'ผลงานเด่น':'Featured'}</span></div>
         <h3>${esc(f[lang].t)}</h3>
@@ -408,7 +414,7 @@ function render(){
     </article>` : '').join('');
   document.getElementById('cards').innerHTML = P.filter(p => !p.featured).map(p => `
     <article class="card ${filter==='all'||p.cat.includes(filter)?'':'hide'}" data-id="${p.id}" tabindex="0">
-      <div class="pic"><img src="images/${p.id}.png" alt="${esc(p[lang].t)}" loading="lazy"></div>
+      <div class="pic"><img src="images/${imgsOf(p)[0]}" alt="${esc(p[lang].t)}" loading="lazy"></div>
       <div class="txt">
         <div class="cat">${catHtml(p)}</div>
         <h3>${esc(p[lang].t)}</h3>
@@ -421,8 +427,10 @@ function render(){
 const modal = document.getElementById('modal');
 function openP(id){
   const p = P.find(x => x.id === id), d = p[L()];
-  document.getElementById('mImg').src = `images/${p.id}.png`;
-  document.getElementById('mImg').alt = d.t;
+  const list = imgsOf(p), main = document.getElementById('mImg');
+  main.src = `images/${list[0]}`; main.alt = d.t;
+  document.getElementById('mThumbs').innerHTML = list.length < 2 ? '' : list.map((f, i) =>
+    `<button class="${i ? '' : 'on'}" data-img="${f}"><img src="images/${f}" alt=""></button>`).join('');
   document.getElementById('mCat').innerHTML = catHtml(p);
   document.getElementById('mTitle').textContent = d.t;
   document.getElementById('mProb').textContent = d.p;
@@ -432,6 +440,9 @@ function openP(id){
   modal.showModal(); modal.scrollTop = 0;
 }
 document.addEventListener('click', e => {
+  const t = e.target.closest('[data-img]');
+  if (t){ document.getElementById('mImg').src = `images/${t.dataset.img}`;
+          document.querySelectorAll('#mThumbs button').forEach(x => x.classList.toggle('on', x === t)); return; }
   const c = e.target.closest('[data-id]'); if (c) openP(c.dataset.id);
   const b = e.target.closest('#filters button');
   if (b){ filter = b.dataset.f; document.querySelectorAll('#filters button').forEach(x => x.classList.toggle('on', x===b)); render(); }
