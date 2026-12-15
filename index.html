@@ -3,400 +3,443 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Apisit Chaisirirungruang — IT Support & Odoo ERP Developer</title>
-<meta name="description" content="พอร์ตโฟลิโอ อภิสิทธิ์ ชัยสิริรุ่งเรือง — IT Support & Odoo ERP Developer: Odoo, Python, PostgreSQL, n8n, AI Automation">
-<meta property="og:title" content="Apisit Chaisirirungruang — IT Support & Odoo ERP Developer">
-<meta property="og:description" content="Odoo ERP, Python, PostgreSQL, n8n และ AI Automation สำหรับกลุ่มบริษัท 5 แห่ง">
-<meta property="og:image" content="profile.jpg">
+<title>Apisit Chaisirirungruang — ERP & Automation Portfolio</title>
+<meta name="description" content="ผลงาน อภิสิทธิ์ ชัยสิริรุ่งเรือง — Odoo ERP, n8n Automation และ AI ที่ใช้งานจริงในกลุ่มบริษัท 5 แห่ง">
+<meta property="og:title" content="Apisit Chaisirirungruang — ERP & Automation Portfolio">
+<meta property="og:description" content="Odoo ERP, n8n Automation และ AI ที่ใช้งานจริงในกลุ่มบริษัท 5 แห่ง">
+<meta property="og:image" content="https://manjulyy.github.io/images/ai-it.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --navy:#16213a; --navy-2:#1f2d4d; --ink:#1c2433; --muted:#5b6678;
-    --line:#e3e8f0; --bg:#f5f7fb; --card:#fff;
-    --accent:#2f6fde; --accent-soft:#e8f0fd; --accent-light:#8fb4ff;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:"IBM Plex Sans Thai",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:16px}
-  a{color:var(--accent);text-decoration:none}
-  a:hover{text-decoration:underline}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+:root{
+  --ink:#141a26; --muted:#5d6778; --line:#e4e8ef; --bg:#fbfaf8; --card:#fff;
+  --accent:#e0612b; --accent-2:#2f6fde; --dark:#141a26;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"IBM Plex Sans Thai",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:16px}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+body[data-lang="th"] .en, body[data-lang="en"] .th{display:none !important}
 
-  /* language toggle */
-  body[data-lang="th"] .en, body[data-lang="en"] .th{display:none !important}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(251,250,248,.86);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+nav.scrolled{border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;height:64px;gap:28px}
+.logo{font-weight:700;font-size:19px;letter-spacing:-.2px}
+.logo b{color:var(--accent)}
+nav ul{display:flex;gap:26px;list-style:none;margin-left:auto;align-items:center;font-size:15px;color:var(--muted)}
+nav ul a:hover{color:var(--ink)}
+.lang{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 13px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+.lang:hover{border-color:var(--ink)}
 
-  /* nav */
-  nav{position:sticky;top:0;z-index:10;background:rgba(22,33,58,.92);backdrop-filter:blur(8px)}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-  nav .brand{color:#fff;font-weight:700;letter-spacing:.3px}
-  nav ul{display:flex;gap:22px;list-style:none;align-items:center}
-  nav ul a{color:#c9d5ec;font-size:15px}
-  nav ul a:hover{color:#fff;text-decoration:none}
-  .lang-btn{border:1px solid #4a5a7d;background:transparent;color:#fff;border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer}
-  .lang-btn:hover{background:#2a3a5f}
+/* hero */
+.hero{padding:70px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.hello{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 16px 5px 5px;font-size:14px;color:var(--muted)}
+.hello img{width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:center 20%}
+.hero h1{font-size:50px;line-height:1.22;letter-spacing:-.5px;margin:22px 0 18px;font-weight:700}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{color:var(--muted);font-size:18px;max-width:540px}
+.cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:12px;font-weight:600;font-size:15.5px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-dark{background:var(--dark);color:#fff}
+.btn-line{border:1.5px solid var(--ink)}
+.collage{position:relative;height:440px}
+.collage img{position:absolute;border-radius:14px;box-shadow:0 24px 50px rgba(20,26,38,.18);border:1px solid var(--line);background:#fff}
+.collage .c1{width:78%;top:0;right:0;transform:rotate(2deg)}
+.collage .c2{width:64%;bottom:10px;left:0;transform:rotate(-3deg)}
+.collage .c3{width:46%;bottom:-6px;right:4%;transform:rotate(4deg)}
 
-  /* hero */
-  header.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;padding:72px 0 88px}
-  .hero .wrap{display:flex;gap:48px;align-items:center}
-  .hero img{width:190px;height:240px;object-fit:cover;border-radius:18px;border:4px solid rgba(255,255,255,.15);flex-shrink:0;box-shadow:0 18px 40px rgba(0,0,0,.35)}
-  .hero h1{font-size:40px;line-height:1.25;font-weight:700}
-  .hero h1 small{font-size:20px;font-weight:400;color:#a9b6d0}
-  .hero .role{color:var(--accent-light);font-size:21px;font-weight:600;margin:6px 0 16px}
-  .hero p.lead{color:#d3dcee;max-width:620px}
-  .hero .cta{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
-  .btn{display:inline-block;padding:10px 22px;border-radius:10px;font-weight:600;font-size:15px}
-  .btn-primary{background:var(--accent);color:#fff}
-  .btn-ghost{border:1px solid #5a6b91;color:#fff}
-  .btn:hover{text-decoration:none;filter:brightness(1.1)}
+/* metrics */
+.metrics{margin:40px auto 10px}
+.metrics .grid{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--line);border-radius:18px}
+.metric{padding:22px 26px;border-right:1px solid var(--line)}
+.metric:last-child{border-right:0}
+.metric b{display:block;font-size:32px;line-height:1.2;letter-spacing:-.5px}
+.metric b.hot{color:var(--accent)}
+.metric span{color:var(--muted);font-size:14px}
 
-  /* stats */
-  .stats{margin-top:-46px}
-  .stats .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-  .stat{background:var(--card);border-radius:14px;padding:20px;text-align:center;box-shadow:0 8px 24px rgba(22,33,58,.08)}
-  .stat b{display:block;font-size:30px;color:var(--accent);line-height:1.2}
-  .stat span{color:var(--muted);font-size:14px}
+/* section head */
+section{padding:84px 0 0}
+.kicker{color:var(--accent);font-weight:600;font-size:14px;letter-spacing:.5px;text-transform:uppercase}
+h2{font-size:36px;line-height:1.25;letter-spacing:-.3px;margin:6px 0 10px}
+.lead{color:var(--muted);max-width:640px}
 
-  /* sections */
-  section{padding:72px 0 8px}
-  h2{font-size:28px;margin-bottom:8px}
-  .sub{color:var(--muted);margin-bottom:30px}
-  h2::after{content:"";display:block;width:48px;height:4px;background:var(--accent);border-radius:4px;margin-top:8px}
+/* filters */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 26px}
+.filters button{font:inherit;font-size:14.5px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 18px;cursor:pointer;color:var(--muted)}
+.filters button.on{background:var(--dark);color:#fff;border-color:var(--dark)}
 
-  /* projects */
-  .projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:20px}
-  .proj{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
-  .proj:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(22,33,58,.1)}
-  .proj .icon{width:46px;height:46px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;font-size:23px;margin-bottom:14px}
-  .proj h3{font-size:18px;line-height:1.4;margin-bottom:8px}
-  .proj p{color:var(--muted);font-size:15px;flex-grow:1}
-  .proj ul{color:var(--muted);font-size:15px;padding-left:18px;margin:6px 0 0;flex-grow:1}
-  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
-  .tag{font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:#3d4a60}
+/* featured */
+.featured{display:grid;grid-template-columns:1.25fr 1fr;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;cursor:pointer;margin-bottom:26px;transition:box-shadow .2s}
+.featured:hover{box-shadow:0 20px 50px rgba(20,26,38,.1)}
+.featured .pic{background:#eef0fb;padding:26px}
+.featured .pic img{border-radius:12px;box-shadow:0 12px 30px rgba(20,26,38,.12)}
+.featured .txt{padding:36px 38px;display:flex;flex-direction:column}
+.featured h3{font-size:27px;line-height:1.35;margin:10px 0 12px}
+.featured p{color:var(--muted)}
+.result{display:flex;gap:14px;align-items:center;background:#fff5ef;border-radius:14px;padding:14px 18px;margin:20px 0 4px}
+.result b{font-size:28px;color:var(--accent);line-height:1;white-space:nowrap}
+.result span{font-size:14.5px;color:#6b4a3a}
+.more{margin-top:auto;padding-top:18px;font-weight:600;color:var(--accent-2)}
 
-  /* timeline */
-  .timeline{position:relative;padding-left:28px}
-  .timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
-  .job{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:18px}
-  .job::before{content:"";position:absolute;left:-27px;top:26px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
-  .job .head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  .job h3{font-size:18px}
-  .job .when{color:var(--accent);font-weight:600;font-size:14px;white-space:nowrap}
-  .job .org{color:var(--muted);font-size:15px;margin-bottom:8px}
-  .job h4{font-size:14.5px;color:var(--accent);margin:12px 0 2px}
-  .job ul{padding-left:20px;font-size:15px}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(20,26,38,.1)}
+.card .pic{aspect-ratio:16/10;overflow:hidden;background:#f0f1f5}
+.card .pic img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.card:hover .pic img{transform:scale(1.04)}
+.card .txt{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:17px;line-height:1.4;margin:6px 0 6px}
+.card p{color:var(--muted);font-size:14.5px;flex:1}
+.cat{display:flex;gap:6px;flex-wrap:wrap}
+.cat span{font-size:12px;font-weight:600;border-radius:6px;padding:1px 8px;background:#f1f3f7;color:#4a5466}
+.cat span.AI{background:#f3ecff;color:#6b3fc0}
+.cat span.Automation{background:#fff1e6;color:#b4541b}
+.cat span.ERP{background:#f6ecf3;color:#714B67}
+.cat span.Data{background:#e8f2ff;color:#2456b8}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.tools span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:1px 10px;color:var(--muted)}
+.hide{display:none !important}
 
-  /* skills */
-  .skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:16px}
-  .skill{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
-  .skill h3{font-size:15.5px;margin-bottom:10px}
-  .skill .tags{margin-top:0}
+/* modal */
+dialog{margin:auto;border:0;border-radius:22px;padding:0;max-width:960px;width:calc(100% - 32px);max-height:calc(100vh - 40px);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(20,26,38,.55);backdrop-filter:blur(3px)}
+.m-pic{background:#eef0f6;padding:24px 24px 0}
+.m-pic img{border-radius:12px 12px 0 0;box-shadow:0 -4px 24px rgba(20,26,38,.08)}
+.m-body{padding:28px 34px 34px}
+.m-body h3{font-size:28px;line-height:1.3;margin:8px 0 18px}
+.m-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.m-grid div{background:#f7f8fa;border-radius:14px;padding:16px 18px}
+.m-grid h4{font-size:14px;color:var(--accent);margin-bottom:6px;letter-spacing:.3px}
+.m-grid p{font-size:15px;color:#333c4d}
+.close{position:sticky;top:12px;float:right;margin:12px 12px 0 0;width:40px;height:40px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:20px;cursor:pointer;z-index:2}
+.disclaim{font-size:12.5px;color:#8a93a5;margin-top:16px}
 
-  /* edu + strengths */
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-  .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
-  .box h3{font-size:17px;margin-bottom:12px}
-  .edu{margin-bottom:14px}
-  .edu b{display:block}
-  .edu span{color:var(--muted);font-size:15px}
-  .box ul{padding-left:20px}
+/* about */
+.about{display:grid;grid-template-columns:300px 1fr;gap:56px;align-items:start}
+.about .photo{border-radius:22px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/5}
+.about .photo img{width:100%;height:100%;object-fit:cover;object-position:center 15%}
+.about p{color:#3a4354;margin-bottom:14px}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 28px}
+.skills span{background:#fff;border:1px solid var(--line);border-radius:10px;padding:5px 13px;font-size:14px}
+.tl{border-top:1px solid var(--line)}
+.tl div{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.tl small{color:var(--muted);font-size:14px}
+.tl b{font-weight:600}
 
-  /* contact */
-  .contact{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;border-radius:20px;padding:44px;text-align:center;margin:72px 0 40px}
-  .contact h2{color:#fff}
-  .contact h2::after{margin:8px auto 0}
-  .contact p{color:#c9d5ec;margin:12px 0 24px}
-  footer{text-align:center;color:var(--muted);font-size:13px;padding:0 0 36px}
+/* contact */
+.contact{background:var(--dark);color:#fff;border-radius:28px;padding:64px 40px;text-align:center;margin:96px 0 40px;position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(224,97,43,.35),transparent 70%);top:-160px;right:-120px}
+.contact h2{color:#fff;font-size:40px}
+.contact p{color:#b9c1d0;margin:10px auto 30px;max-width:520px}
+.contact .btn{background:var(--accent);color:#fff;font-size:17px;padding:14px 30px}
+footer{text-align:center;color:var(--muted);font-size:13.5px;padding:0 0 40px}
 
-  @media (max-width:760px){
-    nav ul li.link{display:none}
-    .hero{padding:48px 0 80px}
-    .hero .wrap{flex-direction:column;text-align:center;gap:24px}
-    .hero h1{font-size:30px}
-    .hero .cta{justify-content:center}
-    .stats .grid{grid-template-columns:repeat(2,1fr)}
-    .two{grid-template-columns:1fr}
-    .contact{padding:32px 20px}
-  }
+@media (max-width:1100px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero h1{font-size:36px}
+  .collage{height:300px}
+  .metrics .grid{grid-template-columns:repeat(2,1fr)}
+  .metric:nth-child(2){border-right:0}
+  .metric:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .featured{grid-template-columns:1fr}
+  .featured .txt{padding:24px}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .about{grid-template-columns:1fr;gap:28px}
+  .about .photo{max-width:240px}
+  .m-grid{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  nav ul li.link{display:none}
+  .cards{grid-template-columns:1fr}
+  h2{font-size:28px}
+  .contact h2{font-size:30px}
+  .contact{padding:44px 22px}
+  .m-body{padding:22px 20px 26px}
+  .tl div{grid-template-columns:1fr;gap:2px}
+}
 </style>
 </head>
 <body data-lang="th">
 
-<nav>
+<nav id="nav">
   <div class="wrap">
-    <a class="brand" href="#top">Apisit C.</a>
+    <a class="logo" href="#top">Apisit<b>.</b></a>
     <ul>
-      <li class="link"><a href="#projects"><span class="th">ผลงาน</span><span class="en">Projects</span></a></li>
-      <li class="link"><a href="#experience"><span class="th">ประสบการณ์</span><span class="en">Experience</span></a></li>
-      <li class="link"><a href="#skills"><span class="th">ทักษะ</span><span class="en">Skills</span></a></li>
+      <li class="link"><a href="#work"><span class="th">ผลงาน</span><span class="en">Work</span></a></li>
+      <li class="link"><a href="#about"><span class="th">เกี่ยวกับผม</span><span class="en">About</span></a></li>
       <li class="link"><a href="#contact"><span class="th">ติดต่อ</span><span class="en">Contact</span></a></li>
-      <li><button class="lang-btn" id="langBtn" type="button">EN</button></li>
+      <li><button class="lang" id="langBtn" type="button">EN</button></li>
     </ul>
   </div>
 </nav>
 
 <header class="hero" id="top">
   <div class="wrap">
-    <img src="profile.jpg" alt="Apisit Chaisirirungruang">
     <div>
-      <h1>
-        <span class="th">อภิสิทธิ์ ชัยสิริรุ่งเรือง <small>(แมน)</small></span>
-        <span class="en">Apisit Chaisirirungruang <small>(Man)</small></span>
-      </h1>
-      <div class="role">IT Support &amp; Odoo ERP Developer</div>
-      <p class="lead th">ดูแลและพัฒนาระบบ ERP (Odoo) ให้กลุ่มบริษัทในเครือ 5 แห่ง พัฒนาโมดูลด้วย Python และ PostgreSQL สร้างระบบอัตโนมัติด้วย n8n และ AI ตั้งแต่อ่านสลิปโอนเงินไปจนถึงผู้ช่วย AI ตอบปัญหาผู้ใช้ พร้อมดูแลงาน IT Support ครบทั้งฮาร์ดแวร์ ซอฟต์แวร์ เครือข่าย และกล้องวงจรปิด</p>
-      <p class="lead en">I maintain and develop the Odoo ERP system for a group of five companies, build modules in Python and PostgreSQL, and automate work with n8n and AI, from reading transfer slips to an AI assistant that answers users' questions. I also provide day-to-day IT support across hardware, software, network and CCTV.</p>
+      <div class="hello"><img src="profile.jpg" alt=""><span class="th">สวัสดีครับ ผมแมน · IT Support &amp; Odoo ERP Developer</span><span class="en">Hi, I'm Man · IT Support &amp; Odoo ERP Developer</span></div>
+      <h1 class="th">ผมสร้าง <em>ระบบ ERP และ Automation</em> ที่ช่วยให้คนทำงานน้อยลง</h1>
+      <h1 class="en">I build <em>ERP systems &amp; automation</em> that take work off people's plates</h1>
+      <p class="th">ดูแล Odoo ให้กลุ่มบริษัท 5 แห่ง เชื่อมระบบด้วย n8n และใช้ AI อ่านสลิป ตอบปัญหาผู้ใช้ และสรุปข้อมูล ทุกงานด้านล่างใช้งานจริงในองค์กร</p>
+      <p class="en">I run Odoo for a group of five companies, connect systems with n8n, and use AI to read slips, answer users and summarise data. Everything below is in real daily use.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="#projects"><span class="th">ดูผลงาน</span><span class="en">View projects</span></a>
-        <a class="btn btn-ghost" href="mailto:apisit.chai.m@gmail.com"><span class="th">ติดต่อทางอีเมล</span><span class="en">Email me</span></a>
+        <a class="btn btn-dark" href="#work"><span class="th">ดูผลงาน</span><span class="en">See my work</span> →</a>
+        <a class="btn btn-line" href="mailto:apisit.chai.m@gmail.com"><span class="th">ติดต่อผม</span><span class="en">Get in touch</span></a>
       </div>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <img class="c1" src="images/ai-it.png" alt="">
+      <img class="c2" src="images/slip.png" alt="">
+      <img class="c3" src="images/cases.png" alt="">
     </div>
   </div>
 </header>
 
-<div class="stats">
-  <div class="wrap grid">
-    <div class="stat"><b>5</b><span class="th">บริษัทในเครือที่ดูแลระบบ</span><span class="en">Companies supported</span></div>
-    <div class="stat"><b>100+</b><span class="th">โมดูล Odoo เฉพาะบริษัท</span><span class="en">Custom Odoo modules</span></div>
-    <div class="stat"><b>10+</b><span class="th">Workflow อัตโนมัติบน n8n</span><span class="en">n8n workflows</span></div>
-    <div class="stat"><b>3,700+</b><span class="th">เคสจริงที่วิเคราะห์ออกแบบ AI</span><span class="en">Support cases analyzed</span></div>
+<div class="wrap metrics">
+  <div class="grid">
+    <div class="metric"><b class="hot">−72%</b><span class="th">เคสแจ้งปัญหา IT ต่อเดือน หลังมีผู้ช่วย AI</span><span class="en">IT support cases per month after the AI assistant</span></div>
+    <div class="metric"><b>5</b><span class="th">บริษัทในเครือที่ดูแลระบบ</span><span class="en">Companies running on my ERP work</span></div>
+    <div class="metric"><b>100+</b><span class="th">โมดูล Odoo เฉพาะบริษัท</span><span class="en">Company-specific Odoo modules</span></div>
+    <div class="metric"><b>10+</b><span class="th">Workflow อัตโนมัติบน n8n</span><span class="en">Automated n8n workflows</span></div>
   </div>
 </div>
 
 <main class="wrap">
+  <section id="work">
+    <div class="kicker"><span class="th">ผลงาน</span><span class="en">Selected work</span></div>
+    <h2 class="th">งานที่ใช้งานจริงในองค์กร</h2>
+    <h2 class="en">Projects in production</h2>
+    <p class="lead th">คลิกที่ผลงานเพื่อดูปัญหา สิ่งที่ทำ และผลลัพธ์ · ภาพเป็นภาพจำลองหน้าจอที่ใช้ข้อมูลสมมติ เพื่อไม่เปิดเผยข้อมูลบริษัท</p>
+    <p class="lead en">Click a project for the problem, what I built and the result. Screens are recreated with sample data to protect company information.</p>
 
-  <section id="projects">
-    <h2><span class="th">ผลงานเด่น</span><span class="en">Featured Projects</span></h2>
-    <p class="sub"><span class="th">งานที่ออกแบบและพัฒนาจริงในองค์กร ตั้งแต่ ERP ไปจนถึง AI Automation</span><span class="en">Systems I designed and built in production, from ERP to AI automation</span></p>
-
-    <div class="projects">
-      <article class="proj">
-        <div class="icon">🧾</div>
-        <h3 class="th">AI อ่านสลิปโอนเงิน + กระทบยอดธนาคาร</h3>
-        <h3 class="en">AI Slip Reader &amp; Bank Reconciliation</h3>
-        <p class="th">ใช้ AI ดึงข้อมูลจากสลิปโอนเงินและใบเสร็จ (OCR) แล้วจับคู่กับรายการเดินบัญชีธนาคารอัตโนมัติ ส่งผลลงชีทและไดรฟ์ ลดงานคีย์มือและตรวจยอดของฝ่ายบัญชี</p>
-        <p class="en">Uses AI to extract data from transfer slips and receipts (OCR) and match it to bank statements automatically, writing results to Sheets and Drive, cutting manual keying and checking for the accounting team.</p>
-        <div class="tags"><span class="tag">n8n</span><span class="tag">Gemini</span><span class="tag">Google Sheets</span><span class="tag">Odoo</span></div>
-      </article>
-
-      <article class="proj">
-        <div class="icon">🤖</div>
-        <h3 class="th">ผู้ช่วย AI แก้ปัญหาใน Odoo</h3>
-        <h3 class="en">AI Help Assistant in Odoo</h3>
-        <p class="th">วิเคราะห์เคสแจ้งปัญหา IT จริงกว่า 3,700 เคสเพื่อเลือกหัวข้อที่เจอบ่อยที่สุด แล้วสร้างผู้ช่วย AI ในระบบที่ให้ผู้ใช้แก้ปัญหาทั่วไปและขอยกเลิกเอกสารได้เอง ภายใต้กฎล็อกงวดบัญชี</p>
-        <p class="en">Analyzed 3,700+ real IT support cases to find the most common issues, then built an in-app AI assistant that lets users fix common problems and cancel documents themselves, within accounting period-lock rules.</p>
-        <div class="tags"><span class="tag">Odoo</span><span class="tag">Python</span><span class="tag">LLM API</span><span class="tag">Data Analysis</span></div>
-      </article>
-
-      <article class="proj">
-        <div class="icon">🧩</div>
-        <h3 class="th">โมดูล Odoo ตามความต้องการธุรกิจ</h3>
-        <h3 class="en">Custom Odoo Business Modules</h3>
-        <ul class="th">
-          <li>ล็อกงวดบัญชี ห้ามยกเลิกเอกสารย้อนหลัง</li>
-          <li>ภาษีหัก ณ ที่จ่าย และหนังสือรับรอง 50 ทวิ</li>
-          <li>ติดตามเงินประกันการเช่าตามสายเอกสาร</li>
-          <li>จ่ายบิลอัตโนมัติตามวันครบกำหนด</li>
-          <li>แบบฟอร์ม PDF ใบกำกับ ใบวางบิล ใบลดหนี้ (QWeb)</li>
-        </ul>
-        <ul class="en">
-          <li>Accounting period locks that block back-dated cancellations</li>
-          <li>Thai withholding tax and 50-Tawi certificates</li>
-          <li>Rental deposit tracking along the document chain</li>
-          <li>Automated bill payment on due dates</li>
-          <li>PDF forms: invoices, billing notes, credit notes (QWeb)</li>
-        </ul>
-        <div class="tags"><span class="tag">Odoo 14</span><span class="tag">Python</span><span class="tag">PostgreSQL</span><span class="tag">QWeb</span></div>
-      </article>
-
-      <article class="proj">
-        <div class="icon">📊</div>
-        <h3 class="th">เชื่อม Odoo กับ Google Sheets</h3>
-        <h3 class="en">Odoo → Google Sheets Reporting</h3>
-        <p class="th">ส่งข้อมูลจาก ERP ไปยังชีทรายงานของผู้บริหารโดยตรง ได้แก่ รายรับ งบทดลอง 5 บริษัท อายุลูกหนี้-เจ้าหนี้ และเงินเดือน ช่วยลดงานคีย์ซ้ำและให้ตัวเลขเป็นปัจจุบัน</p>
-        <p class="en">Feeds ERP data straight into management report sheets: income, trial balance for five companies, AR/AP aging and payroll, so figures stay current without re-keying.</p>
-        <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Google Sheets API</span></div>
-      </article>
-
-      <article class="proj">
-        <div class="icon">⚙️</div>
-        <h3 class="th">Workflow อัตโนมัติด้วย n8n</h3>
-        <h3 class="en">n8n Automation Workflows</h3>
-        <ul class="th">
-          <li>ดึงบิลค่าน้ำ ค่าไฟ และบัตรเครดิตจากอีเมลลงชีท</li>
-          <li>แชทบอท LINE เก็บข้อมูลเข้างาน/ลาของสาขา</li>
-          <li>ส่งออกไฟล์ภาษีให้พร้อมยื่นกรมสรรพากร</li>
-        </ul>
-        <ul class="en">
-          <li>Utility and credit-card bills from email into Sheets</li>
-          <li>LINE chatbot that collects branch attendance and leave</li>
-          <li>Tax-file exports ready for Revenue Department filing</li>
-        </ul>
-        <div class="tags"><span class="tag">n8n</span><span class="tag">LINE API</span><span class="tag">Gmail</span><span class="tag">AI</span></div>
-      </article>
-
-      <article class="proj">
-        <div class="icon">🚀</div>
-        <h3 class="th">ย้ายระบบ Odoo 14 → Odoo 18</h3>
-        <h3 class="en">Odoo 14 → 18 Migration</h3>
-        <p class="th">ร่วมเตรียมย้ายระบบ ERP ไปเวอร์ชันใหม่ ทั้งพอร์ตโมดูลที่พัฒนาเอง และย้ายจุดเชื่อมข้อมูลกับระบบอื่นให้ใช้งานต่อได้</p>
-        <p class="en">Helping move the ERP to the new version: porting in-house modules and re-connecting data integrations with other systems.</p>
-        <div class="tags"><span class="tag">Odoo 18</span><span class="tag">Python</span><span class="tag">Docker</span><span class="tag">Git</span></div>
-      </article>
+    <div class="filters" id="filters">
+      <button class="on" data-f="all"><span class="th">ทั้งหมด</span><span class="en">All</span></button>
+      <button data-f="AI">AI</button>
+      <button data-f="Automation">Automation</button>
+      <button data-f="ERP">Odoo ERP</button>
+      <button data-f="Data"><span class="th">ข้อมูล &amp; รายงาน</span><span class="en">Data &amp; Reports</span></button>
     </div>
+
+    <div id="featured"></div>
+    <div class="cards" id="cards"></div>
   </section>
 
-  <section id="experience">
-    <h2><span class="th">ประสบการณ์ทำงาน</span><span class="en">Work Experience</span></h2>
-    <p class="sub"></p>
-    <div class="timeline">
-      <div class="job">
-        <div class="head">
-          <h3>IT Support &amp; Odoo ERP Developer</h3>
-          <span class="when"><span class="th">ก.พ. 2566 – ปัจจุบัน</span><span class="en">Feb 2023 – Present</span></span>
+  <section id="about">
+    <div class="about">
+      <div class="photo"><img src="profile.jpg" alt="Apisit Chaisirirungruang"></div>
+      <div>
+        <div class="kicker"><span class="th">เกี่ยวกับผม</span><span class="en">About</span></div>
+        <h2 class="th">อภิสิทธิ์ ชัยสิริรุ่งเรือง (แมน)</h2>
+        <h2 class="en">Apisit Chaisirirungruang (Man)</h2>
+        <p class="th">ผมทำงานเป็น IT Support &amp; Odoo ERP Developer ที่กลุ่มบริษัท นภดล เอส กรุ๊ป ตั้งแต่ปี 2566 งานของผมอยู่ตรงกลางระหว่างคนใช้งานกับระบบ รับฟังปัญหาจริงจากสาขาและฝ่ายบัญชี แล้วเปลี่ยนเป็นโมดูล ระบบอัตโนมัติ หรือผู้ช่วย AI ที่ช่วยให้งานเสร็จเร็วขึ้นและผิดน้อยลง</p>
+        <p class="en">Since 2023 I've been the IT Support &amp; Odoo ERP Developer at Noppadol S Group. I sit between the people and the system: I listen to real problems from branches and accounting, then turn them into modules, automations or AI assistants that make the work faster and less error-prone.</p>
+        <p class="th">นอกจากเขียนโค้ด ผมยังดูแลเซิร์ฟเวอร์ Production, เครือข่าย, กล้องวงจรปิด, เขียนคู่มือ และอบรมผู้ใช้เอง</p>
+        <p class="en">Beyond code, I also run the production server, network and CCTV, write user manuals and train users.</p>
+
+        <div class="skills">
+          <span>Odoo 14 / 18</span><span>Python</span><span>PostgreSQL</span><span>QWeb</span><span>n8n</span><span>Google Sheets API</span><span>LINE API</span><span>Gemini / Claude API</span><span>Linux</span><span>Docker</span><span>Git</span>
+          <span class="th">บัญชี/ภาษีไทย</span><span class="en">Thai accounting &amp; tax</span>
         </div>
-        <div class="org"><span class="th">บริษัท นภดล เอส กรุ๊ป จำกัด</span><span class="en">Noppadol S Group Co., Ltd.</span></div>
 
-        <h4><span class="th">พัฒนาระบบ ERP</span><span class="en">ERP Development</span></h4>
-        <ul class="th">
-          <li>ดูแล Odoo 14 ของบริษัทในเครือ 5 แห่ง ครอบคลุม 6 โมดูลหลัก (บัญชี ขาย/เช่า คลังสินค้า จัดซื้อ ฯลฯ) และโมดูลเฉพาะบริษัทกว่า 100 โมดูล</li>
-          <li>พัฒนาโมดูลใหม่ตาม Requirement และแบบฟอร์ม PDF (QWeb)</li>
-          <li>ร่วมเตรียมย้ายระบบจาก Odoo 14 ไป Odoo 18</li>
-        </ul>
-        <ul class="en">
-          <li>Maintain Odoo 14 for 5 affiliated companies across 6 core modules (Accounting, Sales/Rental, Inventory, Purchase, etc.) plus 100+ company-specific modules</li>
-          <li>Develop new modules and QWeb PDF reports from requirements</li>
-          <li>Support the migration from Odoo 14 to Odoo 18</li>
-        </ul>
-
-        <h4>Automation &amp; AI</h4>
-        <ul class="th">
-          <li>ระบบ AI อ่านสลิปโอนเงินและตรวจยอดกับรายการเดินบัญชีธนาคาร</li>
-          <li>ผู้ช่วย AI ใน Odoo ออกแบบจากเคสจริงกว่า 3,700 เคส</li>
-          <li>ดูแล Workflow บน n8n กว่า 10 ตัว และเชื่อม Odoo กับ Google Sheets</li>
-        </ul>
-        <ul class="en">
-          <li>AI slip reader that matches transfers to bank statements</li>
-          <li>AI help assistant in Odoo designed from 3,700+ real cases</li>
-          <li>Maintain 10+ n8n workflows and Odoo ↔ Google Sheets integrations</li>
-        </ul>
-
-        <h4><span class="th">โครงสร้างพื้นฐานและ IT Support</span><span class="en">Infrastructure &amp; IT Support</span></h4>
-        <ul class="th">
-          <li>Deploy และดูแลเซิร์ฟเวอร์ Production (Linux / Docker) จัดการเวอร์ชันโค้ดด้วย Git</li>
-          <li>ดูแลคอมพิวเตอร์ อุปกรณ์ เครือข่าย Wi-Fi และกล้องวงจรปิดของสำนักงานและสาขา</li>
-          <li>จัดการบัญชีผู้ใช้และสิทธิ์ใน Odoo รับแจ้งปัญหาและติดตามจนจบเคส</li>
-        </ul>
-        <ul class="en">
-          <li>Deploy and maintain the production server (Linux / Docker) with Git version control</li>
-          <li>Support computers, peripherals, Wi-Fi and CCTV for head office and branches</li>
-          <li>Manage Odoo user access; handle support requests until resolved</li>
-        </ul>
-
-        <h4><span class="th">เอกสารและการบริหารงาน</span><span class="en">Documentation &amp; Management</span></h4>
-        <ul class="th">
-          <li>เขียนเอกสาร Requirement คู่มือผู้ใช้ และอบรมผู้ใช้งาน</li>
-          <li>วิเคราะห์ข้อมูลเคสเพื่อจัดลำดับงานพัฒนาที่ช่วยลดเคสได้มากที่สุด</li>
-          <li>ติดตามค่าใช้จ่าย AI รายเดือนและสรุปรายงานให้ผู้บริหาร</li>
-        </ul>
-        <ul class="en">
-          <li>Write requirement documents and user manuals; train end users</li>
-          <li>Analyze case data to prioritize work that removes the most tickets</li>
-          <li>Track monthly AI API spend and report to management</li>
-        </ul>
-      </div>
-
-      <div class="job">
-        <div class="head">
-          <h3><span class="th">เจ้าหน้าที่บริการลูกค้า</span><span class="en">Customer Service Representative</span></h3>
-          <span class="when"><span class="th">เม.ย. 2564 – พ.ค. 2565</span><span class="en">Apr 2021 – May 2022</span></span>
+        <div class="tl">
+          <div><small><span class="th">ก.พ. 2566 – ปัจจุบัน</span><span class="en">Feb 2023 – now</span></small><span><b>IT Support &amp; Odoo ERP Developer</b> · <span class="th">บริษัท นภดล เอส กรุ๊ป จำกัด</span><span class="en">Noppadol S Group Co., Ltd.</span></span></div>
+          <div><small><span class="th">เม.ย. 2564 – พ.ค. 2565</span><span class="en">Apr 2021 – May 2022</span></small><span><b class="th">เจ้าหน้าที่บริการลูกค้า</b><b class="en">Customer Service Representative</b> · MOCAP Limited</span></div>
+          <div><small><span class="th">ม.ค. – มี.ค. 2563</span><span class="en">Jan – Mar 2020</span></small><span><b class="th">เจ้าหน้าที่สารสนเทศ (ฝึกงาน)</b><b class="en">Information Officer (Intern)</b> · <span class="th">กระทรวงศึกษาธิการ</span><span class="en">Ministry of Education</span></span></div>
+          <div><small><span class="th">การศึกษา</span><span class="en">Education</span></small><span><b class="th">ปริญญาตรี สารสนเทศศาสตร์</b><b class="en">B.A. Information Science</b> · <span class="th">มหาวิทยาลัยราชภัฏสวนสุนันทา</span><span class="en">Suan Sunandha Rajabhat University</span></span></div>
         </div>
-        <div class="org">MOCAP Limited</div>
-        <ul class="th"><li>ตอบข้อสงสัยลูกค้าผ่านแชทออนไลน์ แก้ปัญหาจนจบเคส และประสานหน่วยงานที่เกี่ยวข้องเรื่องร้องเรียน</li></ul>
-        <ul class="en"><li>Answered customer inquiries via online chat, resolved issues end to end and coordinated complaints with internal teams</li></ul>
-      </div>
-
-      <div class="job">
-        <div class="head">
-          <h3><span class="th">เจ้าหน้าที่สารสนเทศ (ฝึกงาน)</span><span class="en">Information Officer (Intern)</span></h3>
-          <span class="when"><span class="th">ม.ค. – มี.ค. 2563</span><span class="en">Jan – Mar 2020</span></span>
-        </div>
-        <div class="org"><span class="th">กลุ่มพัฒนาระบบบริหาร กระทรวงศึกษาธิการ</span><span class="en">Administration System Development Group, Ministry of Education</span></div>
-        <ul class="th"><li>ออกแบบ พัฒนา และอัปเดตเว็บไซต์ของหน่วยงาน</li></ul>
-        <ul class="en"><li>Designed, developed and updated the department website</li></ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="skills">
-    <h2><span class="th">ทักษะ</span><span class="en">Skills</span></h2>
-    <p class="sub"></p>
-    <div class="skills">
-      <div class="skill"><h3>ERP</h3><div class="tags"><span class="tag">Odoo 14 / 18</span><span class="tag">QWeb Report</span><span class="tag"><span class="th">บัญชี/ภาษีไทย</span><span class="en">Thai Accounting &amp; Tax</span></span></div></div>
-      <div class="skill"><h3><span class="th">ภาษาและฐานข้อมูล</span><span class="en">Languages &amp; Databases</span></h3><div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">PostgreSQL</span><span class="tag">XML</span></div></div>
-      <div class="skill"><h3>Automation &amp; AI</h3><div class="tags"><span class="tag">n8n</span><span class="tag">Google Sheets API</span><span class="tag">LINE API</span><span class="tag">LLM API (Gemini, Claude)</span><span class="tag">Prompt Design</span><span class="tag">AI Integration</span></div></div>
-      <div class="skill"><h3><span class="th">โครงสร้างพื้นฐานและ IT Support</span><span class="en">Infrastructure &amp; IT Support</span></h3><div class="tags"><span class="tag">Linux</span><span class="tag">Docker</span><span class="tag">Git</span><span class="tag">Network</span><span class="tag">CCTV</span><span class="tag">Windows</span></div></div>
-      <div class="skill"><h3><span class="th">บริหารงาน</span><span class="en">Management</span></h3><div class="tags"><span class="tag">Requirement</span><span class="tag"><span class="th">คู่มือ/อบรม</span><span class="en">Training</span></span><span class="tag"><span class="th">ติดตามต้นทุน AI</span><span class="en">AI cost tracking</span></span></div></div>
-      <div class="skill"><h3><span class="th">ทั่วไป</span><span class="en">Office</span></h3><div class="tags"><span class="tag">Microsoft Office</span><span class="tag">Google Workspace</span></div></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="two">
-      <div class="box">
-        <h3><span class="th">🎓 การศึกษา</span><span class="en">🎓 Education</span></h3>
-        <div class="edu">
-          <b><span class="th">ปริญญาตรี สาขาสารสนเทศศาสตร์</span><span class="en">Bachelor's Degree, Information Science</span></b>
-          <span class="th">แขนงสารสนเทศเพื่อการจัดการ · มหาวิทยาลัยราชภัฏสวนสุนันทา</span>
-          <span class="en">Information Management · Suan Sunandha Rajabhat University</span>
-        </div>
-        <div class="edu">
-          <b><span class="th">มัธยมศึกษาตอนปลาย</span><span class="en">High School</span></b>
-          <span class="th">แผนการเรียนศิลป์-คำนวณ · โรงเรียนไตรมิตรวิทยาลัย</span>
-          <span class="en">Arts–Mathematics Program · Traimit Witthayalai School</span>
-        </div>
-      </div>
-      <div class="box">
-        <h3><span class="th">💪 จุดแข็ง</span><span class="en">💪 Strengths</span></h3>
-        <ul class="th">
-          <li>สื่อสารและประสานงานได้ดี</li>
-          <li>เรียนรู้งานใหม่ได้รวดเร็ว</li>
-          <li>ทำงานเป็นทีมได้ดี</li>
-        </ul>
-        <ul class="en">
-          <li>Clear communication and coordination</li>
-          <li>Learns new systems quickly</li>
-          <li>Strong team player</li>
-        </ul>
       </div>
     </div>
   </section>
 
   <div class="contact" id="contact">
-    <h2><span class="th">ติดต่อ</span><span class="en">Get in touch</span></h2>
-    <p class="th">สนใจร่วมงานหรือพูดคุยเรื่องระบบ ERP / Automation ติดต่อได้เลยครับ</p>
-    <p class="en">Interested in working together or talking about ERP and automation? Feel free to reach out.</p>
-    <a class="btn btn-primary" href="mailto:apisit.chai.m@gmail.com">✉️ apisit.chai.m@gmail.com</a>
+    <h2 class="th">มาคุยกันได้ครับ</h2>
+    <h2 class="en">Let's talk</h2>
+    <p class="th">สนใจร่วมงาน หรืออยากคุยเรื่อง ERP, Automation และ AI สำหรับธุรกิจ ส่งอีเมลมาได้เลย</p>
+    <p class="en">Open to new roles and to conversations about ERP, automation and AI for business. Drop me an email.</p>
+    <a class="btn" href="mailto:apisit.chai.m@gmail.com">✉ apisit.chai.m@gmail.com</a>
   </div>
 </main>
 
 <footer>© 2026 Apisit Chaisirirungruang · <span class="th">กรุงเทพฯ</span><span class="en">Bangkok, Thailand</span></footer>
 
+<dialog id="modal">
+  <button class="close" id="closeBtn" aria-label="close">✕</button>
+  <div class="m-pic"><img id="mImg" src="" alt=""></div>
+  <div class="m-body">
+    <div class="cat" id="mCat"></div>
+    <h3 id="mTitle"></h3>
+    <div class="m-grid">
+      <div><h4 class="th">ปัญหา</h4><h4 class="en">THE PROBLEM</h4><p id="mProb"></p></div>
+      <div><h4 class="th">สิ่งที่ทำ</h4><h4 class="en">WHAT I BUILT</h4><p id="mBuild"></p></div>
+      <div><h4 class="th">ผลลัพธ์</h4><h4 class="en">THE RESULT</h4><p id="mRes"></p></div>
+    </div>
+    <div class="tools" id="mTools"></div>
+    <p class="disclaim th">ภาพเป็นภาพจำลองหน้าจอที่ใช้ข้อมูลสมมติ</p>
+    <p class="disclaim en">Screens recreated with sample data.</p>
+  </div>
+</dialog>
+
 <script>
-  (function () {
-    var body = document.body, btn = document.getElementById('langBtn');
-    function setLang(l) {
-      body.dataset.lang = l;
-      document.documentElement.lang = l;
-      btn.textContent = l === 'th' ? 'EN' : 'TH';
-      try { localStorage.setItem('lang', l); } catch (e) {}
-    }
-    var saved = null;
-    try { saved = localStorage.getItem('lang'); } catch (e) {}
-    setLang(saved === 'en' ? 'en' : 'th');
-    btn.addEventListener('click', function () { setLang(body.dataset.lang === 'th' ? 'en' : 'th'); });
-  })();
+const P = [
+ { id:'ai-it', cat:['AI','ERP'], tools:['Odoo 14','Python','Gemini API','LINE Messaging API'], featured:true,
+   stat:{n:'270 → 75', th:'เคสแจ้งปัญหา IT เฉลี่ยต่อเดือน ก่อน → หลังเปิดใช้', en:'average IT cases per month, before → after launch'},
+   th:{t:'ผู้ช่วย AI แก้ปัญหาใน Odoo (AI-IT)', s:'ผู้ใช้ทุกสาขาเลือกหัวข้อหรือพิมพ์ปัญหา แล้วบอทตรวจเอกสารและแก้ให้เองตามกฎบัญชี',
+       p:'พนักงานสาขาแจ้งปัญหา Odoo เข้ากลุ่ม LINE ของ IT เฉลี่ยเดือนละประมาณ 270 เคส ส่วนใหญ่เป็นเรื่องซ้ำ ๆ เช่น แก้วันที่ ยอด VAT ไม่ตรง หรือขอยกเลิกเอกสาร ทำให้ IT ต้องแก้มือทีละเคส',
+       b:'โมดูลผู้ช่วย AI ในหน้า Odoo มีหัวข้อแก้ปัญหาที่ออกแบบจากเคสจริง AI จัดประเภทคำถาม แล้วโค้ดตรวจเงื่อนไข (ล็อกงวด รับชำระแล้ว ใบส่งของ) ก่อนแก้ ตัวเลือกเขียนเป็นภาษาคนพร้อมค่าเดิม → ค่าใหม่ เคสที่บอทแก้ไม่ได้จะแจ้งเข้า LINE กลุ่ม IT',
+       r:'เคสในกลุ่มแจ้งปัญหาลดจากเฉลี่ย ~270 เหลือ ~75 เคสต่อเดือน (−72%) และเคสแก้วันที่เอกสารลดจาก 13% เหลือ 3% ของเคสทั้งหมด'},
+   en:{t:'AI Help Assistant inside Odoo (AI-IT)', s:'Branch staff pick a topic or describe the issue; the bot checks the document and fixes it within accounting rules.',
+       p:'Branch staff reported around 270 Odoo issues a month to the IT LINE group, mostly repeats such as wrong dates, VAT mismatches and cancellation requests, each fixed by hand.',
+       b:'An in-Odoo assistant with topics designed from real cases. AI classifies the request, then code checks the rules (period locks, payments, deliveries) before acting. Choices are written in plain language with old → new values; anything it cannot fix is escalated to the IT LINE group.',
+       r:'Monthly cases dropped from ~270 to ~75 (−72%), and date-fix requests fell from 13% to 3% of all cases.'}},
+ { id:'cases', cat:['Data','AI'], tools:['Python','Data Analysis','LLM'],
+   th:{t:'วิเคราะห์แชทแจ้งปัญหา IT 22,938 ข้อความ', s:'แปลงแชทกลุ่ม LINE เป็นข้อมูลเคส เพื่อเลือกว่าควรพัฒนาอะไรก่อน',
+       p:'ไม่รู้ชัดว่าปัญหาไหนกินเวลา IT มากที่สุด เพราะข้อมูลอยู่ในแชทกลุ่ม LINE ที่ยาวเป็นปี',
+       b:'ดึงประวัติแชท 22,938 ข้อความ จัดกลุ่มเป็น 3,761 เคส แยกหมวดและเทียบก่อน-หลังมีผู้ช่วย AI แล้วรวบรวมวิธีแก้ที่ IT ใช้จริงเป็นกฎให้บอท',
+       r:'พบว่าหลังมีผู้ช่วย AI คำขอยกเลิก/รีเซ็ตเอกสารเป็น 41% ของเคสที่เหลือ จึงพัฒนาหัวข้อ "ยกเลิก/รีเซ็ตเอกสาร" เป็นลำดับถัดไป'},
+   en:{t:'Analysing 22,938 IT support chat messages', s:'Turning a LINE group chat into case data to decide what to build next.',
+       p:'Nobody knew which issues cost IT the most time; the data was buried in a year-long LINE group chat.',
+       b:'Exported 22,938 messages, grouped them into 3,761 cases, categorised them, compared before and after the AI assistant, and turned IT\'s real fixes into rules for the bot.',
+       r:'After the assistant launched, cancellation/reset requests made up 41% of remaining cases, so that became the next topic to build.'}},
+ { id:'slip', cat:['AI','ERP'], tools:['Odoo','Gemini Vision','Python','n8n'],
+   th:{t:'AI ตรวจสลิปรับชำระกับรายการเดินบัญชี', s:'อ่านสลิปที่แนบในใบรับชำระ แล้วจับคู่กับเงินเข้าจริงในบัญชีธนาคาร',
+       p:'ฝ่ายบัญชีต้องเปิดสลิปทีละใบเทียบกับรายการเดินบัญชี และลูกค้าบางรายโอนก้อนเดียวแล้วนำไปตัดหลายใบ ทำให้ตรวจยากและพลาดง่าย',
+       b:'AI อ่านยอด วันที่ และบัญชีปลายทางจากสลิป แล้วระบบจับคู่กับ statement ธนาคาร ตรวจเป็นกลุ่มว่ายอดรวมของทุกใบที่ตัดเงินก้อนเดียวกันไม่เกินเงินที่เข้าจริง พร้อมส่งผลลงชีทกระทบยอด',
+       r:'ใบรับชำระมีสถานะยอดตรง/ไม่ตรงพร้อมเหตุผลให้เห็นทันที รองรับเคสโอนรวมหลายใบ และสลิปรายรับ-รายจ่ายถูกส่งเข้าชีทและไดรฟ์อัตโนมัติเป็นรอบตลอดวัน'},
+   en:{t:'AI slip verification against bank statements', s:'Reads the slip attached to each payment and matches it to real money in the bank.',
+       p:'Accounting checked every slip against bank statements by hand, and some customers paid several invoices with one transfer, which made checking slow and error-prone.',
+       b:'AI reads amount, date and destination account from the slip; the system matches it to the bank statement and checks as a group that all payments using one transfer never exceed the money received. Results flow into the reconciliation sheet.',
+       r:'Every payment shows matched / not matched with a reason, combined transfers are handled, and income/expense slips sync to Sheets and Drive automatically throughout the day.'}},
+ { id:'line', cat:['Automation','AI'], tools:['n8n','LINE Messaging API','Claude Vision','Google Sheets'],
+   th:{t:'เช็คเข้างานสาขาจากรูปในกลุ่ม LINE', s:'สาขาส่งรูปเข้างานและรายงานประจำวันตามปกติ ระบบสรุปให้เองทุกเช้า',
+       p:'ผู้บริหารต้องไล่ดูรูปเข้างานและรายงานของทุกสาขาในกลุ่ม LINE เพื่อเช็คว่าคนมาครบไหม ใครลา ใครสาย',
+       b:'บอท LINE ในกลุ่มส่งรูปและข้อความเข้า n8n ทันที AI นับคนในรูปและอ่านฟอร์มรายงาน (จำนวนพนักงาน ลา สาย) เก็บลงชีท แล้วเทียบ "คนในรูป + คนถ่าย" กับ "พนักงาน − คนลา"',
+       r:'ได้ตารางสรุปการเข้างานรายสาขาทุกวัน 10:00 น. โดยสาขาไม่ต้องเปลี่ยนวิธีทำงาน'},
+   en:{t:'Branch attendance from LINE group photos', s:'Branches keep posting photos and daily reports as usual; the system summarises them every morning.',
+       p:'Management scrolled through every branch\'s photos and reports in LINE to check attendance, leave and lateness.',
+       b:'A LINE bot forwards photos and messages to n8n; AI counts people in the photo and reads the report form, stores them in Sheets, then compares "people in photo + photographer" against "staff − leave".',
+       r:'A per-branch attendance summary lands every day at 10:00 with no change to how branches work.'}},
+ { id:'command', cat:['Automation','ERP'], tools:['n8n','Google Sheets','Odoo JSON-RPC'],
+   th:{t:'สั่งแก้ Odoo ด้วยการพิมพ์ในชีท', s:'พิมพ์คำสั่งเป็นภาษาคนในชีท แล้ว n8n ไปแก้ใน Odoo และเขียนผลกลับมาให้',
+       p:'คำขอแก้ข้อมูลเล็ก ๆ เช่น เปลี่ยนชื่อคลัง ต้องรอ IT เข้าไปแก้ในระบบ และไม่มีที่ติดตามว่าทำแล้วหรือยัง',
+       b:'แท็บ "สั่งแก้ Odoo" ให้ผู้ใช้พิมพ์คำสั่งในช่อง C จากนั้น workflow n8n อ่านคำสั่ง ค้นหา ID ในระบบเอง แก้ผ่าน API และเขียนผล/รายละเอียดกลับช่อง D–E',
+       r:'คำสั่งถูกหยิบไปทำเองภายในประมาณ 1 นาที ทุกคำขอมีประวัติและผลลัพธ์อยู่ในชีทเดียว'},
+   en:{t:'Edit Odoo by typing in a spreadsheet', s:'Type a plain-language command in a sheet; n8n applies it in Odoo and writes the result back.',
+       p:'Small data changes such as renaming a warehouse waited for IT to log in, with no shared place to track them.',
+       b:'A "Command Odoo" tab where users type in column C; an n8n workflow reads it, looks up the record IDs itself, applies the change through the API and writes status and details to columns D–E.',
+       r:'Commands are picked up within about a minute, and every request has its history and result in one sheet.'}},
+ { id:'bills', cat:['Automation'], tools:['n8n','Gmail','PDF parsing','Google Sheets'],
+   th:{t:'ดึงบิลค่าน้ำ ค่าไฟ และบัตรเครดิตจากอีเมลลงชีท', s:'อ่าน PDF ที่แนบมากับอีเมลแล้วลงตารางให้อัตโนมัติ',
+       p:'บิลค่าน้ำ ค่าไฟของหลายสาขาและใบแจ้งยอดบัตรเครดิตเข้าอีเมลทุกเดือน ต้องเปิดทีละฉบับแล้วคีย์ลงชีท',
+       b:'n8n ดึงอีเมลจากผู้ส่งที่กำหนด อ่าน PDF รวมไฟล์ที่ล็อกรหัสผ่าน แก้ปัญหาหน้าซ้ำและอักขระไทยที่เพี้ยนจาก PDF แล้วลงชีทโดยใช้คีย์กันแถวซ้ำ',
+       r:'บิลทุกฉบับเข้าชีทเองพร้อมยอดและวันครบกำหนด ไม่ต้องคีย์มือ'},
+   en:{t:'Utility and credit-card bills from email to Sheets', s:'Reads PDF attachments and fills the table automatically.',
+       p:'Water and electricity bills for many branches plus card statements arrived by email every month and were keyed in by hand.',
+       b:'n8n pulls mail from known senders, reads the PDFs (including password-protected ones), handles duplicate pages and garbled Thai characters, and writes rows with a de-duplication key.',
+       r:'Every bill lands in the sheet with amount and due date, no manual keying.'}},
+ { id:'reports', cat:['Data'], tools:['Python','PostgreSQL','Google Sheets API'],
+   th:{t:'รายงานผู้บริหารจาก Odoo 5 บริษัทลง Google Sheets', s:'งบทดลอง อายุลูกหนี้-เจ้าหนี้ รายรับ และเงินเดือน อัปเดตจากระบบโดยตรง',
+       p:'ผู้บริหารดูตัวเลขในชีท แต่ข้อมูลอยู่ใน Odoo 5 ฐานข้อมูลแยกกัน ต้อง export แล้ววางใหม่ทุกครั้ง',
+       b:'เขียน SQL และสคริปต์ Python ดึงงบทดลอง อายุลูกหนี้-เจ้าหนี้ รายรับ และเงินเดือนจากทุกฐาน แล้วเขียนลงแท็บที่กำหนดผ่าน Sheets API ระหว่างทางพบและแก้บั๊ก SQL ในโมดูลอายุลูกหนี้เดิมด้วย',
+       r:'รายงานของทั้ง 5 บริษัทอยู่ในชีทเดียว ตัวเลขเป็นปัจจุบันโดยไม่ต้องคีย์ซ้ำ'},
+   en:{t:'Management reports from 5 Odoo companies to Sheets', s:'Trial balance, AR/AP aging, income and payroll straight from the ERP.',
+       p:'Management worked in spreadsheets, but the data lived in five separate Odoo databases and had to be exported and pasted every time.',
+       b:'SQL and Python scripts pull trial balance, AR/AP aging, income and payroll from every database and write them to named tabs via the Sheets API; along the way I found and fixed an SQL bug in the existing aging module.',
+       r:'All five companies\' reports live in one sheet and stay current without re-keying.'}},
+ { id:'modules', cat:['ERP'], tools:['Odoo 14','Python','PostgreSQL','QWeb'],
+   th:{t:'โมดูล Odoo ตามกฎธุรกิจและบัญชีไทย', s:'ล็อกงวด ภาษีหัก ณ ที่จ่าย เงินประกัน จ่ายบิลอัตโนมัติ และอีกกว่า 100 โมดูล',
+       p:'Odoo มาตรฐานไม่รองรับกฎภายในและภาษีไทยหลายเรื่อง เช่น ห้ามยกเลิกเอกสารข้ามงวด หรือเลขหนังสือรับรอง 50 ทวิ',
+       b:'พัฒนาโมดูลตาม Requirement เช่น ล็อกยกเลิกเอกสารเดือนก่อนหลังวันที่ 15, ล็อกรับชำระเลยกำหนด, ภาษีหัก ณ ที่จ่ายและ 50 ทวิ, ติดตามเงินประกันการเช่า, จ่ายบิลผู้ขายอัตโนมัติ, ประวัติแก้ไขข้อมูลลูกค้า และฟอร์ม PDF (QWeb)',
+       r:'กฎบัญชีถูกบังคับในระบบแทนการขอร้องผู้ใช้ ลดเอกสารผิดงวดและงานแก้ย้อนหลังของฝ่ายบัญชี'},
+   en:{t:'Odoo modules for business rules & Thai accounting', s:'Period locks, withholding tax, rental deposits, auto bill payment and 100+ more modules.',
+       p:'Standard Odoo didn\'t cover many internal rules and Thai tax needs, such as blocking cross-period cancellations or 50-Tawi certificate numbering.',
+       b:'Built modules from requirements: cancellation lock after the 15th, late-payment posting lock, withholding tax and 50-Tawi, rental deposit tracking, automatic vendor bill payment, customer change log and QWeb PDF forms.',
+       r:'Accounting rules are enforced by the system instead of by reminders, cutting wrong-period documents and back-dated fixes.'}},
+ { id:'flow', cat:['ERP'], tools:['Process Mapping','Odoo','User Training'],
+   th:{t:'ผังกระบวนการระบบเช่า ตั้งแต่ใบเสนอราคาถึงคืนเงินประกัน', s:'รวบรวมขั้นตอน จุดอนุมัติ และสิทธิ์ยกเลิก ให้ทุกฝ่ายเห็นภาพเดียวกัน',
+       p:'ระบบเช่ามีเอกสารต่อกันหลายขั้น แต่ละฝ่ายเข้าใจไม่ตรงกัน และไม่ชัดว่าใครอนุมัติหรือยกเลิกอะไรได้บ้าง',
+       b:'ไล่ flow จริงจากระบบตั้งแต่ใบเสนอราคา อนุมัติ ใบสั่งเช่า รับชำระ ส่งของ รับคืน ใบเพิ่มหนี้ จนถึงคืนเงินประกัน พร้อมระบุจุดอนุมัติและสิทธิ์ยกเลิกของสาขา',
+       r:'ใช้เป็นแผนที่กลางในการออกแบบสิทธิ์ อบรมผู้ใช้ และวางแผนย้ายไป Odoo 18'},
+   en:{t:'Rental process map, from quotation to deposit refund', s:'Steps, approval points and cancel rights on one page for every team.',
+       p:'The rental flow chains many documents; teams understood it differently and nobody was sure who could approve or cancel what.',
+       b:'Traced the real flow in the system (quotation, approval, rental order, payment, delivery, return, debit note, deposit refund) and marked approval points and branch cancel rights.',
+       r:'Now the shared map for designing permissions, training users and planning the move to Odoo 18.'}}
+];
+
+const L = () => document.body.dataset.lang;
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const catHtml = p => p.cat.map(c => `<span class="${c}">${c === 'Data' ? (L()==='th' ? 'ข้อมูล' : 'Data') : c}</span>`).join('');
+let filter = 'all';
+
+function render(){
+  const f = P.find(p => p.featured), lang = L();
+  const showF = filter === 'all' || f.cat.includes(filter);
+  document.getElementById('featured').innerHTML = !showF ? '' : `
+    <article class="featured" data-id="${f.id}" tabindex="0">
+      <div class="pic"><img src="images/${f.id}.png" alt="${esc(f[lang].t)}"></div>
+      <div class="txt">
+        <div class="cat">${catHtml(f)}<span>${lang==='th'?'ผลงานเด่น':'Featured'}</span></div>
+        <h3>${esc(f[lang].t)}</h3>
+        <p>${esc(f[lang].s)}</p>
+        <div class="result"><b>${f.stat.n}</b><span>${esc(f.stat[lang])}</span></div>
+        <div class="more">${lang==='th'?'ดูรายละเอียด →':'Read the case study →'}</div>
+      </div>
+    </article>`;
+  document.getElementById('cards').innerHTML = P.filter(p => !p.featured).map(p => `
+    <article class="card ${filter==='all'||p.cat.includes(filter)?'':'hide'}" data-id="${p.id}" tabindex="0">
+      <div class="pic"><img src="images/${p.id}.png" alt="${esc(p[lang].t)}" loading="lazy"></div>
+      <div class="txt">
+        <div class="cat">${catHtml(p)}</div>
+        <h3>${esc(p[lang].t)}</h3>
+        <p>${esc(p[lang].s)}</p>
+        <div class="tools">${p.tools.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+      </div>
+    </article>`).join('');
+}
+
+const modal = document.getElementById('modal');
+function openP(id){
+  const p = P.find(x => x.id === id), d = p[L()];
+  document.getElementById('mImg').src = `images/${p.id}.png`;
+  document.getElementById('mImg').alt = d.t;
+  document.getElementById('mCat').innerHTML = catHtml(p);
+  document.getElementById('mTitle').textContent = d.t;
+  document.getElementById('mProb').textContent = d.p;
+  document.getElementById('mBuild').textContent = d.b;
+  document.getElementById('mRes').textContent = d.r;
+  document.getElementById('mTools').innerHTML = p.tools.map(t=>`<span>${esc(t)}</span>`).join('');
+  modal.showModal(); modal.scrollTop = 0;
+}
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-id]'); if (c) openP(c.dataset.id);
+  const b = e.target.closest('#filters button');
+  if (b){ filter = b.dataset.f; document.querySelectorAll('#filters button').forEach(x => x.classList.toggle('on', x===b)); render(); }
+});
+document.addEventListener('keydown', e => { if (e.key==='Enter' && e.target.dataset && e.target.dataset.id) openP(e.target.dataset.id); });
+document.getElementById('closeBtn').onclick = () => modal.close();
+modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+
+const btn = document.getElementById('langBtn');
+function setLang(l){
+  document.body.dataset.lang = l; document.documentElement.lang = l;
+  btn.textContent = l === 'th' ? 'EN' : 'TH';
+  try { localStorage.setItem('lang', l); } catch(e){}
+  render();
+}
+btn.onclick = () => setLang(L() === 'th' ? 'en' : 'th');
+let saved = null; try { saved = localStorage.getItem('lang'); } catch(e){}
+setLang(saved === 'en' ? 'en' : 'th');
+
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10));
 </script>
 </body>
 </html>
