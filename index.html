@@ -1,698 +1,941 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Apisit Chaisirirungruang — Odoo ERP & n8n Automation Portfolio</title>
-<meta name="description" content="ผลงาน อภิสิทธิ์ ชัยสิริรุ่งเรือง — Odoo ERP, n8n Automation และ AI ที่ใช้งานจริงในกลุ่มบริษัท 5 แห่ง">
-<meta property="og:title" content="Apisit Chaisirirungruang — Odoo ERP & n8n Automation">
-<meta property="og:description" content="โมดูล Odoo 14/18, workflow n8n และ AI ตรวจเอกสาร ที่ใช้งานจริงในกลุ่มบริษัท 5 แห่ง">
-<meta property="og:image" content="https://manjulyy.github.io/images/real-ai-it.png">
+<title>อภิสิทธิ์ ชัยสิริรุ่งเรือง · Odoo Developer</title>
+<meta name="description" content="ผลงาน อภิสิทธิ์ ชัยสิริรุ่งเรือง — Odoo Developer: โมดูล Odoo สำหรับงานเช่า บัญชี และภาษีไทย, AI ตรวจเอกสาร และงานอัตโนมัติบน n8n">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://manjulyy.github.io/">
+<meta property="og:title" content="อภิสิทธิ์ ชัยสิริรุ่งเรือง · Odoo Developer">
+<meta property="og:description" content="โมดูล Odoo สำหรับงานเช่า บัญชี และภาษีไทย, AI ตรวจใบเสร็จและสลิป, workflow อัตโนมัติบน n8n">
+<meta property="og:image" content="https://manjulyy.github.io/images/shot-receipt-2.png">
+<meta name="theme-color" content="#070b16">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Prompt:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+(function(){try{
+  var t=localStorage.getItem('pf-theme'); if(t==='light'||t==='dark') document.documentElement.setAttribute('data-theme',t);
+  var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('pf-lang'); if(l==='en'||l==='th') document.documentElement.lang=l;
+}catch(e){}})();
+</script>
 <style>
 :root{
-  --ink:#141a26; --muted:#5d6778; --line:#e4e8ef; --bg:#fbfaf8; --card:#fff;
-  --accent:#e0612b; --accent-2:#2f6fde; --dark:#141a26; --soft:#f4f5f8;
+  color-scheme:dark;
+  --bg:#070b16; --bg-2:#0a1122; --surface:#0f172b; --surface-2:#131c35; --surface-3:#1a2544;
+  --ink:#e8edf8; --ink-2:#c3cbe0; --muted:#8b97b5; --line:#1c2742; --line-2:#2b3a5c;
+  --brand-1:#818cf8; --brand-2:#a78bfa; --brand-3:#22d3ee; --accent:#a5b4fc; --accent-soft:#1b2152;
+  --o14:#e76624; --o18:#338ced; --n8n:#ea4b71; --line-green:#06c755; --frame:#02040a;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 34px -18px rgba(0,0,0,.8);
+  --shadow-lg:0 2px 8px rgba(0,0,0,.45),0 32px 64px -28px rgba(0,0,0,.9);
+  --glow:0 18px 44px -18px rgba(129,140,248,.55);
+  --grad:linear-gradient(120deg,var(--brand-1) 0%,var(--brand-2) 52%,var(--brand-3) 100%);
+  --radius:22px; --radius-sm:12px; --gh:300px; --ghs:460px;
+  --font:"Anuphan","Leelawadee UI","Noto Sans Thai","Segoe UI",Tahoma,sans-serif;
+  --display:"Prompt","Anuphan","Leelawadee UI","Segoe UI",sans-serif;
+  --mono:"JetBrains Mono","Cascadia Mono",Consolas,monospace;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:"IBM Plex Sans Thai",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:16px}
-img{max-width:100%;display:block}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f6f7fc; --bg-2:#eef1f9; --surface:#fff; --surface-2:#f4f6fb; --surface-3:#e9edf6;
+  --ink:#0f172a; --ink-2:#334155; --muted:#64748b; --line:#e4e8f1; --line-2:#cfd6e4;
+  --brand-1:#4f46e5; --brand-2:#7c3aed; --brand-3:#0891b2; --accent:#4f46e5; --accent-soft:#eef0ff;
+  --frame:#0b0f1a;
+  --shadow:0 1px 2px rgba(15,23,42,.05),0 14px 34px -18px rgba(30,41,82,.28);
+  --shadow-lg:0 2px 8px rgba(15,23,42,.06),0 32px 64px -28px rgba(30,41,82,.38);
+  --glow:0 18px 44px -18px rgba(79,70,229,.6);
+}
+.tone-indigo{--tone:#4f46e5;--tone-2:#818cf8}
+.tone-violet{--tone:#7c3aed;--tone-2:#c084fc}
+.tone-cyan{--tone:#0891b2;--tone-2:#22d3ee}
+.tone-rose{--tone:#e11d48;--tone-2:#fb7185}
+.tone-orange{--tone:#ea580c;--tone-2:#fb923c}
+.tone-emerald{--tone:#059669;--tone-2:#34d399}
+.tone-amber{--tone:#d97706;--tone-2:#fbbf24}
+.tone-sky{--tone:#0284c7;--tone-2:#38bdf8}
+.tone-slate{--tone:#475569;--tone-2:#94a3b8}
+.tone-pink{--tone:#db2777;--tone-2:#f472b6}
+.tone-teal{--tone:#0d9488;--tone-2:#2dd4bf}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-body[data-lang="th"] .en, body[data-lang="en"] .th{display:none !important}
-[id]{scroll-margin-top:80px}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,h4{font-family:var(--display);margin:0;line-height:1.25;letter-spacing:-.01em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.ic{width:18px;height:18px;flex:none}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--surface);padding:8px 12px;border-radius:8px}
 
-/* nav */
-nav{position:sticky;top:0;z-index:20;background:rgba(251,250,248,.86);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
-nav.scrolled{border-color:var(--line)}
-nav .wrap{display:flex;align-items:center;height:64px;gap:28px}
-.logo{font-weight:700;font-size:19px;letter-spacing:-.2px}
-.logo b{color:var(--accent)}
-nav ul{display:flex;gap:24px;list-style:none;margin-left:auto;align-items:center;font-size:15px;color:var(--muted)}
-nav ul a:hover{color:var(--ink)}
-.lang{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 13px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
-.lang:hover{border-color:var(--ink)}
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-inner{display:flex;align-items:center;gap:20px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:16px;white-space:nowrap}
+.brand img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:2px solid var(--brand-1);box-shadow:0 0 0 3px var(--accent-soft)}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{padding:7px 12px;border-radius:999px;font-size:14.5px;color:var(--ink-2);font-weight:500;transition:.15s}
+.nav a:hover{color:var(--ink);background:var(--surface-2)}
+.nav a.on{color:var(--accent);background:var(--accent-soft);font-weight:600}
+.tools{display:flex;align-items:center;gap:10px}
+.lang-switch{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang-switch button{border:0;background:none;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;color:var(--muted)}
+.lang-switch button.on{background:var(--grad);color:#fff}
+.icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--ink-2)}
+.icon-btn:hover{color:var(--ink);border-color:var(--line-2)}
 
-/* hero */
-.hero{padding:64px 0 36px}
-.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
-.hello{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 16px 5px 5px;font-size:14px;color:var(--muted)}
-.hello img{width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:center 20%}
-.hero h1{font-size:48px;line-height:1.22;letter-spacing:-.5px;margin:22px 0 18px;font-weight:700}
-.hero h1 em{font-style:normal;color:var(--accent)}
-.hero p{color:var(--muted);font-size:17.5px;max-width:560px}
-.where{margin-top:14px;font-size:14px;color:var(--muted)}
-.where b{color:var(--ink);font-weight:600}
-.cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:12px;font-weight:600;font-size:15.5px;transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}
-.btn-dark{background:var(--dark);color:#fff}
-.btn-line{border:1.5px solid var(--ink)}
-.collage{position:relative;height:430px}
-.collage img{position:absolute;border-radius:14px;box-shadow:0 24px 50px rgba(20,26,38,.18);border:1px solid var(--line);background:#fff}
-.collage .c1{width:80%;top:0;right:0;transform:rotate(2deg)}
-.collage .c2{width:62%;bottom:10px;left:0;transform:rotate(-3deg)}
-.collage .c3{width:46%;bottom:-6px;right:4%;transform:rotate(4deg)}
+/* ---------- hero ---------- */
+.hero{position:relative;padding:76px 0 40px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(600px 380px at 78% 18%,color-mix(in srgb,var(--brand-2) 22%,transparent),transparent 70%),
+  radial-gradient(520px 340px at 100% 60%,color-mix(in srgb,var(--brand-3) 14%,transparent),transparent 70%),
+  radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 0) 0 0/26px 26px;
+  -webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.25fr .9fr;gap:56px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:6px 14px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface);font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--brand-1);box-shadow:0 0 0 4px var(--accent-soft)}
+.hero h1{font-size:clamp(40px,5.6vw,68px);font-weight:700;margin:22px 0 10px;line-height:1.12}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-family:var(--display);font-size:21px;font-weight:500;color:var(--ink-2);margin-bottom:18px}
+.lead{font-size:17px;color:var(--ink-2);max-width:620px;margin:0 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);font-size:13px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.dot.o14{background:var(--o14)}.dot.o18{background:var(--o18)}.dot.n8n{background:var(--n8n)}.dot.line{background:var(--line-green)}.dot.gray{background:var(--muted)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:16px;font-weight:700;font-family:var(--display);font-size:15.5px;border:1px solid var(--line-2);background:var(--surface);transition:.15s}
+.btn:hover{transform:translateY(-1px);border-color:var(--accent)}
+.btn.primary{background:var(--grad);border:0;color:#fff;box-shadow:var(--glow)}
+.btn.ghost{background:none;border-color:transparent;color:var(--ink-2)}
+.photo-wrap{position:relative;justify-self:center;width:min(340px,100%)}
+.photo{position:relative;border-radius:34px;padding:4px;background:var(--grad);box-shadow:var(--glow)}
+.photo img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%;border-radius:30px;background:#bcd3ee}
+.float{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:16px;background:color-mix(in srgb,var(--surface) 88%,transparent);border:1px solid var(--line-2);backdrop-filter:blur(10px);box-shadow:var(--shadow-lg);white-space:nowrap}
+.float .tile{width:36px;height:36px;border-radius:11px}
+.float b{display:block;font-family:var(--display);font-size:18px;line-height:1.1}
+.float small{font-size:12px;color:var(--muted)}
+.f1{left:-62px;top:44px}.f2{right:-58px;top:44%}.f3{left:-40px;bottom:120px}
+.info{margin:-34px 18px 0;position:relative;padding:16px 20px;border-radius:16px;background:var(--surface);border:1px solid var(--line-2);box-shadow:var(--shadow-lg);font-size:14.5px;color:var(--ink-2);display:grid;gap:8px}
+.info div{display:flex;gap:10px}.info .ic{margin-top:4px;color:var(--muted)}
 
-/* metrics */
-.metrics{margin:36px auto 0}
-.metrics .grid{display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border:1px solid var(--line);border-radius:18px}
-.metric{padding:20px 22px;border-right:1px solid var(--line)}
-.metric:last-child{border-right:0}
-.metric b{display:block;font-size:32px;line-height:1.2;letter-spacing:-.5px}
-.metric b.hot{color:var(--accent)}
-.metric span{display:block;font-size:14.5px;font-weight:600;margin-top:2px}
-.metric small{display:block;color:var(--muted);font-size:12.5px;line-height:1.45;margin-top:3px}
-.mnote{font-size:12.5px;color:#8a93a5;margin-top:10px;text-align:right}
+.tile{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;color:#fff;background:linear-gradient(135deg,var(--tone,#4f46e5),var(--tone-2,#818cf8));box-shadow:0 8px 20px -10px var(--tone,#4f46e5);flex:none}
+.tile .ic{width:20px;height:20px}
 
-/* sections */
-section{padding:84px 0 0}
-.kicker{color:var(--accent);font-weight:600;font-size:14px;letter-spacing:.5px;text-transform:uppercase}
-h2{font-size:36px;line-height:1.25;letter-spacing:-.3px;margin:6px 0 10px}
-.lead{color:var(--muted);max-width:700px}
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:28px;margin-bottom:20px}
+.stat{position:relative;padding:22px 20px;border-radius:20px;background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.stat::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;background:radial-gradient(var(--accent-soft),transparent 70%)}
+.stat .sic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);margin-bottom:16px}
+.stat b{display:block;font-family:var(--display);font-size:36px;line-height:1.1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .k{font-weight:700;font-size:15px;margin-top:6px}
+.stat small{display:block;color:var(--muted);font-size:13px;line-height:1.5;margin-top:4px}
+.note{font-size:12.5px;color:var(--muted);text-align:right}
+
+/* ---------- sections ---------- */
+.section{padding:96px 0}
+.section-alt{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.eyebrow{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:var(--ink-2);margin-bottom:14px}
+.eyebrow em{font-style:normal;font-family:var(--mono);font-size:12px;font-weight:600;color:#fff;background:var(--grad);padding:3px 8px;border-radius:8px}
+.h2{font-size:clamp(30px,3.6vw,42px);font-weight:700;margin-bottom:14px}
+.sub{color:var(--ink-2);max-width:760px;margin:0 0 36px;font-size:16.5px}
 
 /* overview map */
-.map{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:18px;margin-top:30px;align-items:stretch}
-.col{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
-.col h4{font-size:13px;color:var(--muted);letter-spacing:.4px;margin-bottom:10px;text-transform:uppercase}
-.node{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:10px;background:var(--soft)}
-.node:last-child{margin-bottom:0}
-.node b{display:block;font-size:15px;font-weight:600}
-.node small{color:var(--muted);font-size:13px}
-.core{background:linear-gradient(160deg,#f4eef3,#eef0fb);border-color:#e2d8e6}
-.erp{background:#fff;border:1px solid #dfd2e3;border-radius:14px;padding:14px 16px;margin-bottom:12px}
-.erp b{font-size:16px}
-.erp .ver{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:0 8px;margin-left:6px;background:#714B67;color:#fff}
-.erp .ver.next{background:#2f6fde}
-.erp small{display:block;color:var(--muted);font-size:13px}
-.arrow{text-align:center;color:#9aa3b5;font-size:13px;margin:-4px 0 8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips a{font-size:13.5px;background:#fff;border:1px solid #dcd3e0;border-radius:999px;padding:4px 12px;color:#5b3d55}
-.chips a:hover{border-color:#714B67}
-.links{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:10px 0 0}
-.links span{font-size:11.5px;font-family:ui-monospace,Consolas,monospace;background:#fff;border:1px dashed #c9cfdb;border-radius:6px;padding:1px 7px;color:#5d6778}
-.activity{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 24px}
-.activity .head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
-.activity .head b{color:var(--ink);font-size:15px}
-.bars{display:grid;grid-template-columns:repeat(8,1fr);gap:12px;align-items:end;height:150px;margin-top:14px}
-.bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
-.bar i{display:block;width:100%;max-width:56px;background:linear-gradient(180deg,#e0612b,#f19a6b);border-radius:8px 8px 3px 3px}
-.bar em{font-style:normal;font-size:13px;font-weight:600;margin-bottom:4px}
-.bar small{font-size:12.5px;color:var(--muted);margin-top:6px}
+.map{display:grid;grid-template-columns:1fr auto 1.25fr auto 1fr;gap:0;align-items:center}
+.mcol h4{font-family:var(--font);font-size:14px;color:var(--muted);font-weight:700;margin-bottom:12px}
+.node{padding:13px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line-2);margin-bottom:12px;border-left:3px solid var(--brand-1)}
+.mcol.right .node{border-left-color:var(--brand-3)}
+.node b{display:block;font-family:var(--display);font-size:15.5px}
+.node span{font-size:13.5px;color:var(--muted)}
+.conn{display:flex;flex-direction:column;gap:10px;padding:0 10px;align-items:center}
+.conn span{font-family:var(--mono);font-size:11px;padding:3px 8px;border:1px solid var(--line-2);border-radius:8px;color:var(--ink-2);background:var(--bg);white-space:nowrap}
+.core{position:relative;padding:26px;border-radius:26px;background:linear-gradient(160deg,color-mix(in srgb,var(--brand-1) 34%,var(--surface)),var(--surface) 70%);border:1px solid color-mix(in srgb,var(--brand-1) 40%,var(--line-2));box-shadow:var(--glow);overflow:hidden}
+.core::after{content:"";position:absolute;right:-60px;bottom:-60px;width:200px;height:200px;background:radial-gradient(color-mix(in srgb,var(--brand-3) 35%,transparent),transparent 70%)}
+.core h3{font-size:19px}.core p{font-size:13.5px;color:var(--ink-2);margin:4px 0 16px}
+.core .grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.core a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-2);background:color-mix(in srgb,var(--bg) 55%,transparent);font-size:14px;font-weight:600;transition:.15s}
+.core a:hover{border-color:var(--accent);color:var(--accent)}
+.core a .ic{width:14px;height:14px;color:var(--muted)}
+.flowbar{margin-top:26px;padding:16px;border:1px dashed var(--line-2);border-radius:18px;display:flex;justify-content:center;flex-wrap:wrap;gap:12px 16px;align-items:center;font-size:14.5px;color:var(--ink-2)}
+.flowbar b{color:var(--ink);display:inline-flex;align-items:center;gap:8px}
+.flowbar .ic{width:15px;height:15px;color:var(--muted)}
 
-/* work groups */
-.gnav{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 6px}
-.gnav a{font-size:14.5px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 16px;color:var(--muted)}
-.gnav a:hover{border-color:var(--ink);color:var(--ink)}
-.group{margin-top:54px}
-.ghead{display:flex;align-items:center;gap:14px;margin-bottom:6px}
-.gnum{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-weight:700;color:#fff;background:var(--tone);flex:none}
-.ghead h3{font-size:25px;line-height:1.3}
-.gdesc{color:var(--muted);margin:0 0 20px 52px;max-width:720px}
-.featured{display:grid;grid-template-columns:1.25fr 1fr;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;cursor:pointer;margin-bottom:22px;transition:box-shadow .2s}
-.featured:hover{box-shadow:0 20px 50px rgba(20,26,38,.1)}
-.featured .pic{background:var(--tint);padding:22px;display:flex;align-items:center}
-.featured .pic img{border-radius:12px;box-shadow:0 12px 30px rgba(20,26,38,.12)}
-.featured .txt{padding:32px 34px;display:flex;flex-direction:column}
-.featured h3{font-size:25px;line-height:1.35;margin:10px 0 10px}
-.featured p{color:var(--muted)}
-.result{display:flex;gap:14px;align-items:center;background:#fff5ef;border-radius:14px;padding:13px 18px;margin:18px 0 4px}
-.result b{font-size:27px;color:var(--accent);line-height:1;white-space:nowrap}
-.result span{font-size:14px;color:#6b4a3a;line-height:1.5}
-.more{margin-top:auto;padding-top:16px;font-weight:600;color:var(--accent-2)}
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-.cards.three{grid-template-columns:repeat(3,1fr)}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
-.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(20,26,38,.1)}
-.card .pic{aspect-ratio:16/10;overflow:hidden;background:#f0f1f5}
-.card .pic img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
-.card:hover .pic img{transform:scale(1.04)}
-.card .txt{padding:18px 22px 22px;display:flex;flex-direction:column;flex:1}
-.card h3{font-size:18px;line-height:1.4;margin:6px 0 6px}
-.card p{color:var(--muted);font-size:14.5px;flex:1}
-.cat{display:flex;gap:6px;flex-wrap:wrap}
-.cat span{font-size:12px;font-weight:600;border-radius:6px;padding:1px 8px;background:#f1f3f7;color:#4a5466}
-.cat span.AI{background:#f3ecff;color:#6b3fc0}
-.cat span.n8n{background:#fff1e6;color:#b4541b}
-.cat span.Odoo{background:#f6ecf3;color:#714B67}
-.cat span.Data{background:#e8f2ff;color:#2456b8}
-.cat span.team{background:#e9f7ef;color:#1d7a46}
-.tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
-.tools span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:1px 10px;color:var(--muted)}
-.hide{display:none !important}
+/* work */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:22px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.tab{display:inline-flex;align-items:center;gap:9px;padding:6px 15px 6px 6px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);font-weight:600;font-size:14.5px}
+.tab i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font-style:normal;font-size:12.5px;color:#fff;background:linear-gradient(135deg,var(--tone),var(--tone-2))}
+.tab:hover{border-color:var(--tone-2)}
+.cat{padding-top:44px}
+.cat-head{display:flex;align-items:center;gap:18px;padding-bottom:22px;position:relative;margin-bottom:24px}
+.cat-head::after{content:"";position:absolute;left:0;bottom:0;width:70%;height:2px;background:linear-gradient(90deg,var(--tone-2),transparent)}
+.cat-head .tile{width:58px;height:58px;border-radius:18px}.cat-head .tile .ic{width:24px;height:24px}
+.cat-head small{display:block;font-family:var(--mono);font-size:12px;font-weight:600;color:var(--tone-2)}
+.cat-head h3{font-size:30px}
+.cat-head p{margin:2px 0 0;color:var(--ink-2)}
+.count{margin-left:auto;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;border:1px solid var(--line-2);color:var(--ink-2);white-space:nowrap}
 
-/* n8n */
-.n8n-intro{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;margin:26px 0 30px}
-.n8n-intro img{border-radius:16px;border:1px solid var(--line);box-shadow:0 16px 40px rgba(20,26,38,.1)}
-.n8n-intro ul{list-style:none;margin-top:14px}
-.n8n-intro li{padding:7px 0 7px 26px;position:relative;color:#3a4354;border-bottom:1px solid var(--line);font-size:15px}
-.n8n-intro li::before{content:"";position:absolute;left:4px;top:15px;width:9px;height:9px;border-radius:50%;background:#ea4b71}
+.proj{position:relative;margin-bottom:22px;padding:30px 32px 10px;border-radius:var(--radius);background:linear-gradient(170deg,color-mix(in srgb,var(--tone) 9%,var(--surface)),var(--surface) 45%);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
+.proj::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--tone),var(--tone-2))}
+.ph{display:flex;gap:16px;align-items:flex-start;margin-bottom:16px}
+.ph .tile{width:52px;height:52px;border-radius:16px}
+.ph .eye{font-size:13px;font-weight:700;color:var(--tone-2);margin-bottom:2px}
+.ph h3{font-size:23px}
+.ph .lede{margin:6px 0 0;color:var(--muted);font-size:15px;max-width:720px}
+.pstat{margin-left:auto;text-align:right;flex:none;max-width:220px}
+.pstat b{display:block;font-family:var(--display);font-size:34px;line-height:1.1;color:var(--tone-2)}
+.pstat span{font-size:12.5px;color:var(--muted);line-height:1.4;display:block}
+.teamnote{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--brand-3) 9%,transparent);border:1px solid color-mix(in srgb,var(--brand-3) 28%,transparent);font-size:14px;color:var(--ink-2)}
+.teamnote .ic{color:var(--brand-3);margin-top:3px}
+.badge-team{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--brand-3) 16%,transparent);color:var(--brand-3);margin-left:8px;vertical-align:middle}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:22px}
+.pgrid h4{font-size:15.5px;margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.pgrid p{margin:0;color:var(--ink-2)}
+.resbox{padding:18px 20px;border-radius:16px;background:color-mix(in srgb,var(--tone) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--tone) 30%,var(--line))}
+.resbox ul,.build{margin:0;padding:0;list-style:none}
+.resbox li,.build li{position:relative;padding-left:22px;margin:6px 0;color:var(--ink-2)}
+.resbox li::before,.build li::before{content:"";position:absolute;left:4px;top:.72em;width:8px;height:8px;border-radius:2px;transform:rotate(45deg);background:var(--tone-2)}
+.gal{margin-top:24px}
+.galhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:13.5px;font-weight:700;color:var(--muted)}
+.galhead div{display:flex;gap:8px}
+.galhead button{width:34px;height:34px}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+.track figure{margin:0;flex:none;scroll-snap-align:start}
+.single figure{width:min(100%,calc(var(--ghs) * var(--ar)),900px)}
+.multi figure{width:min(86%,calc(var(--gh) * var(--ar)))}
+.win{border-radius:14px;overflow:hidden;border:1px solid var(--line-2);background:var(--frame);box-shadow:var(--shadow-lg);cursor:zoom-in;transition:.2s}
+.win:hover{transform:translateY(-2px);border-color:var(--tone-2)}
+.win .bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:var(--surface-3)}
+.win .bar>i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.win .bar>i:nth-child(2){background:#febc2e}.win .bar>i:nth-child(3){background:#28c840}
+.win .bar span{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--ink-2)}
+.win img{width:100%;height:auto;background:#fff}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:10px;line-height:1.5}
+details{margin-top:22px;border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:16px 0;font-weight:700;font-size:15px;color:var(--tone-2)}
+summary::-webkit-details-marker{display:none}
+summary .ic{width:16px;height:16px;transition:.2s}
+details[open] summary .ic{transform:rotate(90deg)}
+details .inner{padding:0 0 20px}
+.tools-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tools-row span{font-family:var(--mono);font-size:11.5px;padding:3px 9px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
 
-/* approach + skills */
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:28px}
-.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
-.step em{font-style:normal;font-weight:700;color:var(--accent);font-size:14px}
-.step b{display:block;font-size:16.5px;line-height:1.4;margin:6px 0 8px}
-.step p{font-size:14px;color:var(--muted)}
-.skills{margin-top:24px;border-top:1px solid var(--line)}
-.skills div{display:grid;grid-template-columns:190px 1fr;gap:18px;padding:13px 0;border-bottom:1px solid var(--line)}
-.skills b{font-size:15px}
-.skills p{display:flex;flex-wrap:wrap;gap:7px}
-.skills p span{background:#fff;border:1px solid var(--line);border-radius:9px;padding:2px 11px;font-size:14px}
+/* n8n intro */
+.n8n-intro{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;margin-bottom:40px}
+.n8n-intro ul{list-style:none;margin:0;padding:0}
+.n8n-intro li a{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);color:var(--ink-2);font-weight:500}
+.n8n-intro li a:hover{color:var(--ink)}
+.n8n-intro li .tile{width:30px;height:30px;border-radius:9px}.n8n-intro li .tile .ic{width:15px;height:15px}
 
-/* contact + footer */
-.contact{background:var(--dark);color:#fff;border-radius:24px;padding:40px;margin:96px 0 36px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;position:relative;overflow:hidden}
-.contact::before{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(224,97,43,.35),transparent 70%);top:-170px;right:-100px}
-.contact h2{color:#fff;font-size:28px;margin:0}
-.contact p{color:#b9c1d0;font-size:15px}
-.contact .btn{background:var(--accent);color:#fff;position:relative}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:0 0 40px}
+/* approach */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.step{position:relative;padding:22px 20px;border-radius:20px;background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.step::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--tone),var(--tone-2))}
+.step .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.step .tile{width:36px;height:36px;border-radius:11px}.step .tile .ic{width:17px;height:17px}
+.step em{font-style:normal;font-family:var(--display);font-weight:700;font-size:24px;color:var(--tone-2)}
+.step b{display:block;font-family:var(--display);font-size:16.5px;line-height:1.35;margin-bottom:8px}
+.step p{margin:0;font-size:14px;color:var(--ink-2);line-height:1.6}
 
-/* modal */
-dialog{margin:auto;border:0;border-radius:22px;padding:0;max-width:980px;width:calc(100% - 32px);max-height:calc(100vh - 40px);box-shadow:0 30px 80px rgba(0,0,0,.35)}
-dialog::backdrop{background:rgba(20,26,38,.55);backdrop-filter:blur(3px)}
-.m-pic{background:#eef0f6}
-.m-pic img{width:100%}
-.thumbs{display:flex;gap:10px;padding:14px 34px 0;flex-wrap:wrap}
-.thumbs button{border:2px solid transparent;border-radius:10px;padding:0;overflow:hidden;cursor:pointer;width:120px;background:none;opacity:.6}
-.thumbs button.on{border-color:var(--accent);opacity:1}
-.thumbs img{display:block;width:100%}
-.m-body{padding:26px 34px 32px}
-.m-body h3{font-size:27px;line-height:1.3;margin:8px 0 16px}
-.m-team{background:#e9f7ef;color:#1d6b3f;border-radius:12px;padding:10px 14px;font-size:14px;margin:-4px 0 16px}
-.m-grid{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:16px}
-.m-grid > div{background:#f7f8fa;border-radius:14px;padding:16px 18px}
-.m-grid h4{font-size:14px;color:var(--accent);margin-bottom:6px;letter-spacing:.3px}
-.m-grid p{font-size:15px;color:#333c4d}
-.m-grid ul{padding-left:18px;font-size:14.5px;color:#333c4d}
-.m-grid li{margin-bottom:5px}
-.close{position:sticky;top:12px;float:right;margin:12px 12px 0 0;width:40px;height:40px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:20px;cursor:pointer;z-index:2}
-.disclaim{font-size:12.5px;color:#8a93a5;margin-top:16px}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.skill{position:relative;padding:22px;border-radius:20px;background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.skill::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--tone),var(--tone-2))}
+.skill h4{display:flex;align-items:center;gap:12px;font-size:17px;margin-bottom:16px}
+.skill .tile{width:36px;height:36px;border-radius:11px}.skill .tile .ic{width:17px;height:17px}
+.skill .chips{gap:7px}.skill .chip{font-size:12.5px;padding:4px 10px}
 
+/* timeline */
+.tl-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:22px}
+.panel{padding:24px 26px;border-radius:22px;background:var(--surface);border:1px solid var(--line)}
+.panel h4{display:flex;justify-content:space-between;align-items:center;font-size:16.5px;margin-bottom:18px;flex-wrap:wrap;gap:8px}
+.legend{display:flex;gap:14px;font-family:var(--font);font-size:13px;font-weight:600;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px}
+.chart{display:flex;align-items:flex-end;gap:12px;height:270px;padding-top:26px;border-bottom:1px solid var(--line-2)}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative}
+.col em{font-style:normal;font-size:12.5px;font-weight:700;margin-bottom:6px}
+.col .stack{width:min(46px,80%);display:flex;flex-direction:column-reverse;border-radius:8px 8px 3px 3px;overflow:hidden}
+.col .stack i{display:block}
+.months{display:flex;gap:12px;margin-top:8px}.months span{flex:1;text-align:center;font-size:12.5px;color:var(--muted)}
+.chart-note{font-size:13px;color:var(--muted);margin-top:14px}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:79px;top:8px;bottom:8px;width:2px;background:var(--line-2)}
+.tl li{display:grid;grid-template-columns:70px 1fr;gap:22px;padding:7px 0;position:relative;font-size:14.5px;color:var(--ink-2)}
+.tl li b{text-align:right;font-family:var(--display);font-size:13.5px;color:var(--accent);white-space:nowrap}
+.tl li::after{content:"";position:absolute;left:74px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--brand-1);box-shadow:0 0 0 4px var(--accent-soft)}
+
+/* modules */
+.mod-tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.search{flex:1;min-width:240px;display:flex;align-items:center;gap:10px;padding:0 16px;border-radius:14px;border:1px solid var(--line-2);background:var(--surface)}
+.search input{flex:1;border:0;background:none;color:var(--ink);font:inherit;padding:12px 0;outline:none}
+.search .ic{color:var(--muted)}
+.fchip{border:1px solid var(--line-2);background:var(--surface);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.fchip.on{background:var(--grad);border-color:transparent;color:#fff}
+.fchip small{opacity:.75;margin-left:4px}
+.mcount{font-size:13px;color:var(--muted);margin:0 0 12px}
+.mods{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--surface)}
+.mod{display:grid;grid-template-columns:1fr auto;gap:18px;padding:16px 20px;border-top:1px solid var(--line)}
+.mod:first-child{border-top:0}
+.mod b{font-family:var(--display);font-size:15.5px}
+.mod code{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-left:8px}
+.mod p{margin:3px 0 0;font-size:14px;color:var(--ink-2)}
+.mod .meta{display:flex;flex-direction:column;align-items:flex-end;gap:5px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.mod .meta .v{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink)}
+.mod .meta .c{padding:1px 9px;border-radius:999px;border:1px solid var(--line-2)}
+.empty{padding:24px;text-align:center;color:var(--muted)}
+
+/* contact */
+.contact{display:flex;align-items:center;gap:28px;padding:36px 40px;border-radius:28px;background:linear-gradient(120deg,#818cf8,#a78bfa 50%,#22d3ee);color:#0b1020;box-shadow:var(--glow)}
+.contact img{width:110px;height:110px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:4px solid rgba(255,255,255,.85)}
+.contact .eyebrow{color:#1e1b4b;margin-bottom:6px}.contact .eyebrow em{background:rgba(255,255,255,.4);color:#1e1b4b}
+.contact h2{font-size:38px;color:#0b1020}
+.contact p{margin:4px 0 0;color:#1e1b4b}
+.contact .btn{margin-left:auto;background:#0b1020;color:#fff;border:0}
+.footer{padding:30px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* lightbox */
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(2,4,10,.92);display:flex;align-items:center;justify-content:center;gap:16px;padding:20px}
+.lightbox[hidden]{display:none}
+.lb-figure{margin:0;max-width:min(1400px,88vw);text-align:center}
+.lb-figure img{max-width:100%;max-height:82vh;margin:0 auto;border-radius:10px;background:#fff}
+.lb-figure figcaption{color:#c3cbe0;margin-top:12px}
+.lightbox .icon-btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
+.lb-close{position:absolute;top:18px;right:18px}
+
+/* responsive */
 @media (max-width:1100px){
-  .metrics .grid{grid-template-columns:repeat(3,1fr)}
-  .metric:nth-child(3){border-right:0}
-  .metric:nth-child(-n+3){border-bottom:1px solid var(--line)}
-  .steps{grid-template-columns:repeat(2,1fr)}
-  .cards.three{grid-template-columns:repeat(2,1fr)}
+  .nav{display:none}.tools{margin-left:auto}
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .skills{grid-template-columns:repeat(2,1fr)}
+  .map{grid-template-columns:1fr}.conn{flex-direction:row;justify-content:center;padding:4px 0 14px}
 }
-@media (max-width:900px){
-  .hero .wrap{grid-template-columns:1fr}
-  .hero h1{font-size:36px}
-  .collage{height:300px}
-  .map{grid-template-columns:1fr}
-  .featured{grid-template-columns:1fr}
-  .featured .txt{padding:24px}
+@media (max-width:860px){
+  :root{--gh:210px;--ghs:320px}
+  .wrap{padding:0 18px}
+  .hero{padding-top:44px}
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .photo-wrap{width:min(280px,80%)}
+  .f1{left:-48px}.f2{right:-48px}.f3{left:-36px}
+  .stats{grid-template-columns:1fr 1fr}
+  .section{padding:68px 0}
+  .proj{padding:24px 18px 6px}
+  .ph{flex-wrap:wrap}.pstat{margin-left:0;text-align:left;width:100%;max-width:none;display:flex;align-items:baseline;gap:10px}
+  .pgrid{grid-template-columns:1fr;gap:18px}
+  .cat-head{flex-wrap:wrap}.cat-head h3{font-size:24px}.count{margin-left:0}
   .n8n-intro{grid-template-columns:1fr}
-  .m-grid{grid-template-columns:1fr}
-  .gdesc{margin-left:0}
+  .steps{grid-template-columns:1fr 1fr}
+  .skills{grid-template-columns:1fr}
+  .tl-grid{grid-template-columns:1fr}
+  .mod{grid-template-columns:1fr}.mod .meta{flex-direction:row;align-items:center;flex-wrap:wrap}
+  .contact{flex-direction:column;text-align:center;padding:30px 22px}.contact .btn{margin:0}.contact .eyebrow{justify-content:center}
+  .brand span{display:none}
 }
-@media (max-width:620px){
-  nav ul li.link{display:none}
-  .metrics .grid{grid-template-columns:repeat(2,1fr)}
-  .metric{border-right:0 !important;border-bottom:1px solid var(--line)}
-  .metric:nth-child(odd){border-right:1px solid var(--line) !important}
-  .metric:last-child{border-bottom:0;grid-column:span 2}
-  .cards,.cards.three,.steps{grid-template-columns:1fr}
-  h2{font-size:28px}
-  .bars{gap:6px}
-  .skills div{grid-template-columns:1fr;gap:6px}
-  .m-body{padding:22px 20px 26px}
-  .contact{padding:30px 24px}
-}
+@media (max-width:520px){.stats{gap:10px}.stat{padding:16px 14px}.stat b{font-size:28px}.stat:last-child{grid-column:1/-1}.f3{bottom:190px}.steps{grid-template-columns:1fr}.core .grid{grid-template-columns:1fr}.multi figure{width:86%}}
 </style>
 </head>
-<body data-lang="th">
-
-<nav id="nav">
-  <div class="wrap">
-    <a class="logo" href="#top">Apisit<b>.</b></a>
-    <ul>
-      <li class="link"><a href="#overview"><span class="th">ภาพรวม</span><span class="en">Overview</span></a></li>
-      <li class="link"><a href="#work"><span class="th">ผลงาน Odoo</span><span class="en">Odoo work</span></a></li>
-      <li class="link"><a href="#n8n">n8n</a></li>
-      <li class="link"><a href="#approach"><span class="th">วิธีทำงาน</span><span class="en">Approach</span></a></li>
-      <li><button class="lang" id="langBtn" type="button">EN</button></li>
-    </ul>
-  </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="wrap">
-    <div>
-      <div class="hello"><img src="profile.jpg" alt=""><span class="th">อภิสิทธิ์ ชัยสิริรุ่งเรือง (แมน) · Odoo ERP Developer</span><span class="en">Apisit Chaisirirungruang (Man) · Odoo ERP Developer</span></div>
-      <h1 class="th">ผมสร้าง <em>ระบบ ERP และ Automation</em> ที่ช่วยให้คนทำงานน้อยลง</h1>
-      <h1 class="en">I build <em>ERP systems &amp; automation</em> that take work off people's plates</h1>
-      <p class="th">เขียนโมดูล Odoo 14 ร่วมย้ายระบบขึ้น Odoo 18 ทำ workflow อัตโนมัติบน n8n และใช้ AI ตรวจเอกสารบัญชี ทุกงานในหน้านี้ใช้งานจริงในองค์กร</p>
-      <p class="en">I write Odoo 14 modules, help migrate the group to Odoo 18, build n8n automations and use AI to check accounting documents. Everything on this page is in real daily use.</p>
-      <p class="where th"><b>กลุ่มบริษัท นภดล</b> · 5 บริษัทในเครือ (เช่าอุปกรณ์ก่อสร้าง · ขายสินค้า · ขนส่ง)</p>
-      <p class="where en"><b>Noppadol Group</b> · 5 companies (construction equipment rental · trading · logistics)</p>
-      <div class="cta">
-        <a class="btn btn-dark" href="#work"><span class="th">ดูผลงาน</span><span class="en">See the work</span> →</a>
-        <a class="btn btn-line" href="#n8n"><span class="th">งาน n8n</span><span class="en">n8n workflows</span></a>
-      </div>
-    </div>
-    <div class="collage" aria-hidden="true">
-      <img class="c1" src="images/real-lineoa.png" alt="">
-      <img class="c2" src="images/real-receipt-2.png" alt="">
-      <img class="c3" src="images/real-ai-it-line.png" alt="">
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top"><img src="profile.jpg" alt=""><span id="brandName"></span></a>
+    <nav class="nav" id="nav"></nav>
+    <div class="tools">
+      <div class="lang-switch" id="langSwitch"><button data-lang="th">TH</button><button data-lang="en">EN</button></div>
+      <button class="icon-btn" id="themeBtn" aria-label="Theme"></button>
     </div>
   </div>
 </header>
 
-<div class="wrap metrics">
-  <div class="grid">
-    <div class="metric"><b>116</b><span>commit <span class="th">ใน Git</span><span class="en">in Git</span></span><small class="th">พ.ค.–ธ.ค. 2569 · Odoo 14 และ 18</small><small class="en">May–Dec 2026 · Odoo 14 and 18</small></div>
-    <div class="metric"><b>13</b><span class="th">โมดูลใหม่ที่สร้างเอง</span><span class="en">new modules I created</span><small class="th">บน Odoo 14</small><small class="en">on Odoo 14</small></div>
-    <div class="metric"><b>57</b><span class="th">โมดูลที่ลงมือแก้</span><span class="en">modules I changed</span><small class="th">รวมโมดูลใหม่ 13 ตัว</small><small class="en">including the 13 new ones</small></div>
-    <div class="metric"><b>7</b><span class="th">workflow บน n8n</span><span class="en">n8n workflows</span><small class="th">ทำงานอัตโนมัติทุกวัน</small><small class="en">running every day</small></div>
-    <div class="metric"><b class="hot">−72%</b><span class="th">เคสแจ้งปัญหา IT</span><span class="en">IT support cases</span><small class="th">ต่อเดือน หลังมีผู้ช่วย AI-IT</small><small class="en">per month after the AI-IT assistant</small></div>
-  </div>
-  <p class="mnote th">นับจาก Git และระบบจริง ณ 15 ธ.ค. 2569</p>
-  <p class="mnote en">Counted from Git and the live systems on 15 Dec 2026</p>
+<main id="main">
+  <section class="hero" id="top"><div class="wrap" id="hero"></div></section>
+  <div class="wrap"><div class="stats" id="stats"></div><div class="note" id="statNote"></div></div>
+  <section class="section" id="overview"><div class="wrap" id="overviewInner"></div></section>
+  <section class="section section-alt" id="work"><div class="wrap" id="workInner"></div></section>
+  <section class="section" id="n8n"><div class="wrap" id="n8nInner"></div></section>
+  <section class="section section-alt" id="approach"><div class="wrap" id="approachInner"></div></section>
+  <section class="section" id="skills"><div class="wrap" id="skillsInner"></div></section>
+  <section class="section section-alt" id="timeline"><div class="wrap" id="timelineInner"></div></section>
+  <section class="section" id="modules"><div class="wrap" id="modulesInner"></div></section>
+  <section class="section section-alt" id="contact"><div class="wrap" id="contactInner"></div></section>
+</main>
+<footer class="footer"><div class="wrap" id="footer"></div></footer>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="icon-btn lb-close" id="lbClose" aria-label="Close"></button>
+  <button class="icon-btn" id="lbPrev" aria-label="Previous"></button>
+  <figure class="lb-figure"><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="icon-btn" id="lbNext" aria-label="Next"></button>
 </div>
 
-<main class="wrap">
-
-  <section id="overview">
-    <div class="kicker"><span class="th">ภาพรวม</span><span class="en">Overview</span></div>
-    <h2 class="th">ระบบที่ผมดูแลอยู่</h2>
-    <h2 class="en">The systems I work on</h2>
-    <p class="lead th">พนักงานทุกสาขาทำงานบน Odoo ส่วนงานที่อยู่นอก Odoo เช่น อีเมลธนาคาร แชทลูกค้า และไฟล์ภาษี ผมเชื่อมเข้ามาด้วย n8n กดหัวข้อตรงกลางเพื่อไปดูผลงานในหมวดนั้น</p>
-    <p class="lead en">Every branch works in Odoo. What lives outside it, such as bank emails, customer chats and tax files, I connect with n8n. Click a topic in the middle to jump to that work.</p>
-
-    <div class="map">
-      <div class="col">
-        <h4 class="th">ผู้ใช้งาน</h4><h4 class="en">Users</h4>
-        <div class="node"><b class="th">พนักงานสาขาและบัญชี</b><b class="en">Branch &amp; accounting staff</b><small class="th">เว็บ Odoo + ผู้ช่วย AI-IT</small><small class="en">Odoo web + AI-IT assistant</small></div>
-        <div class="node"><b class="th">ผู้บริหาร</b><b class="en">Management</b><small class="th">ดูตัวเลขใน Google Sheets</small><small class="en">Numbers in Google Sheets</small></div>
-        <div class="node"><b class="th">ลูกค้า</b><b class="en">Customers</b><small class="th">คุยผ่าน LINE OA</small><small class="en">Chat through LINE OA</small></div>
-        <div class="links"><span>XML-RPC</span><span>JSON-RPC</span><span>Webhook</span></div>
-      </div>
-      <div class="col core">
-        <h4>ERP</h4>
-        <div class="erp"><b>Odoo 14</b><span class="ver">5 DB</span><small class="th">ระบบที่ใช้งานอยู่ แยกฐานตามบริษัท</small><small class="en">Live system, one database per company</small></div>
-        <div class="arrow">↓ <span class="th">กำลังย้าย (งานทีม)</span><span class="en">migrating (team project)</span></div>
-        <div class="erp"><b>Odoo 18</b><span class="ver next">1 DB</span><small class="th">ฐานเดียว 5 บริษัท แยกด้วยบริษัทและสาขา</small><small class="en">One database, five companies, split by company and branch</small></div>
-        <div class="chips">
-          <a href="#g-sales"><span class="th">เช่าและขาย</span><span class="en">Rental &amp; sales</span></a>
-          <a href="#g-acc"><span class="th">บัญชีและภาษีไทย</span><span class="en">Accounting &amp; Thai tax</span></a>
-          <a href="#receipt"><span class="th">AI ตรวจเอกสาร</span><span class="en">AI document checks</span></a>
-          <a href="#g-docs"><span class="th">เอกสารและการพิมพ์</span><span class="en">Forms &amp; printing</span></a>
-          <a href="#g-mig"><span class="th">ย้ายระบบ</span><span class="en">Migration</span></a>
-        </div>
-      </div>
-      <div class="col">
-        <h4 class="th">เชื่อมต่อภายนอก</h4><h4 class="en">Connected services</h4>
-        <div class="node"><b>n8n · 7 workflow</b><small class="th">อีเมลธนาคาร บิล แชท และไฟล์ภาษี</small><small class="en">Bank emails, bills, chats and tax files</small></div>
-        <div class="node"><b>AI</b><small>Gemini · Claude · Qwen</small></div>
-        <div class="node"><b>Google</b><small>Sheets · Drive · Gmail</small></div>
-        <div class="node"><b class="th">ภายนอกอื่น ๆ</b><b class="en">Others</b><small class="th">LINE · RD Prep ของกรมสรรพากร</small><small class="en">LINE · Revenue Department RD Prep</small></div>
-      </div>
-    </div>
-
-    <div class="activity">
-      <div class="head"><b class="th">commit ของผมรายเดือน (Odoo 14 + 18)</b><b class="en">My commits per month (Odoo 14 + 18)</b><span class="th">รวม 116 commit · พ.ค.–ธ.ค. 2569</span><span class="en">116 commits · May–Dec 2026</span></div>
-      <div class="bars" id="bars"></div>
-    </div>
-  </section>
-
-  <section id="work">
-    <div class="kicker"><span class="th">ผลงาน Odoo</span><span class="en">Odoo work</span></div>
-    <h2 class="th">งานที่ใช้งานจริงในองค์กร</h2>
-    <h2 class="en">Work in production</h2>
-    <p class="lead th">คลิกที่ผลงานเพื่อดูปัญหา สิ่งที่ทำ ผลลัพธ์ และภาพเพิ่มเติม · ทุกภาพเป็นภาพหน้าจอจริง เบลอชื่อลูกค้าและบุคคลแล้ว ภาพ Odoo 18 ถ่ายจากฐานทดสอบ · ป้าย “งานทีม” คืองานที่ทำร่วมกับทีม IT</p>
-    <p class="lead en">Click a project for the problem, what was built, the result and more screens. All images are real screenshots with customer and personal names blurred; Odoo 18 screens come from the test database. “Team” marks work done together with the IT team.</p>
-    <div class="gnav" id="gnav"></div>
-    <div id="groups"></div>
-  </section>
-
-  <section id="n8n">
-    <div class="kicker">n8n Automation</div>
-    <h2 class="th">งานอัตโนมัตินอก Odoo</h2>
-    <h2 class="en">Automation outside Odoo</h2>
-    <div class="n8n-intro">
-      <div>
-        <p class="lead th">ข้อมูลหลายอย่างไม่ได้เกิดใน Odoo แต่มาทางอีเมล แชท หรือไฟล์ ผมใช้ n8n ดึงข้อมูลเหล่านี้ลง Google Sheets และ Drive ให้ทีมใช้ต่อได้ทันที โดยไม่ต้องคีย์มือ</p>
-        <p class="lead en">A lot of data never starts in Odoo; it arrives by email, chat or file. I use n8n to land it in Google Sheets and Drive so the team can use it straight away, without keying anything in.</p>
-        <ul id="n8nList"></ul>
-      </div>
-      <img src="images/real-n8n-list.png" alt="n8n workflows" loading="lazy">
-    </div>
-    <div class="cards three" id="n8nCards"></div>
-  </section>
-
-  <section id="approach">
-    <div class="kicker"><span class="th">วิธีทำงาน</span><span class="en">How I work</span></div>
-    <h2 class="th">หลักที่ใช้ทุกงาน</h2>
-    <h2 class="en">What every project follows</h2>
-    <div class="steps" id="steps"></div>
-  </section>
-
-  <section id="skills">
-    <div class="kicker"><span class="th">ทักษะ</span><span class="en">Skills</span></div>
-    <h2 class="th">เครื่องมือที่ใช้จริงในงานข้างบน</h2>
-    <h2 class="en">Tools used in the work above</h2>
-    <div class="skills" id="skillList"></div>
-  </section>
-
-  <div class="contact" id="contact">
-    <div>
-      <h2 class="th">สนใจคุยเรื่องงาน</h2><h2 class="en">Want to talk?</h2>
-      <p class="th">ERP, Automation และ AI สำหรับธุรกิจ ส่งอีเมลมาได้เลยครับ</p>
-      <p class="en">ERP, automation and AI for business. Drop me an email.</p>
-    </div>
-    <a class="btn" href="mailto:apisit.chai.m@gmail.com">✉ apisit.chai.m@gmail.com</a>
-  </div>
-</main>
-
-<footer>© 2026 Apisit Chaisirirungruang</footer>
-
-<dialog id="modal">
-  <button class="close" id="closeBtn" aria-label="close">✕</button>
-  <div class="m-pic"><img id="mImg" src="" alt=""></div>
-  <div class="thumbs" id="mThumbs"></div>
-  <div class="m-body">
-    <div class="cat" id="mCat"></div>
-    <h3 id="mTitle"></h3>
-    <div class="m-team hide" id="mTeam"></div>
-    <div class="m-grid">
-      <div><h4 class="th">ปัญหา</h4><h4 class="en">THE PROBLEM</h4><p id="mProb"></p></div>
-      <div><h4 class="th">สิ่งที่ทำ</h4><h4 class="en">WHAT WAS BUILT</h4><ul id="mBuild"></ul></div>
-      <div><h4 class="th">ผลลัพธ์</h4><h4 class="en">THE RESULT</h4><p id="mRes"></p></div>
-    </div>
-    <div class="tools" id="mTools"></div>
-    <p class="disclaim th">ภาพหน้าจอจริง เบลอชื่อลูกค้า ชื่อบุคคล และเลขบัญชีแล้ว · ภาพ Odoo 18 ถ่ายจากฐานทดสอบ</p>
-    <p class="disclaim en">Real screenshots with customer names, personal names and account numbers blurred. Odoo 18 screens come from the test database.</p>
-  </div>
-</dialog>
-
 <script>
+/* ---------- icons ---------- */
+const I = {
+ git:'<circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v3a6 6 0 0 0 6 6h3"/>',
+ layers:'<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ flow:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/>',
+ down:'<path d="m22 17-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/>',
+ refresh:'<path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/>',
+ box:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+ receipt:'<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+ printer:'<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',
+ spark:'<path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+ server:'<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>',
+ db:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+ chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',
+ file:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 13h6M9 17h6"/>',
+ users:'<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/>',
+ chev:'<path d="m9 6 6 6-6 6"/>', chevL:'<path d="m15 6-6 6 6 6"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ moon:'<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>',
+ arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+ building:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h.01M15 7h.01M9 11h.01M15 11h.01M9 15h.01M15 15h.01M10 21v-3h4v3"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+ x:'<path d="M18 6 6 18M6 6l12 12"/>',
+ shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+ link:'<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',
+ table:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/>',
+ bank:'<path d="M3 10 12 4l9 6"/><path d="M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/>',
+ card:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+ bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+ brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>',
+ tool:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/>',
+ chart:'<path d="M3 3v18h18"/><path d="M7 15v2M11 11v6M15 7v10M19 12v5"/>'
+};
+const ic = (n, c='') => `<svg class="ic ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
+
+/* ---------- screenshots: file, frame label, width, height, caption ---------- */
+const S = (f, k, w, h, th, en) => ({f, k, ar:(w/h).toFixed(3), th, en});
+
 /* ---------- groups of Odoo work ---------- */
 const G = [
- { id:'g-mig',  tone:'#4f46b8', tint:'#eef0fb', th:{t:'ย้ายระบบ Odoo 14 → 18', d:'โครงการหลักของทีม IT ที่ครอบทุกระบบด้านล่าง'}, en:{t:'Odoo 14 → 18 migration', d:'The IT team’s main project, covering every system below.'} },
- { id:'g-sales',tone:'#c2416b', tint:'#fbeef3', th:{t:'ขายและเช่า', d:'ธุรกิจหลักคือเช่าอุปกรณ์ก่อสร้าง ตั้งแต่ใบเสนอราคาจนคืนเงินประกัน'}, en:{t:'Sales & rental', d:'The core business is construction equipment rental, from quotation to deposit refund.'} },
- { id:'g-acc',  tone:'#c77a12', tint:'#fdf1e3', th:{t:'บัญชีและภาษี', d:'กฎภาษีไทยที่ Odoo มาตรฐานไม่มี และให้ AI ช่วยตรวจเอกสารบัญชี'}, en:{t:'Accounting & tax', d:'Thai tax rules standard Odoo lacks, and AI that checks accounting documents.'} },
- { id:'g-docs', tone:'#14866b', tint:'#e8f6f0', th:{t:'เอกสารและการพิมพ์', d:'แบบฟอร์มที่ต้องตรงกับกระดาษเดิมของบริษัท และสั่งพิมพ์ข้ามสาขา'}, en:{t:'Forms & printing', d:'Forms that must match the company’s paper documents, and printing across branches.'} },
- { id:'g-plat', tone:'#3b4a63', tint:'#eef1f6', th:{t:'AI ข้อมูล และการขึ้นระบบ', d:'ผู้ช่วย AI สำหรับพนักงาน ข้อมูลสำหรับผู้บริหาร และการขึ้นระบบจริงอย่างปลอดภัย'}, en:{t:'AI, data & releases', d:'An AI assistant for staff, data for management, and safe production releases.'} }
+ { id:'g-mig',   tone:'indigo',  icon:'refresh', th:{t:'ย้ายระบบ Odoo 14 → 18', d:'โครงการหลักของทีม IT ที่ครอบทุกระบบด้านล่าง'}, en:{t:'Odoo 14 → 18 migration', d:'The IT team’s main project, covering every system below.'} },
+ { id:'g-sales', tone:'rose',    icon:'box',     th:{t:'ขายและเช่า', d:'ธุรกิจหลักคือเช่าอุปกรณ์ก่อสร้าง ตั้งแต่ข้อมูลลูกค้าจนคืนเงินประกัน'}, en:{t:'Sales & rental', d:'The core business is construction equipment rental, from customer data to deposit refund.'} },
+ { id:'g-acc',   tone:'amber',   icon:'receipt', th:{t:'บัญชีและภาษี', d:'กฎภาษีไทยที่ Odoo มาตรฐานไม่มี และ AI ที่ช่วยตรวจเอกสารบัญชี'}, en:{t:'Accounting & tax', d:'Thai tax rules standard Odoo lacks, and AI that checks accounting documents.'} },
+ { id:'g-docs',  tone:'emerald', icon:'printer', th:{t:'เอกสารและการพิมพ์', d:'แบบฟอร์มที่ต้องตรงกับกระดาษเดิมของบริษัท และสั่งพิมพ์ข้ามสาขา'}, en:{t:'Forms & printing', d:'Forms that must match the company’s paper documents, and printing across branches.'} },
+ { id:'g-plat',  tone:'sky',     icon:'spark',   th:{t:'AI ข้อมูล และการขึ้นระบบ', d:'ผู้ช่วย AI สำหรับพนักงาน ข้อมูลสำหรับผู้บริหาร และการขึ้นระบบจริงอย่างปลอดภัย'}, en:{t:'AI, data & releases', d:'An AI assistant for staff, data for management, and safe production releases.'} }
 ];
 
 const P = [
- /* 1. migration (team) */
- { id:'migration', g:'g-mig', wide:true, team:true, imgs:['real-o18-branch.png'], cat:['Odoo'], tools:['Odoo 14','Odoo 18','Python','OWL','PostgreSQL','JasperReports'],
-   stat:{n:'5 → 1', th:'ฐานข้อมูล: 5 บริษัทรวมเป็นฐานเดียวบน Odoo 18', en:'databases: five companies merged into one on Odoo 18'},
-   th:{t:'ย้าย ERP 5 บริษัทจาก Odoo 14 ขึ้น Odoo 18', s:'รวม 5 ฐานข้อมูลเป็นฐานเดียว แยกข้อมูลด้วยบริษัทและสาขา โดยงานขายและบัญชีที่ใช้ทุกวันไม่หยุด',
+ { id:'migration', g:'g-mig', icon:'refresh', team:true, v:[14,18], tools:['Python','OWL','XML-RPC','PostgreSQL','JasperReports'],
+   imgs:[S('shot-o18-branch.png','Odoo 18',1440,696,'Odoo 18 (ฐานทดสอบ): เลือกสาขาจากแถบเมนู 5 บริษัทอยู่ในฐานเดียว','Odoo 18 (test database): pick the branch from the navbar, five companies in one database')],
+   stat:{n:'5 → 1', th:'ฐานข้อมูลบริษัท', en:'company databases'},
+   th:{e:'ทั้งองค์กร · 5 บริษัท', t:'ย้าย ERP 5 บริษัทจาก Odoo 14 ขึ้น Odoo 18', s:'รวม 5 ฐานข้อมูลเป็นฐานเดียว แยกข้อมูลด้วยบริษัทและสาขา โดยงานขายและบัญชีที่ใช้ทุกวันไม่หยุด',
        team:'งานทีม IT: พอร์ตโมดูลร่วมกัน บางส่วนผมแก้แล้วส่งให้เพื่อนในทีมเป็นคนรวมโค้ด',
        p:'ระบบเดิมแยก 5 บริษัทไว้คนละฐานข้อมูลบน Odoo 14 และมีโมดูลที่ทำขึ้นเองจำนวนมาก ต้องย้ายขึ้นรุ่นใหม่โดยงานเช่า ขาย และบัญชีที่ใช้ทุกวันไม่สะดุด',
        b:['พอร์ตโมดูลจาก Odoo 14 ขึ้น 18 และปรับหน้าจอให้เข้ากับรุ่นใหม่ (ร่วมกับทีม)','ตัวเลือกสาขาบนแถบเมนู และสาขาที่แยกตามบริษัท','ให้รหัสบัญชีมีขีด “-” ได้แบบ Odoo 14 เพื่อนำเข้าผังบัญชีเดิม','พอร์ต AI ตรวจใบเสร็จ Advance Clear ขึ้น Odoo 18','แก้สิทธิ์ข้ามบริษัทตอนค้นหาสาขาและภาษีค่าเช่า และแก้รายงาน Jasper ให้ภาษาไทยถูกต้อง'],
-       r:'Odoo 18 รวม 5 บริษัทไว้ในฐานเดียว เลือกดูข้อมูลรายสาขาได้จากแถบเมนู และทุกการแก้ผ่านฐานทดสอบก่อนขึ้นจริง'},
-   en:{t:'Moving five companies from Odoo 14 to Odoo 18', s:'Five databases merged into one, separated by company and branch, without stopping daily sales and accounting.',
+       r:['Odoo 18 รวม 5 บริษัทไว้ในฐานเดียว เลือกดูข้อมูลรายสาขาได้จากแถบเมนู','ทุกการแก้ผ่านฐานทดสอบก่อนขึ้นจริง']},
+   en:{e:'Company-wide · 5 companies', t:'Moving five companies from Odoo 14 to Odoo 18', s:'Five databases merged into one, separated by company and branch, without stopping daily sales and accounting.',
        team:'IT team project: we ported modules together; some of my changes were merged into the repository by a teammate.',
        p:'The old setup kept each of the five companies in its own Odoo 14 database, with many custom modules. It had to move to the new version without disrupting rental, sales and accounting work.',
        b:['Ported modules from Odoo 14 to 18 and reworked the views for the new version (with the team)','A branch switcher in the navbar, with branches scoped per company','Allowed dashes in account codes, as in Odoo 14, so the old chart of accounts could be imported','Ported the Advance Clear AI receipt check to Odoo 18','Fixed cross-company access in branch and rental-tax lookups, and Thai text in Jasper reports'],
-       r:'Odoo 18 holds all five companies in one database, branch data is picked from the navbar, and every change goes through the test database first.'}},
+       r:['Odoo 18 holds all five companies in one database, with branch data picked from the navbar','Every change goes through the test database first']}},
 
- /* 2. rental */
- { id:'rental', g:'g-sales', wide:true, imgs:['real-rental-so.png'], cat:['Odoo'], tools:['Odoo 14','Python','PostgreSQL','QWeb'],
-   stat:{n:'30%', th:'ค่าขนส่งที่ต่ำกว่านี้หรือเป็น 0 ต้องผ่านการอนุมัติก่อนยืนยันใบขาย', en:'delivery fees below this (or zero) need approval before the order is confirmed'},
-   th:{t:'ระบบเช่า: เงินประกัน ราคาเช่า และด่านตรวจก่อนยืนยัน', s:'กฎของธุรกิจเช่าที่ Odoo มาตรฐานไม่มี ตั้งแต่ข้อมูลลูกค้าจนถึงการคืนเงินประกัน',
+ { id:'rental', g:'g-sales', icon:'box', v:[14], tools:['Python','PostgreSQL','QWeb'],
+   imgs:[S('shot-rental-so.png','Odoo 18',1440,876,'ใบเช่าบน Odoo 18 ฐานทดสอบ (เบลอชื่อลูกค้า)','A rental order on the Odoo 18 test database (customer blurred)')],
+   stat:{n:'30%', th:'เกณฑ์ค่าขนส่งที่ต้องขออนุมัติ', en:'delivery-fee threshold for approval'},
+   th:{e:'เช่า · ขาย · ลูกค้า', t:'ระบบเช่า: เงินประกัน ราคาเช่า และด่านตรวจก่อนยืนยัน', s:'กฎของธุรกิจเช่าที่ Odoo มาตรฐานไม่มี ตั้งแต่ข้อมูลลูกค้าจนถึงการคืนเงินประกัน',
        p:'ใบเช่าหนึ่งสายมีเอกสารต่อกันหลายใบ เงินประกันต้องเดินตามสายใบสั่งขาย ราคาเช่ารายวันปัดเศษแล้ว VAT คลาด และถ้าข้อมูลลูกค้าไม่ครบ ใบกำกับภาษีจะผิดตั้งแต่ต้น',
        b:['ค่าประกันสะสมตามสายใบสั่งขาย เตือนเมื่อยอดติดลบหรือเลือกชื่อลูกค้าผิด และเมนูตรวจการเบิกเงินประกันเกินยอดที่รับ','ค่าเช่าต่อวันแสดง 4 ตำแหน่งในรายงานเช่า 7 แบบ และคิดยอดรวมจากยอดรวมภาษี กัน VAT คลาด','บังคับเลขผู้เสียภาษี 13 หลัก และล็อกปุ่ม Convert to Order เมื่อข้อมูลลูกค้าไม่ครบ','ค่าขนส่งที่เป็น 0 หรือต่ำกว่า 30% ต้องอนุมัติก่อนยืนยันใบขาย','เก็บประวัติแก้ไขข้อมูลลูกค้ารายช่อง ค่าเดิม → ค่าใหม่ เห็นเฉพาะกลุ่มที่กำหนด'],
-       r:'กฎเหล่านี้ทำงานบนระบบจริงของบริษัทในเครือ ผู้ใช้เห็นเหตุผลทันทีตอนบันทึก แทนที่ฝ่ายบัญชีจะมาเจอตอนปิดงวด'},
-   en:{t:'Rental: deposits, rental pricing and checks before confirming', s:'Rental-business rules standard Odoo lacks, from customer data to deposit refunds.',
+       r:['กฎเหล่านี้ทำงานบนระบบจริงของบริษัทในเครือ','ผู้ใช้เห็นเหตุผลทันทีตอนบันทึก แทนที่ฝ่ายบัญชีจะมาเจอตอนปิดงวด']},
+   en:{e:'Rental · sales · customers', t:'Rental: deposits, rental pricing and checks before confirming', s:'Rental-business rules standard Odoo lacks, from customer data to deposit refunds.',
        p:'One rental chain links many documents. Deposits must follow the sales-order chain, rounded daily rates made VAT drift, and missing customer data produced wrong tax invoices from the start.',
        b:['Cumulative deposits along the order chain, with warnings for negative balances or the wrong customer, plus a menu that flags over-withdrawn deposits','Daily rent shown to 4 decimals across 7 rental reports, with totals computed from the tax-inclusive amount so VAT does not drift','13-digit tax ID enforced, and Convert to Order blocked while customer data is incomplete','Zero delivery fees, or fees under 30%, need approval before the order is confirmed','A per-field customer change log (old → new) visible only to chosen groups'],
-       r:'These rules run on the group’s live systems. Users see the reason the moment they save, instead of accounting finding it at month-end.'}},
+       r:['These rules run on the group’s live systems','Users see the reason the moment they save, instead of accounting finding it at month-end']}},
 
- /* 3. AI receipt (featured) */
- { id:'receipt', g:'g-acc', wide:true, imgs:['real-receipt-2.png','real-receipt.png'], cat:['AI','Odoo'], tools:['Odoo 14','Odoo 18','Python','Gemini 2.5 Flash'],
-   stat:{n:'9', th:'จุดตรวจอัตโนมัติในทุกใบ Advance Clear ก่อนกดยืนยันได้', en:'automatic checks on every Advance Clear before it can be posted'},
-   th:{t:'AI ตรวจใบเสร็จในใบเคลียร์เงินทดรอง (Advance Clear)', s:'กดปุ่มเดียว AI อ่านใบเสร็จทุกรูปที่แนบ แยกประเภทเอกสาร แล้วเทียบกับรายการในระบบ 9 ข้อ',
+ { id:'receipt', g:'g-acc', icon:'spark', v:[14,18], tools:['Python','Gemini 2.5 Flash'],
+   imgs:[S('shot-receipt-2.png','Odoo 14',1600,913,'ผลตรวจ AI: แยกใบเสร็จและสลิป แล้วเทียบยอดกับรายการในเอกสาร','AI result: receipts and slips sorted, then checked against the document lines'),
+         S('shot-receipt.png','Odoo 14',972,946,'รุ่นแรก (ก.พ. 2569) ตรวจ 5 ข้อ','First version (Feb 2026) with 5 checks')],
+   stat:{n:'9', th:'จุดตรวจอัตโนมัติต่อใบ', en:'automatic checks per document'},
+   th:{e:'งานเด่น · AI ตรวจเอกสาร', t:'AI ตรวจใบเสร็จในใบเคลียร์เงินทดรอง (Advance Clear)', s:'กดปุ่มเดียว AI อ่านใบเสร็จทุกรูปที่แนบ แยกประเภทเอกสาร แล้วเทียบกับรายการในระบบ 9 ข้อ',
        p:'พนักงานเคลียร์เงินทดรองด้วยใบเสร็จหลายใบต่อเอกสาร ปนกับสลิปโอน บิลเงินสดลายมือ และใบฝากเงิน ฝ่ายบัญชีต้องเปิดรูปทีละใบตรวจยอด VAT ชื่อบริษัท และเลขที่ใบกำกับเอง',
        b:['ปุ่ม “ตรวจสอบด้วย AI” ส่งรูปทั้งหมดให้ Gemini แยกเอกสาร 5 ประเภท','อ่านใบเสร็จหลายใบในรูปเดียวโดยไม่นับซ้ำ และตรวจบิลลายมือด้วยจำนวน × ราคา กันอ่านเลขผิด','โค้ดเทียบ 9 ข้อ: ยอดเงิน, VAT, ชื่อ/เลขผู้เสียภาษีบริษัท, เลขที่/วันที่/ร้านค้า, Analytic Account, บิลเงินสด, ที่อยู่ค่าสาธารณูปโภคตรงสาขา, สลิปโอน และใบเสร็จ','ข้อที่ไม่ผ่านบอกเหตุผลและวิธีแก้เป็นภาษาคน และเลือกข้ามข้อที่ไม่เกี่ยวเป็นรายไฟล์ได้'],
-       r:'ใบที่มีใบเสร็จต้องผ่าน AI ก่อนจึงยืนยันได้ ใช้งานจริงครบทั้ง 5 บริษัท และพอร์ตขึ้น Odoo 18 แล้ว'},
-   en:{t:'AI receipt checks for expense clearing (Advance Clear)', s:'One click: AI reads every attached receipt, sorts the documents and checks them against the entries on 9 points.',
+       r:['ใบที่มีใบเสร็จต้องผ่าน AI ก่อนจึงยืนยันได้','ใช้งานจริงครบทั้ง 5 บริษัท และพอร์ตขึ้น Odoo 18 แล้ว']},
+   en:{e:'Featured · AI document checks', t:'AI receipt checks for expense clearing (Advance Clear)', s:'One click: AI reads every attached receipt, sorts the documents and checks them against the entries on 9 points.',
        p:'Staff cleared cash advances with many receipts per document, mixed with transfer slips, handwritten cash bills and deposit slips. Accounting opened each image to check amounts, VAT, company name and invoice numbers by hand.',
        b:['A “Verify with AI” button sends every image to Gemini, which sorts them into 5 document types','Several receipts in one photo are read without double-counting; handwritten bills are checked via quantity × price','Code checks 9 points: amount, VAT, company name/tax ID, number/date/vendor, analytic account, cash bills, utility address vs branch, transfer slips and receipts','Every failed point comes with a plain-language reason and fix; irrelevant checks can be skipped per file'],
-       r:'Documents with receipts must pass the AI check before posting. Live in all five companies and already ported to Odoo 18.'}},
+       r:['Documents with receipts must pass the AI check before posting','Live in all five companies and already ported to Odoo 18']}},
 
- /* 4. slip */
- { id:'slip', g:'g-acc', imgs:['real-slip.png'], cat:['AI','Odoo'], tools:['Odoo 14','Gemini Vision','Python','Google Sheets'],
-   th:{t:'AI ตรวจสลิปรับชำระกับรายการเดินบัญชี', s:'อ่านสลิปที่แนบในใบรับชำระ แล้วจับคู่กับเงินเข้าจริงในบัญชีธนาคาร',
+ { id:'slip', g:'g-acc', icon:'bank', v:[14], tools:['Gemini Vision','Python','Google Sheets'],
+   imgs:[S('shot-slip.png','Odoo 14',1079,860,'ผลตรวจสลิปเทียบรายการเดินบัญชี SCB (เบลอชื่อบุคคลและเลขบัญชี)','Slip check against the SCB statement (names and account numbers blurred)')],
+   th:{e:'AI · รับชำระ', t:'AI ตรวจสลิปรับชำระกับรายการเดินบัญชี', s:'อ่านสลิปที่แนบในใบรับชำระ แล้วจับคู่กับเงินเข้าจริงในบัญชีธนาคาร',
        p:'ฝ่ายบัญชีต้องเปิดสลิปทีละใบเทียบกับรายการเดินบัญชี และลูกค้าบางรายโอนก้อนเดียวแล้วนำไปตัดหลายใบ ทำให้ตรวจยากและพลาดง่าย',
        b:['AI อ่านยอด วันที่ และบัญชีปลายทางจากสลิป','ระบบจับคู่กับรายการเดินบัญชีธนาคาร และตรวจเป็นกลุ่มว่ายอดรวมของทุกใบที่ใช้เงินก้อนเดียวกันไม่เกินเงินที่เข้าจริง','ตรวจวันที่บนสลิป รองรับปี 2 หลัก ชื่อเดือนภาษาอังกฤษ และรูปแบบ Payment Advice','สิทธิ์ข้ามการตรวจวันที่สลิปรายผู้ใช้ สำหรับใบที่ระบบสร้างเอง'],
-       r:'ใบรับชำระมีสถานะยอดตรง/ไม่ตรงพร้อมเหตุผลให้เห็นทันที และรองรับเคสโอนรวมหลายใบ'},
-   en:{t:'AI slip verification against bank statements', s:'Reads the slip attached to each payment and matches it to real money in the bank.',
+       r:['ใบรับชำระมีสถานะยอดตรง/ไม่ตรงพร้อมเหตุผลให้เห็นทันที','รองรับเคสโอนรวมก้อนเดียวแล้วตัดหลายใบ']},
+   en:{e:'AI · payments', t:'AI slip verification against bank statements', s:'Reads the slip attached to each payment and matches it to real money in the bank.',
        p:'Accounting checked every slip against bank statements by hand, and some customers paid several invoices with one transfer, which made checking slow and error-prone.',
        b:['AI reads amount, date and destination account from the slip','The system matches it to the bank statement and checks as a group that all payments using one transfer never exceed the money received','Slip dates are parsed in 2-digit years, English month names and Payment Advice formats','A per-user permission skips the date check for system-generated payments'],
-       r:'Every payment shows matched / not matched with a reason, and combined transfers are handled.'}},
+       r:['Every payment shows matched / not matched with a reason','One transfer split across several invoices is handled']}},
 
- /* 5. tax */
- { id:'tax', g:'g-acc', imgs:['real-tax-report.png'], cat:['Odoo'], tools:['Odoo 14','Python','PostgreSQL','QWeb'],
-   th:{t:'ภาษีไทยและการล็อกงวดบัญชี', s:'หัก ณ ที่จ่าย VAT ใบลดหนี้ และด่านกันเอกสารข้ามงวด ให้ระบบบังคับกฎแทนการขอร้องผู้ใช้',
+ { id:'tax', g:'g-acc', icon:'shield', v:[14], tools:['Python','PostgreSQL','QWeb'],
+   imgs:[S('shot-tax-report.png','Odoo 14',911,266,'หน้าเลือกเงื่อนไขรายงานภาษี ออกเป็น PDF หรือ Excel','Tax report options, exported to PDF or Excel')],
+   th:{e:'ภาษี · ล็อกงวด', t:'ภาษีไทยและการล็อกงวดบัญชี', s:'หัก ณ ที่จ่าย VAT ใบลดหนี้ และด่านกันเอกสารข้ามงวด ให้ระบบบังคับกฎแทนการขอร้องผู้ใช้',
        p:'งานภาษีไทยมีรายละเอียดที่ Odoo มาตรฐานไม่ครอบคลุม และเอกสารที่ยกเลิกหรือยืนยันข้ามงวดทำให้ฝ่ายบัญชีต้องตามแก้ย้อนหลัง',
        b:['เลขหนังสือรับรองหัก ณ ที่จ่ายออกตามวันที่เอกสาร ไม่ซ้ำ และนำเลขที่ถูกลบกลับมาใช้','เลือกอัตราหัก ณ ที่จ่าย 1–5% ในใบรับชำระ แล้วปรับบัญชี ยอดโอน และใบเสร็จให้ตรง','VAT ปัดรายใบกำกับใน Advance Clear, แก้ VAT หัวใบสั่งขายคลาด ±0.01 และภาษีใบลดหนี้ตอนกลับรายการ','ห้ามยกเลิกใบแจ้งหนี้/รับชำระของเดือนก่อนหลังวันที่ 15 และห้ามยืนยันรับชำระที่เลยวันที่ 10 ของเดือนถัดไป','ปุ่มตรวจสอบแล้ว/รอตรวจสอบในเมนูรายจ่าย จ่ายบิลผู้ขายอัตโนมัติตามวันครบกำหนด และรายงานภาษีออก PDF/Excel'],
-       r:'กฎบัญชีถูกบังคับตั้งแต่ตอนบันทึก ผู้ใช้เห็นเหตุผลทันทีเมื่อทำผิดงวด และเอกสารภาษีออกมาตรงยอด'},
-   en:{t:'Thai tax and period locks', s:'Withholding tax, VAT, credit notes and cross-period guards, enforced by the system instead of by reminders.',
+       r:['กฎบัญชีถูกบังคับตั้งแต่ตอนบันทึก ผู้ใช้เห็นเหตุผลทันทีเมื่อทำผิดงวด','เอกสารภาษีออกมาตรงยอด']},
+   en:{e:'Tax · period locks', t:'Thai tax and period locks', s:'Withholding tax, VAT, credit notes and cross-period guards, enforced by the system instead of by reminders.',
        p:'Thai tax has details standard Odoo does not cover, and documents cancelled or posted across periods left accounting fixing things after the fact.',
        b:['Withholding-tax certificate numbers follow the document date, never repeat, and reuse deleted numbers','Pick a 1–5% withholding rate on the payment; accounts, transfer amount and receipt adjust to match','Per-invoice VAT rounding in Advance Clear, a ±0.01 VAT fix on order headers, and correct tax on reversal credit notes','No cancelling last month’s invoices/payments after the 15th, and no posting payments past the 10th of the next month','Reviewed / to-review buttons on expenses, automatic vendor-bill payment on the due date, and a tax report in PDF/Excel'],
-       r:'Accounting rules apply at the moment of saving, users see why a period is closed, and tax documents come out with the right totals.'}},
+       r:['Accounting rules apply at the moment of saving, and users see why a period is closed','Tax documents come out with the right totals']}},
 
- /* 6. reports */
- { id:'reports', g:'g-docs', imgs:['real-return-form.png'], cat:['Odoo'], tools:['QWeb','wkhtmltopdf','Odoo 14','JasperReports'],
-   th:{t:'แบบฟอร์มเอกสารที่พิมพ์ตรงยอดในระบบ', s:'ใบเสร็จ ใบวางบิล ใบกำกับการเช่า ใบลดหนี้ และใบคืนการเช่า ด้วย QWeb',
+ { id:'reports', g:'g-docs', icon:'file', v:[14,18], tools:['QWeb','wkhtmltopdf','JasperReports'],
+   imgs:[S('shot-return-form.png','PDF',870,1090,'ใบคืนการเช่า (QWeb) เบลอชื่อลูกค้า','Rental-return form (QWeb), customer blurred')],
+   th:{e:'แบบฟอร์ม QWeb', t:'แบบฟอร์มเอกสารที่พิมพ์ตรงยอดในระบบ', s:'ใบเสร็จ ใบวางบิล ใบกำกับการเช่า ใบลดหนี้ และใบคืนการเช่า ด้วย QWeb',
        p:'เอกสารที่ลูกค้าได้รับต้องตรงแบบฟอร์มเดิมของบริษัทและตรงยอดในระบบถึงสตางค์ แต่หลายฟอร์มตกขอบ กรอบหาย หรือปัดเศษไม่ตรง',
-       b:['สร้างใบเสร็จค่าเช่าทรัพย์สิน และใบแจ้งหนี้/ใบวางบิลค่าเช่าสำนักงานขึ้นใหม่','แก้ใบกำกับการเช่าที่กรอบล่างหาย และใบวางบิลตกขอบ เพราะ wkhtmltopdf ไม่รองรับ flex จึงเปลี่ยนเป็นตาราง','ใบลดหนี้เพิ่มแถบหมายเหตุและวันที่จากใบรับชำระ','ใบคืนการเช่าปัดส่วนลดให้ถูก ไม่คืนเงินประกันเกิน 0.01 บาท','บน Odoo 18 แก้รายงาน Jasper ให้ภาษาไทยถูกต้อง'],
-       r:'เอกสารที่พิมพ์ออกตรงยอดในระบบ และมีวิธีเรนเดอร์ทดสอบเลย์เอาต์นอกระบบก่อนขึ้นจริง'},
-   en:{t:'Printed forms that match the system to the satang', s:'Receipts, billing sheets, rental invoices, credit notes and rental-return forms in QWeb.',
+       b:['สร้างใบเสร็จค่าเช่านั่งร้าน ใบเสร็จค่าเช่าสถานที่ และใบแจ้งหนี้ค่าเช่าสำนักงานขึ้นใหม่','แก้ใบกำกับการเช่าที่กรอบล่างหาย และใบวางบิลตกขอบ เพราะ wkhtmltopdf ไม่รองรับ flex จึงเปลี่ยนเป็นตาราง','ใบลดหนี้เพิ่มแถบหมายเหตุและวันที่จากใบรับชำระ','ใบคืนการเช่าปัดส่วนลดให้ถูก ไม่คืนเงินประกันเกิน 0.01 บาท','บน Odoo 18 แก้รายงาน Jasper ให้ภาษาไทยถูกต้อง'],
+       r:['เอกสารที่พิมพ์ออกตรงยอดในระบบ','มีวิธีเรนเดอร์ทดสอบเลย์เอาต์นอกระบบก่อนขึ้นจริง']},
+   en:{e:'QWeb forms', t:'Printed forms that match the system to the satang', s:'Receipts, billing sheets, rental invoices, credit notes and rental-return forms in QWeb.',
        p:'Customer documents must match the company’s paper forms and the system totals exactly, but several forms overflowed the page, lost their frames or rounded differently.',
-       b:['Built new forms: property-rent receipt and office-rent invoice/billing sheet','Fixed a rental invoice whose bottom box disappeared, and a billing sheet that overflowed because wkhtmltopdf has no flexbox (rebuilt with tables)','Added a notes bar and payment date to credit notes','Fixed discount rounding on rental-return forms so deposits are never refunded 0.01 too much','Fixed Thai text in Jasper reports on Odoo 18'],
-       r:'Printed documents match the system, and layouts are render-tested outside Odoo before release.'}},
+       b:['Built new forms: scaffolding-rent receipt, property-rent receipt and office-rent invoice','Fixed a rental invoice whose bottom box disappeared, and a billing sheet that overflowed because wkhtmltopdf has no flexbox (rebuilt with tables)','Added a notes bar and payment date to credit notes','Fixed discount rounding on rental-return forms so deposits are never refunded 0.01 too much','Fixed Thai text in Jasper reports on Odoo 18'],
+       r:['Printed documents match the system','Layouts are render-tested outside Odoo before release']}},
 
- /* 7. print (team) */
- { id:'print', g:'g-docs', team:true, imgs:['real-print-dialog.png','real-print-menu.png'], cat:['Odoo'], tools:['Odoo 14','Odoo 18','Python','Windows'],
-   th:{t:'สั่งพิมพ์ข้ามสาขาจาก Odoo', s:'ส่งเอกสารจากสำนักงานใหญ่ไปออกที่เครื่องพิมพ์ของสาขา โดยไม่ต้องส่งไฟล์ต่อ',
+ { id:'print', g:'g-docs', icon:'printer', team:true, v:[14,18], tools:['Python','Windows'],
+   imgs:[S('shot-print-dialog.png','Odoo 18',1440,876,'เลือกแบบฟอร์ม สาขา และเครื่องพิมพ์ปลายทาง (ฐานทดสอบ)','Pick the form, branch and destination printer (test database)'),
+         S('shot-print-menu.png','Odoo 18',1440,876,'เมนู “สั่งไปยังเครื่องพิมพ์สาขา” ในปุ่มพิมพ์ของเอกสาร','The “Send to branch printer” entry in the print menu')],
+   stat:{n:'27', th:'คอมสาขาที่ลงทะเบียนแล้ว', en:'branch PCs registered'},
+   th:{e:'ทุกสาขา · Odoo 14 และ 18', t:'สั่งพิมพ์ข้ามสาขาจาก Odoo', s:'ส่งเอกสารจากสำนักงานใหญ่ไปออกที่เครื่องพิมพ์ของสาขา โดยไม่ต้องส่งไฟล์ต่อ',
        team:'งานทีม IT',
        p:'เอกสารที่ออกจากสำนักงานใหญ่หรือฝ่ายบัญชีต้องไปพิมพ์ที่สาขาปลายทาง เดิมพึ่งบริการภายนอก (PrintNode) และส่งไฟล์ผ่าน Google Drive',
        b:['เมนู “สั่งไปยังเครื่องพิมพ์สาขา” ในปุ่มพิมพ์ของเอกสารบน Odoo 14 และ 18 เลือกแบบฟอร์ม สาขา เครื่องพิมพ์ และจำนวนชุด','โปรแกรมที่คอมสาขาดึงคิวงานพิมพ์จาก Odoo แล้วสั่งพิมพ์ผ่านเครื่องพิมพ์ของ Windows','คอมสาขาต้องลงทะเบียนและได้รับอนุมัติใน Odoo ก่อนใช้งาน'],
-       r:'ลงทะเบียนคอมสาขาแล้ว 27 เครื่อง (ธ.ค. 2569) และคอมเครื่องเดียวรับงานได้ทั้ง Odoo 14 และ 18'},
-   en:{t:'Printing to any branch from Odoo', s:'Send a document from head office straight to a branch printer, no file passing.',
+       r:['ลงทะเบียนคอมสาขาแล้ว 27 เครื่อง (ธ.ค. 2569)','คอมเครื่องเดียวรับงานได้ทั้ง Odoo 14 และ 18']},
+   en:{e:'Every branch · Odoo 14 and 18', t:'Printing to any branch from Odoo', s:'Send a document from head office straight to a branch printer, no file passing.',
        team:'IT team project',
        p:'Documents issued at head office or by accounting had to be printed at the destination branch, relying on an outside service (PrintNode) and files shared through Google Drive.',
        b:['A “Send to branch printer” entry in the print menu of Odoo 14 and 18: pick the form, branch, printer and copies','An agent on each branch PC pulls print jobs from Odoo and prints through Windows','Branch PCs must be registered and approved in Odoo before use'],
-       r:'27 branch PCs registered (Dec 2026), and one PC can take jobs from Odoo 14 and 18 at once.'}},
+       r:['27 branch PCs registered (Dec 2026)','One PC can take jobs from Odoo 14 and 18 at once']}},
 
- /* 8. AI-IT (featured) */
- { id:'ai-it', g:'g-plat', wide:true, imgs:['real-ai-it.png','real-ai-it-line.png'], cat:['AI','Odoo'], tools:['Odoo 14','Python','Gemini API','LINE Messaging API'],
-   stat:{n:'270 → 75', th:'เคสแจ้งปัญหา IT เฉลี่ยต่อเดือน ก่อน → หลังเปิดใช้', en:'average IT cases per month, before → after launch'},
-   th:{t:'ผู้ช่วย AI แก้ปัญหาใน Odoo (AI-IT)', s:'ผู้ใช้ทุกสาขาเลือกหัวข้อหรือพิมพ์ปัญหา แล้วบอทตรวจเอกสารและแก้ให้เองตามกฎบัญชี',
+ { id:'ai-it', g:'g-plat', icon:'chat', v:[14], tools:['Python','Gemini API','LINE Messaging API'],
+   imgs:[S('shot-ai-it.png','Odoo 14',491,341,'AI-IT ตรวจเอกสารที่ผูกกันก่อนยกเลิกใบสั่งขาย','AI-IT checks linked documents before cancelling a sales order'),
+         S('shot-ai-it-line.png','LINE',556,450,'เคสที่บอทแก้ไม่ได้แจ้งเข้า LINE กลุ่ม IT พร้อมเลขเคส','Cases the bot cannot fix go to the IT LINE group with a case number')],
+   stat:{n:'−72%', th:'เคสแจ้งปัญหา IT ต่อเดือน', en:'IT cases per month'},
+   th:{e:'งานเด่น · AI สำหรับพนักงาน', t:'ผู้ช่วย AI แก้ปัญหาใน Odoo (AI-IT)', s:'ผู้ใช้ทุกสาขาเลือกหัวข้อหรือพิมพ์ปัญหา แล้วบอทตรวจเอกสารและแก้ให้เองตามกฎบัญชี',
        p:'พนักงานสาขาแจ้งปัญหา Odoo เข้ากลุ่ม LINE ของ IT เฉลี่ยเดือนละประมาณ 270 เคส ส่วนใหญ่เป็นเรื่องซ้ำ ๆ เช่น แก้วันที่ ยอด VAT ไม่ตรง หรือขอยกเลิกเอกสาร ทำให้ IT ต้องแก้มือทีละเคส',
        b:['วิเคราะห์แชทแจ้งปัญหา 22,938 ข้อความ (3,761 เคส) เพื่อเลือกหัวข้อที่เกิดบ่อยที่สุด','AI จัดประเภทคำถาม แล้วโค้ดตรวจเงื่อนไข เช่น ล็อกงวด รับชำระแล้ว ใบส่งของ ก่อนแก้','ตัวเลือกเขียนเป็นภาษาคน พร้อมค่าเดิม → ค่าใหม่ของเอกสารจริง','เคสที่บอทแก้ไม่ได้แจ้งเข้า LINE กลุ่ม IT พร้อมเลขเคส'],
-       r:'เคสในกลุ่มแจ้งปัญหาลดจากเฉลี่ย ~270 เหลือ ~75 เคสต่อเดือน (−72%) และเคสแก้วันที่เอกสารลดจาก 13% เหลือ 3% ของเคสทั้งหมด'},
-   en:{t:'AI help assistant inside Odoo (AI-IT)', s:'Branch staff pick a topic or describe the issue; the bot checks the document and fixes it within accounting rules.',
+       r:['เคสในกลุ่มแจ้งปัญหาลดจากเฉลี่ย ~270 เหลือ ~75 เคสต่อเดือน','เคสแก้วันที่เอกสารลดจาก 13% เหลือ 3% ของเคสทั้งหมด']},
+   en:{e:'Featured · AI for staff', t:'AI help assistant inside Odoo (AI-IT)', s:'Branch staff pick a topic or describe the issue; the bot checks the document and fixes it within accounting rules.',
        p:'Branch staff reported around 270 Odoo issues a month to the IT LINE group, mostly repeats such as wrong dates, VAT mismatches and cancellation requests, each fixed by hand.',
        b:['Analysed 22,938 support messages (3,761 cases) to pick the most frequent topics','AI classifies the request, then code checks the rules (period locks, payments, deliveries) before acting','Choices are written in plain language with the real document’s old → new values','Anything the bot cannot fix is escalated to the IT LINE group with a case number'],
-       r:'Monthly cases dropped from ~270 to ~75 (−72%), and date-fix requests fell from 13% to 3% of all cases.'}},
+       r:['Monthly cases dropped from ~270 to ~75','Date-fix requests fell from 13% to 3% of all cases']}},
 
- /* 9. sheets */
- { id:'sheets', g:'g-plat', imgs:['real-sheets.png'], cat:['Data'], tools:['PostgreSQL','Python','Google Sheets API','Odoo 14'],
-   th:{t:'ส่งข้อมูล Odoo 5 บริษัทลง Google Sheets', s:'งบทดลอง อายุลูกหนี้-เจ้าหนี้ ภาษีซื้อ-ขาย และรับชำระ อัปเดตจากระบบเอง',
+ { id:'sheets', g:'g-plat', icon:'table', v:[14], tools:['PostgreSQL','Python','Google Sheets API'],
+   imgs:[S('shot-sheets.png','Odoo 14',640,856,'ตั้งค่าส่งข้อมูลจาก Odoo ลง Google Sheets (เบลอ ID ชีท)','Odoo → Google Sheets export settings (sheet ID blurred)')],
+   stat:{n:'5', th:'บริษัทในชีทที่ทีมใช้', en:'companies in the team’s sheets'},
+   th:{e:'ข้อมูล · ผู้บริหาร', t:'ส่งข้อมูล Odoo 5 บริษัทลง Google Sheets', s:'งบทดลอง อายุลูกหนี้-เจ้าหนี้ ภาษีซื้อ-ขาย และรับชำระ อัปเดตจากระบบเอง',
        p:'ผู้บริหารและฝ่ายบัญชีทำงานบนชีท แต่ข้อมูลอยู่ใน Odoo 5 ฐานแยกกัน ต้อง export แล้ววางใหม่ทุกครั้ง',
        b:['ตั้ง SQL ใน Connect Spreadsheet ให้ส่งข้อมูลลงชีทตามเวลา','งบทดลอง 5 ฐาน และอายุลูกหนี้-เจ้าหนี้ (พบและแก้บั๊ก SQL ในโมดูลเดิม)','บิลขายลงชีท PSO และใบเพิ่มหนี้ (ค่าเช่าส่วนเกิน ปรับหาย ปรับชำรุด)','ภาษีซื้อ-ขายลงแถบ ภ.พ.30 และรับชำระ 5 บริษัทลงชีทกระทบรับจ่ายรายวัน'],
-       r:'ตัวเลขของ 5 บริษัทอยู่ในชีทที่ทีมใช้อยู่แล้ว เป็นปัจจุบันโดยไม่ต้องคีย์ซ้ำ'},
-   en:{t:'Odoo data from five companies into Google Sheets', s:'Trial balance, AR/AP aging, purchase/sales tax and payments, refreshed from the ERP.',
+       r:['ตัวเลขของ 5 บริษัทอยู่ในชีทที่ทีมใช้อยู่แล้ว','เป็นปัจจุบันโดยไม่ต้องคีย์ซ้ำ']},
+   en:{e:'Data · management', t:'Odoo data from five companies into Google Sheets', s:'Trial balance, AR/AP aging, purchase/sales tax and payments, refreshed from the ERP.',
        p:'Management and accounting work in spreadsheets, but the data lived in five separate Odoo databases and had to be exported and pasted every time.',
        b:['Scheduled SQL in Connect Spreadsheet pushes data to the sheets','Trial balance across five databases and AR/AP aging (found and fixed an SQL bug in the old module)','Sales bills to the PSO sheet, and debit notes (extra rent, loss and damage charges)','Purchase/sales tax to the VAT-return tab, and payments from five companies to the daily reconciliation sheet'],
-       r:'All five companies’ numbers live in the sheets the team already uses, current without re-keying.'}},
+       r:['All five companies’ numbers live in the sheets the team already uses','Current without re-keying']}},
 
- /* 10. devops */
- { id:'devops', g:'g-plat', imgs:['real-devops.png'], cat:['Odoo'], tools:['Docker','Linux','Git','PostgreSQL'],
-   th:{t:'ขึ้นระบบจริงอย่างปลอดภัย', s:'ทดสอบบนสำเนาฐานข้อมูล สำรองก่อนแก้ และมีลำดับการขึ้นระบบที่ชัดเจน',
+ { id:'devops', g:'g-plat', icon:'server', v:[14], tools:['Docker','Linux','Git','PostgreSQL'],
+   imgs:[S('shot-devops.png','Terminal',1457,496,'ตรวจไฟล์ในคอนเทนเนอร์ Docker ของเซิร์ฟเวอร์จริงก่อนและหลังขึ้นระบบ','Checking files inside the production Docker container before and after a release')],
+   stat:{n:'116', th:'commit ใน Git (พ.ค.–ธ.ค. 2569)', en:'commits in Git (May–Dec 2026)'},
+   th:{e:'เซิร์ฟเวอร์ · Git', t:'ขึ้นระบบจริงอย่างปลอดภัย', s:'ทดสอบบนสำเนาฐานข้อมูล สำรองก่อนแก้ และมีลำดับการขึ้นระบบที่ชัดเจน',
        p:'Odoo ของ 5 บริษัทใช้งานพร้อมกันทั้งวัน การอัปเดตโมดูลผิดจังหวะทำให้ตารางลูกค้าถูกล็อกทั้งบริษัท และการติดตั้งซ้ำโมดูลที่มีอยู่แล้วเคยทับรูปแบบเลขเอกสาร',
        b:['ทดสอบทุกการแก้บนสำเนาฐานข้อมูลก่อน','สำรองตารางก่อนแก้ข้อมูลจริงทุกครั้ง เพื่อย้อนกลับได้','ลำดับขึ้นระบบ: รีสตาร์ท 1 ครั้ง → อัปเดตบริษัทแม่ก่อน → ค่อยบริษัทอื่น และอัปเดตนอกเวลางาน','ตรวจไฟล์ในคอนเทนเนอร์ Docker ของเซิร์ฟเวอร์จริงก่อนและหลังขึ้น แล้วดันโค้ดเข้า Git'],
-       r:'116 commit ใน Git ช่วง พ.ค.–ธ.ค. 2569 และขั้นตอนที่จดไว้ใช้ซ้ำได้ทุกครั้งที่ขึ้นระบบ'},
-   en:{t:'Releasing to production safely', s:'Test on a database copy, back up before changing data, and a fixed release order.',
+       r:['116 commit ใน Git ช่วง พ.ค.–ธ.ค. 2569','ขั้นตอนที่จดไว้ใช้ซ้ำได้ทุกครั้งที่ขึ้นระบบ']},
+   en:{e:'Servers · Git', t:'Releasing to production safely', s:'Test on a database copy, back up before changing data, and a fixed release order.',
        p:'Five companies use Odoo all day. Updating a module at the wrong moment locked the customer table for a whole company, and re-installing an existing module once overwrote document-number formats.',
        b:['Every change is tested on a copy of the database first','Tables are backed up before any data fix, so it can be rolled back','Release order: one restart → the parent company first → then the others, outside working hours','Files are checked inside the production Docker container before and after release, then pushed to Git'],
-       r:'116 commits in Git from May to Dec 2026, and a written procedure reused for every release.'}}
+       r:['116 commits in Git from May to Dec 2026','A written procedure reused for every release']}}
 ];
 
 /* ---------- n8n workflows ---------- */
 const N = [
- { id:'lineoa', imgs:['real-lineoa.png'], cat:['n8n'], tools:['n8n','LINE Messaging API','Tampermonkey','Google Sheets','Google Drive'],
-   th:{t:'เก็บแชท LINE OA ทั้งขาเข้าและขาออก', s:'ข้อความลูกค้าและคำตอบของแอดมินเข้าชีทเดียว พร้อมไฟล์แนบในไดรฟ์',
+ { id:'lineoa', tone:'emerald', icon:'chat', tools:['n8n','LINE Messaging API','Tampermonkey','Google Sheets','Google Drive'],
+   imgs:[S('shot-lineoa.png','n8n',1600,536,'n8n: LINE OA - Outbound Capture','n8n: LINE OA outbound capture')],
+   th:{e:'n8n · LINE OA', t:'เก็บแชท LINE OA ทั้งขาเข้าและขาออก', s:'ข้อความลูกค้าและคำตอบของแอดมินเข้าชีทเดียว พร้อมไฟล์แนบในไดรฟ์',
        p:'แชทลูกค้าใน LINE OA ไม่มีที่เก็บรวม ย้อนหาไม่ได้ และข้อความที่แอดมินตอบจากหน้า LINE OA Manager ไม่มี webhook ส่งออกมา',
        b:['ข้อความขาเข้ารับผ่าน webhook ของ LINE','ข้อความที่แอดมินตอบ ดักจากหน้า LINE OA Manager ด้วย userscript (Tampermonkey) แล้วส่งเข้า n8n','workflow แยกข้อความ รูป และไฟล์ เก็บลงชีทรายห้องแชท และอัปโหลดไฟล์ลง Google Drive'],
-       r:'แชททั้งสองทางอยู่ในชีทเดียว ค้นย้อนหลังได้ และนำไปวิเคราะห์ต่อได้'},
-   en:{t:'Capturing LINE OA chats in both directions', s:'Customer messages and admin replies in one sheet, with attachments in Drive.',
+       r:['แชททั้งสองทางอยู่ในชีทเดียว ค้นย้อนหลังได้','นำไปวิเคราะห์ต่อได้']},
+   en:{e:'n8n · LINE OA', t:'Capturing LINE OA chats in both directions', s:'Customer messages and admin replies in one sheet, with attachments in Drive.',
        p:'LINE OA chats had no central record, could not be searched later, and replies typed in LINE OA Manager have no webhook to send them out.',
        b:['Incoming messages arrive through the LINE webhook','Admin replies are captured from LINE OA Manager by a Tampermonkey userscript and sent to n8n','The workflow splits text, images and files, writes them per chat room to Sheets, and uploads files to Google Drive'],
-       r:'Both sides of every chat live in one sheet, searchable and ready for analysis.'}},
- { id:'bank', imgs:['real-scb.png','real-kbank.png'], cat:['n8n'], tools:['n8n','Gmail','XLSX / CSV','Google Sheets'],
-   th:{t:'รายการเดินบัญชี SCB และ KBank ลงชีทกระแสเงินสด', s:'อีเมลจากธนาคารเข้าเมื่อไหร่ ชีทกระแสเงินสดอัปเดตเอง',
+       r:['Both sides of every chat live in one sheet, searchable later','Ready for analysis']}},
+ { id:'bank', tone:'violet', icon:'bank', tools:['n8n','Gmail','XLSX / CSV','Google Sheets'],
+   imgs:[S('shot-scb.png','n8n',1600,570,'n8n: SCB Statement → Google Sheets','n8n: SCB statement → Google Sheets'),
+         S('shot-kbank.png','n8n',1600,570,'n8n: KBank Statement → Google Sheets','n8n: KBank statement → Google Sheets')],
+   stat:{n:'2', th:'ธนาคาร (SCB · KBank)', en:'banks (SCB · KBank)'},
+   th:{e:'n8n · ธนาคาร', t:'รายการเดินบัญชี SCB และ KBank ลงชีทกระแสเงินสด', s:'อีเมลจากธนาคารเข้าเมื่อไหร่ ชีทกระแสเงินสดอัปเดตเอง',
        p:'ธนาคารส่งรายงานเดินบัญชีทางอีเมลเป็นไฟล์ ZIP ที่ล็อกรหัส ต้องเปิดทีละไฟล์แล้ววางลงชีท และเคยมีแถวซ้ำ',
        b:['Gmail Trigger รับอีเมลรายงานเดินบัญชีของแต่ละธนาคาร','แตก ZIP ด้วยรหัสที่ตั้งไว้ แล้วอ่าน XLSX (SCB) หรือ CSV (KBank)','สรุปกระแสเงินสดรายวัน และเก็บรายการรายบรรทัด แยกตามบริษัท','Append or Update ด้วยคอลัมน์คีย์ กันแถวซ้ำ'],
-       r:'ชีทกระแสเงินสดอัปเดตเองเมื่ออีเมลเข้า และใช้ต่อกับการตรวจสลิปรับชำระ'},
-   en:{t:'SCB and KBank statements into the cash-flow sheet', s:'When the bank email arrives, the cash-flow sheet updates itself.',
+       r:['ชีทกระแสเงินสดอัปเดตเองเมื่ออีเมลเข้า','ใช้ต่อกับการตรวจสลิปรับชำระ']},
+   en:{e:'n8n · banks', t:'SCB and KBank statements into the cash-flow sheet', s:'When the bank email arrives, the cash-flow sheet updates itself.',
        p:'Banks send statements by email as password-protected ZIP files that were opened one by one and pasted into the sheet, sometimes twice.',
        b:['A Gmail trigger per bank picks up the statement email','The ZIP is unpacked with the configured passwords, then the XLSX (SCB) or CSV (KBank) is read','Daily cash-flow totals and line items are written per company','Append-or-update on a key column prevents duplicate rows'],
-       r:'The cash-flow sheet updates itself as emails arrive and feeds the payment-slip checks.'}},
- { id:'card', imgs:['real-kbank-card.png'], cat:['n8n'], tools:['n8n','Gmail','PDF','Google Sheets'],
-   th:{t:'ใบแจ้งยอดบัตรเครดิต KBank ลงชีท', s:'อ่าน PDF ใบแจ้งยอดจากอีเมล แล้วแยกเป็นรายการลงชีท',
+       r:['The cash-flow sheet updates itself as emails arrive','It feeds the payment-slip checks']}},
+ { id:'card', tone:'sky', icon:'card', tools:['n8n','Gmail','PDF','Google Sheets'],
+   imgs:[S('shot-kbank-card.png','n8n',1600,754,'n8n: บัตรเครดิต KBank → Google Sheet','n8n: KBank credit card → Google Sheet')],
+   th:{e:'n8n · บัตรเครดิต', t:'ใบแจ้งยอดบัตรเครดิต KBank ลงชีท', s:'อ่าน PDF ใบแจ้งยอดจากอีเมล แล้วแยกเป็นรายการลงชีท',
        p:'ใบแจ้งยอดบัตรเครดิตบริษัทมาเป็น PDF ทางอีเมล ต้องเปิดไฟล์แล้วคีย์ทีละรายการ',
        b:['Gmail Trigger รับอีเมลใบแจ้งยอด แล้วอ่านข้อความจาก PDF','แยกเป็นรายการ แล้ว Append or Update ลงชีทด้วยคีย์กันซ้ำ','ดึงอีเมลย้อนหลังได้ด้วยการกดรันเอง'],
-       r:'รายการบัตรเครดิตเข้าชีทเองทุกเดือน ไม่ต้องคีย์มือ'},
-   en:{t:'KBank credit-card statements into Sheets', s:'Reads the emailed PDF statement and writes each line to the sheet.',
+       r:['รายการบัตรเครดิตเข้าชีทเองทุกเดือน ไม่ต้องคีย์มือ']},
+   en:{e:'n8n · credit card', t:'KBank credit-card statements into Sheets', s:'Reads the emailed PDF statement and writes each line to the sheet.',
        p:'Company card statements arrived as emailed PDFs, and every line was keyed in by hand.',
        b:['A Gmail trigger picks up the statement email and extracts the PDF text','Lines are split out and appended or updated with a de-duplication key','Older emails can be pulled in with a manual run'],
-       r:'Card transactions land in the sheet every month with no manual keying.'}},
- { id:'bills', imgs:['real-bills.png'], cat:['n8n'], tools:['n8n','Gmail','PDF','Google Sheets'],
-   th:{t:'บิลค่าน้ำค่าไฟหลายสาขาจากอีเมลลงชีท', s:'อ่านบิล PEA, MEA, PWA และ MWA ที่แนบมากับอีเมลแล้วลงตารางให้เอง',
+       r:['Card transactions land in the sheet every month with no manual keying']}},
+ { id:'bills', tone:'amber', icon:'bolt', tools:['n8n','Gmail','PDF','Google Sheets'],
+   imgs:[S('shot-bills.png','n8n',1600,746,'workflow บิลค่าน้ำค่าไฟบน n8n','The utility-bill workflow on n8n')],
+   stat:{n:'4', th:'ผู้ส่งบิล (ไฟฟ้า 2 · ประปา 2)', en:'bill senders (2 power · 2 water)'},
+   th:{e:'n8n · ค่าน้ำค่าไฟ', t:'บิลค่าน้ำค่าไฟหลายสาขาจากอีเมลลงชีท', s:'อ่านบิล PEA, MEA, PWA และ MWA ที่แนบมากับอีเมลแล้วลงตารางให้เอง',
        p:'บิลค่าน้ำค่าไฟของหลายสาขาเข้าอีเมลทุกเดือน ต้องเปิดทีละฉบับแล้วคีย์ลงชีท',
        b:['ดึงอีเมลจากผู้ส่ง 4 ราย (การไฟฟ้า 2 แห่ง การประปา 2 แห่ง) แยกเส้นทางตามผู้ส่ง','อ่าน PDF และแก้ปัญหาหน้าซ้ำ เลขลำดับซ่อน และอักขระไทยที่เพี้ยนจาก PDF','ลงชีทด้วยคีย์กันแถวซ้ำ'],
-       r:'บิลทุกฉบับเข้าชีทเองพร้อมยอดและวันครบกำหนด ไม่ต้องคีย์มือ'},
-   en:{t:'Water and electricity bills from email to Sheets', s:'Reads PEA, MEA, PWA and MWA bill PDFs and fills the table automatically.',
+       r:['บิลทุกฉบับเข้าชีทเองพร้อมยอดและวันครบกำหนด ไม่ต้องคีย์มือ']},
+   en:{e:'n8n · utilities', t:'Water and electricity bills from email to Sheets', s:'Reads PEA, MEA, PWA and MWA bill PDFs and fills the table automatically.',
        p:'Utility bills for many branches arrived by email every month and were keyed in one by one.',
        b:['Mail from 4 utility senders is routed by sender','PDFs are parsed, handling duplicate pages, hidden sequence numbers and garbled Thai characters','Rows are written with a de-duplication key'],
-       r:'Every bill lands in the sheet with amount and due date, no manual keying.'}},
- { id:'slips', imgs:['real-slip-n8n.png'], cat:['n8n','AI'], tools:['n8n','Odoo XML-RPC','Claude Vision','Google Drive','Google Sheets'],
-   th:{t:'สลิปรายรับ-รายจ่ายจาก Odoo ลงชีทและไดรฟ์', s:'ดึงสลิปที่แนบใน Odoo ไปเก็บเป็นไฟล์และแถวในชีททุก 30 นาที',
+       r:['Every bill lands in the sheet with amount and due date, no manual keying']}},
+ { id:'slips', tone:'pink', icon:'receipt', tools:['n8n','Odoo XML-RPC','Claude Vision','Google Drive','Google Sheets'],
+   imgs:[S('shot-slip-n8n.png','n8n',1600,786,'รุ่นแรก: ให้ AI อ่านสลิปแล้วเขียนลงชีท','First version: AI reads each slip and writes it to the sheet')],
+   stat:{n:'185', th:'สลิปที่ดึงย้อนหลัง (รับ 53 · จ่าย 132)', en:'slips backfilled (53 in · 132 out)'},
+   th:{e:'n8n · Odoo · AI', t:'สลิปรายรับ-รายจ่ายจาก Odoo ลงชีทและไดรฟ์', s:'ดึงสลิปที่แนบใน Odoo ไปเก็บเป็นไฟล์และแถวในชีททุก 30 นาที',
        p:'ฝ่ายการเงินต้องการสลิปรายรับและรายจ่ายรวมไว้ในที่เดียวสำหรับกระทบยอด แต่สลิปกระจายอยู่ในเอกสาร Odoo หลายบริษัท',
        b:['รุ่นแรกให้ AI อ่านสลิป (Claude Vision) แล้วเขียนผลลงชีท','รุ่นปัจจุบันดึงสลิปรายรับและรายจ่ายจาก Odoo ผ่าน API ทุก 30 นาที','ย้ายจาก Task Scheduler บนเครื่องมาไว้บน n8n เมื่อ พ.ย. 2569'],
-       r:'สลิปเข้าชีทและไดรฟ์เองตลอดวัน และดึงย้อนหลังครบแล้ว (รายรับ 53 + รายจ่าย 132 รายการ)'},
-   en:{t:'Income and expense slips from Odoo to Sheets and Drive', s:'Slips attached in Odoo are saved as files and sheet rows every 30 minutes.',
+       r:['สลิปเข้าชีทและไดรฟ์เองตลอดวัน','ดึงย้อนหลังครบแล้ว (รายรับ 53 + รายจ่าย 132 รายการ)']},
+   en:{e:'n8n · Odoo · AI', t:'Income and expense slips from Odoo to Sheets and Drive', s:'Slips attached in Odoo are saved as files and sheet rows every 30 minutes.',
        p:'Finance needed income and expense slips in one place for reconciliation, but they were scattered across Odoo documents in several companies.',
        b:['The first version had AI (Claude Vision) read each slip and write the result to the sheet','The current version pulls income and expense slips from Odoo through the API every 30 minutes','Moved from a Windows Task Scheduler job onto n8n in Nov 2026'],
-       r:'Slips reach the sheet and Drive throughout the day, with the backlog filled (53 income + 132 expense records).'}},
- { id:'rdprep', imgs:['real-rdprep.png'], cat:['n8n'], tools:['n8n','Google Sheets','RD Prep'],
-   th:{t:'ข้อมูลภาษีรายเดือนเป็นไฟล์นำเข้า RD Prep', s:'ภ.ง.ด.1/3/53 และ ภ.พ.30 จากชีท ERP เป็นไฟล์ txt สำหรับโปรแกรมของกรมสรรพากร',
+       r:['Slips reach the sheet and Drive throughout the day','The backlog is filled (53 income + 132 expense records)']}},
+ { id:'rdprep', tone:'teal', icon:'file', tools:['n8n','Google Sheets','RD Prep'],
+   imgs:[S('shot-rdprep.png','RD Prep',1600,849,'โปรแกรม RD Prep ของกรมสรรพากร ที่ใช้นำเข้าไฟล์จาก n8n','The Revenue Department’s RD Prep, which imports the files from n8n')],
+   stat:{n:'4', th:'แบบภาษี (ภ.ง.ด.1/3/53 · ภ.พ.30)', en:'tax forms (PND 1/3/53 · PP 30)'},
+   th:{e:'n8n · ภาษี', t:'ข้อมูลภาษีรายเดือนเป็นไฟล์นำเข้า RD Prep', s:'ภ.ง.ด.1/3/53 และ ภ.พ.30 จากชีท ERP เป็นไฟล์ txt สำหรับโปรแกรมของกรมสรรพากร',
        p:'ทุกเดือนต้องคีย์ข้อมูลภาษีหัก ณ ที่จ่ายและภาษีมูลค่าเพิ่มลงโปรแกรม RD Prep ทีละรายการ ทั้งที่ข้อมูลมีอยู่ในชีทแล้ว',
        b:['อ่านแท็บภาษีของแต่ละแบบจากชีท ERP','จัดคอลัมน์และรูปแบบตามที่ RD Prep กำหนด','สร้างไฟล์ txt แยกตามแบบ ภ.ง.ด.1, 3, 53 และ ภ.พ.30'],
-       r:'ได้ไฟล์ที่นำเข้า RD Prep ได้เลย แทนการคีย์ทีละรายการ'},
-   en:{t:'Monthly tax data as RD Prep import files', s:'PND 1/3/53 and PP 30 from the ERP sheet into the Revenue Department’s import format.',
+       r:['ได้ไฟล์ที่นำเข้า RD Prep ได้เลย แทนการคีย์ทีละรายการ']},
+   en:{e:'n8n · tax', t:'Monthly tax data as RD Prep import files', s:'PND 1/3/53 and PP 30 from the ERP sheet into the Revenue Department’s import format.',
        p:'Every month withholding-tax and VAT data was typed into the RD Prep program line by line, although it already existed in the sheet.',
        b:['Reads each form’s tax tab from the ERP sheet','Arranges columns and formats the way RD Prep expects','Writes separate txt files for PND 1, 3, 53 and PP 30'],
-       r:'Files import straight into RD Prep instead of being keyed in line by line.'}}
+       r:['Files import straight into RD Prep instead of being keyed in line by line']}}
 ];
 
-const STEPS = {
- th:[['เริ่มจากข้อมูลจริง','ก่อนออกแบบผู้ช่วย AI-IT วิเคราะห์แชทแจ้งปัญหา 22,938 ข้อความ เพื่อดูว่าปัญหาไหนเกิดบ่อยที่สุด'],
-     ['ทดสอบบนสำเนาก่อน','ทุกโมดูลทดสอบบนสำเนาฐานข้อมูลจริง แล้วค่อยขึ้นระบบตามลำดับบริษัท'],
-     ['สำรองก่อนแก้','แก้ข้อมูลจริงเมื่อไหร่ สำรองตารางไว้ก่อนเสมอ เพื่อย้อนกลับได้ทันที'],
-     ['เขียนให้คนหน้างานเข้าใจ','ตัวเลือกในระบบใช้ภาษาคน และแสดงค่าเดิม → ค่าใหม่ของเอกสารจริงก่อนยืนยัน'],
-     ['AI อ่าน กฎตัดสิน','AI ช่วยอ่านเอกสาร แต่ผ่าน/ไม่ผ่านใช้กฎในโค้ดที่ตรวจสอบได้ และเอกสารที่ต้องตรวจจะยืนยันไม่ได้จนกว่าจะผ่าน']],
- en:[['Start from real data','Before designing AI-IT I analysed 22,938 support messages to see which problems happened most.'],
-     ['Test on a copy first','Every module is tested on a copy of the real database, then released company by company.'],
-     ['Back up before fixing','Before touching live data, the tables are backed up so any change can be rolled back.'],
-     ['Write for the people using it','Choices use plain language and show the real document’s old → new values before confirming.'],
-     ['AI reads, rules decide','AI helps read documents, but pass/fail comes from rules in code, and checked documents cannot be posted until they pass.']]
-};
+const STEPS = [
+ {tone:'indigo', icon:'chart', th:['เริ่มจากข้อมูลจริง','ก่อนออกแบบผู้ช่วย AI-IT วิเคราะห์แชทแจ้งปัญหา 22,938 ข้อความ เพื่อดูว่าปัญหาไหนเกิดบ่อยที่สุด'], en:['Start from real data','Before designing AI-IT I analysed 22,938 support messages to see which problems happened most.']},
+ {tone:'cyan', icon:'shield', th:['ทดสอบบนสำเนาก่อน','ทุกโมดูลทดสอบบนสำเนาฐานข้อมูลจริง แล้วค่อยขึ้นระบบตามลำดับบริษัท'], en:['Test on a copy first','Every module is tested on a copy of the real database, then released company by company.']},
+ {tone:'emerald', icon:'db', th:['สำรองก่อนแก้','แก้ข้อมูลจริงเมื่อไหร่ สำรองตารางไว้ก่อนเสมอ เพื่อย้อนกลับได้ทันที'], en:['Back up before fixing','Before touching live data, the tables are backed up so any change can be rolled back.']},
+ {tone:'amber', icon:'users', th:['เขียนให้คนหน้างานเข้าใจ','ตัวเลือกในระบบใช้ภาษาคน และแสดงค่าเดิม → ค่าใหม่ของเอกสารจริงก่อนยืนยัน'], en:['Write for the people using it','Choices use plain language and show the real document’s old → new values before confirming.']},
+ {tone:'violet', icon:'spark', th:['AI อ่าน กฎตัดสิน','AI ช่วยอ่านเอกสาร แต่ผ่าน/ไม่ผ่านใช้กฎในโค้ดที่ตรวจสอบได้ เอกสารที่ต้องตรวจยืนยันไม่ได้จนกว่าจะผ่าน'], en:['AI reads, rules decide','AI helps read documents, but pass/fail comes from rules in code; checked documents cannot be posted until they pass.']}
+];
 
 const SKILLS = [
- ['Odoo', 'Python / ORM · XML Views · QWeb · OWL · Security & Record Rules · Multi-company / Multi-branch · Cron · Odoo 14 → 18'],
- [{th:'ข้อมูลและการเชื่อมต่อ',en:'Data & integration'}, 'PostgreSQL / SQL · XML-RPC / JSON-RPC · Google Sheets API · Apps Script · Webhook'],
- ['Automation', 'n8n · Gmail / Drive / Sheets · LINE Messaging API · Tampermonkey userscript'],
- ['AI', {th:'Gemini · Claude · Qwen · OCR · ออกแบบขั้นตอนตรวจผล AI · Claude Code', en:'Gemini · Claude · Qwen · OCR · Designing checks around AI output · Claude Code'}],
- [{th:'เซิร์ฟเวอร์',en:'Servers'}, {th:'Docker · Linux · Git / GitHub · สำรองข้อมูลและขั้นตอนขึ้นระบบ', en:'Docker · Linux · Git / GitHub · Backups and release procedures'}],
- [{th:'ความรู้ธุรกิจ',en:'Business'}, {th:'VAT · หัก ณ ที่จ่าย · ภ.ง.ด. · ภ.พ.30 · กระทบยอดธนาคาร · ธุรกิจเช่าอุปกรณ์', en:'VAT · Withholding tax · PND · PP 30 · Bank reconciliation · Equipment rental'}],
- ['IT Support', {th:'เครือข่าย · กล้องวงจรปิด · เขียนคู่มือและอบรมผู้ใช้', en:'Network · CCTV · User manuals and training'}]
+ {tone:'indigo', icon:'layers', t:'Odoo 14 / 18', c:['Python / ORM','XML Views','QWeb','OWL','Security & Record Rules','Multi-company / Multi-branch','Cron','Odoo 14 → 18']},
+ {tone:'cyan', icon:'link', t:{th:'ข้อมูลและการเชื่อมต่อ',en:'Data & integration'}, c:['PostgreSQL / SQL','XML-RPC / JSON-RPC','Google Sheets API','Apps Script','Webhook']},
+ {tone:'orange', icon:'flow', t:'Automation', c:['n8n','Gmail / Drive / Sheets','LINE Messaging API','Tampermonkey userscript']},
+ {tone:'pink', icon:'spark', t:'AI', c:['Gemini','Claude','Qwen','OCR',{th:'ออกแบบขั้นตอนตรวจผล AI',en:'Checks around AI output'},'Claude Code']},
+ {tone:'slate', icon:'server', t:{th:'เซิร์ฟเวอร์',en:'Servers'}, c:['Docker','Linux','Git / GitHub',{th:'สำรองข้อมูลและขั้นตอนขึ้นระบบ',en:'Backups & release procedures'}]},
+ {tone:'emerald', icon:'brief', t:{th:'ความรู้ธุรกิจ',en:'Business'}, c:['VAT',{th:'หัก ณ ที่จ่าย',en:'Withholding tax'},{th:'ภ.ง.ด. · ภ.พ.30',en:'PND · PP 30'},{th:'กระทบยอดธนาคาร',en:'Bank reconciliation'},{th:'ธุรกิจเช่าอุปกรณ์',en:'Equipment rental'}]},
+ {tone:'sky', icon:'tool', t:'IT Support', c:[{th:'เครือข่าย',en:'Network'},{th:'กล้องวงจรปิด',en:'CCTV'},{th:'เขียนคู่มือและอบรมผู้ใช้',en:'User manuals & training'}]}
 ];
 
-const MONTHS = [['พ.ค.','May',17],['มิ.ย.','Jun',22],['ก.ค.','Jul',15],['ส.ค.','Aug',24],['ก.ย.','Sep',14],['ต.ค.','Oct',16],['พ.ย.','Nov',6],['ธ.ค.','Dec',2]];
+/* commits per month: [th, en, Odoo 14, Odoo 18] */
+const MONTHS = [['พ.ค.','May',17,0],['มิ.ย.','Jun',16,6],['ก.ค.','Jul',15,0],['ส.ค.','Aug',24,0],['ก.ย.','Sep',13,1],['ต.ค.','Oct',16,0],['พ.ย.','Nov',6,0],['ธ.ค.','Dec',2,0]];
 
-/* ---------- render ---------- */
-const L = () => document.body.dataset.lang;
+const EVENTS = [
+ {th:['ก.พ. 2569','AI ตรวจใบเสร็จ Advance Clear รุ่นแรก (ตรวจ 5 ข้อ) และ n8n อ่านสลิปด้วย AI รุ่นแรก'], en:['Feb 2026','First Advance Clear AI receipt check (5 points) and the first n8n AI slip reader']},
+ {th:['พ.ค. 2569','ทีมเริ่มเก็บโค้ด Odoo 14 ใน Git · AI ตรวจใบเสร็จรุ่นใหม่ แยกใบเสร็จและสลิปแล้วเทียบยอด'], en:['May 2026','The team starts keeping Odoo 14 code in Git · new AI receipt check that sorts receipts and slips']},
+ {th:['มิ.ย. 2569','เริ่มพอร์ตขึ้น Odoo 18: ตัวเลือกสาขา รหัสบัญชีมีขีด และ AI ตรวจใบเสร็จ'], en:['Jun 2026','Porting to Odoo 18 begins: branch switcher, dashed account codes and the AI receipt check']},
+ {th:['ก.ค. 2569','รายงานภาษี และแบบฟอร์มค่าเช่าสถานที่/สำนักงาน · n8n รายการเดินบัญชี SCB และ KBank'], en:['Jul 2026','Tax report and property/office rent forms · n8n SCB and KBank statements']},
+ {th:['ก.ย. 2569','โมดูลใหม่ 5 ตัว (ล็อกยกเลิกข้ามงวด สถานะตรวจรายจ่าย อนุมัติค่าขนส่ง ฯลฯ) · n8n บัตรเครดิต ค่าน้ำค่าไฟ และแชท LINE OA'], en:['Sep 2026','5 new modules (cross-period cancel lock, expense review, delivery-fee approval…) · n8n credit card, utilities and LINE OA chats']},
+ {th:['ต.ค. 2569','โมดูลใหม่ 5 ตัว (เลขผู้เสียภาษี ล็อกรับชำระเลยกำหนด ประวัติแก้ข้อมูลลูกค้า จ่ายบิลอัตโนมัติ ฯลฯ) · n8n ไฟล์ภาษีเข้า RD Prep'], en:['Oct 2026','5 new modules (tax ID check, late-payment lock, customer change log, auto bill pay…) · n8n RD Prep tax files']},
+ {th:['พ.ย. 2569','ย้ายงานดึงสลิปรายรับ-รายจ่ายขึ้น n8n · เลือกอัตราหัก ณ ที่จ่ายในใบรับชำระ'], en:['Nov 2026','Slip export moved onto n8n · withholding-rate choice on payments']},
+ {th:['ธ.ค. 2569','สั่งพิมพ์ข้ามสาขา: ลงทะเบียนคอมสาขาครบ 27 เครื่อง (งานทีม)'], en:['Dec 2026','Branch printing: 27 branch PCs registered (team project)']}
+];
+
+/* the 13 modules I created on Odoo 14 (dates = first commit) */
+const MODCATS = {acc:{th:'บัญชีและภาษี',en:'Accounting & tax'}, sales:{th:'ขายและเช่า',en:'Sales & rental'}, docs:{th:'แบบฟอร์มเอกสาร',en:'Forms'}};
+const MODS = [
+ ['npd_bill_auto_pay','acc','2026-10',{th:['จ่ายบิลผู้ขายอัตโนมัติ','ยืนยันบิลและสร้างการจ่ายให้เองเมื่อถึงวันกำหนดจ่าย'],en:['Automatic vendor-bill payment','Posts the bill and registers the payment on the due date']}],
+ ['npd_partner_change_log','sales','2026-10',{th:['ประวัติแก้ไขข้อมูลลูกค้า','เก็บค่าเดิม → ค่าใหม่รายช่อง แยกเป็นรายงาน เห็นเฉพาะผู้มีสิทธิ์'],en:['Customer change log','Old → new value per field, as a separate report for permitted users only']}],
+ ['npd_advance_clear_partner_tooltip','acc','2026-10',{th:['ที่อยู่และเลขผู้เสียภาษีใน Advance Clear','ชี้ที่ชื่อ Partner ในแท็บภาษีแล้วเห็นที่อยู่และเลขผู้เสียภาษีทันที'],en:['Partner details in Advance Clear','Hover a partner on the tax tab to see address and tax ID']}],
+ ['npd_payment_late_post_lock','acc','2026-10',{th:['ล็อกรับชำระเลยกำหนด','ห้ามยืนยันใบรับชำระที่วันที่โอนตามสลิปเลยวันที่ 10 ของเดือนถัดไป'],en:['Late payment lock','Blocks posting payments whose slip date is past the 10th of the next month']}],
+ ['npd_convert_order_partner_check','sales','2026-10',{th:['ตรวจข้อมูลลูกค้าก่อน Convert to Order','ห้ามแปลงเป็นใบสั่งขายถ้าข้อมูลลูกค้าไม่ครบหรือเลขผู้เสียภาษียังเป็น 0'],en:['Customer check before Convert to Order','Blocks conversion while customer data is incomplete or the tax ID is all zeros']}],
+ ['npd_shipping_cost_approval','sales','2026-09',{th:['อนุมัติค่าขนส่งพิเศษ','ค่าขนส่งพิเศษที่เป็น 0 หรือต่ำกว่า 30% ต้องอนุมัติก่อนยืนยัน'],en:['Delivery-fee approval','Zero fees, or fees under 30%, need approval before confirming']}],
+ ['npd_bill_expense_payment_date','acc','2026-09',{th:['วันที่ลงบัญชีตามวันที่จ่าย','ย้ายวันที่ลงบัญชีของบิลผู้ขายไปตามวันที่จ่ายจริง (ปิดใช้ ธ.ค. 2569)'],en:['Accounting date by payment date','Moves the vendor-bill accounting date to the payment date (switched off Dec 2026)']}],
+ ['npd_cancel_period_lock','acc','2026-09',{th:['ล็อกยกเลิกเอกสารข้ามงวด','ห้ามยกเลิกใบแจ้งหนี้/ใบรับชำระของเดือนก่อน (ยกเว้นฝ่ายการเงิน)'],en:['Cross-period cancel lock','No cancelling last month’s invoices or payments (finance excepted)']}],
+ ['npd_expense_review_state','acc','2026-09',{th:['สถานะตรวจสอบเอกสารรายจ่าย','ปุ่ม รอตรวจสอบ / ตรวจสอบแล้ว ในบิลผู้ขาย Advance Clear และการรับ'],en:['Expense review state','To-review / reviewed on vendor bills, Advance Clear and receipts']}],
+ ['pfb_npd_payment_form_receipt_scaffold','docs','2026-09',{th:['ใบเสร็จค่าเช่านั่งร้านพร้อมอุปกรณ์','ใบกำกับภาษี/ใบเสร็จรับเงิน สำหรับค่าเช่านั่งร้านแบบเหมา'],en:['Scaffolding-rent receipt','Tax invoice / receipt for package scaffolding rental']}],
+ ['npd_tax_report','acc','2026-07',{th:['รายงานภาษี (VAT/TAX Report)','ดูและกรองรายงานภาษีในระบบ แล้วออกเป็น PDF หรือ Excel'],en:['VAT / tax report','View and filter the tax report in Odoo, export to PDF or Excel']}],
+ ['pfb_npd_payment_form_receipt_place_rent','docs','2026-07',{th:['ใบเสร็จค่าเช่าสถานที่','แบบฟอร์มใบเสร็จรับเงินค่าเช่าสถานที่'],en:['Property-rent receipt','Receipt form for property rental']}],
+ ['pfb_npd_office_rent_billing_sheet','docs','2026-07',{th:['ใบแจ้งหนี้ค่าเช่าพื้นที่สำนักงาน','แบบฟอร์มใบแจ้งหนี้/ใบวางบิลค่าเช่าสำนักงานบนใบแจ้งหนี้'],en:['Office-rent invoice','Office-rent invoice / billing-sheet form on invoices']}]
+];
+
+const UI = {
+ th:{name:'อภิสิทธิ์ ชัยสิริรุ่งเรือง', first:'อภิสิทธิ์', last:'ชัยสิริรุ่งเรือง', role:'Odoo Developer · ERP & Automation',
+   nav:[['overview','ภาพรวม'],['work','ผลงาน'],['n8n','n8n'],['approach','วิธีทำงาน'],['skills','ทักษะ'],['timeline','ไทม์ไลน์'],['modules','โมดูล'],['contact','ติดต่อ']],
+   pill:'ผลงานพัฒนาระบบ ERP และ Automation',
+   lead:'ผมพัฒนาโมดูล Odoo ให้กลุ่มบริษัท 5 บริษัท ทั้งงานเช่า ขาย บัญชี และภาษีไทย ใช้ AI ช่วยตรวจใบเสร็จและสลิป ทำ workflow บน n8n ดึงข้อมูลจากอีเมล แชท และไฟล์ลงชีท และร่วมกับทีมย้ายระบบขึ้น Odoo 18',
+   cta:['ดูผลงาน','งาน n8n','ติดต่อทางอีเมล'],
+   info:['กลุ่มบริษัท นภดล — 5 บริษัทในเครือ (เช่าอุปกรณ์ก่อสร้าง · ขายสินค้า · ขนส่ง)','ผลงานช่วง ก.พ. – ธ.ค. 2569'],
+   fl:['commit ใน Git','โมดูลใหม่','workflow บน n8n'],
+   stats:[['116','commit ใน Git','พ.ค.–ธ.ค. 2569 · Odoo 14 และ 18','git'],['13','โมดูลใหม่บน Odoo 14','สร้างเอง ก.ค.–ต.ค. 2569','plus'],['57','โมดูลที่ลงมือแก้','รวมโมดูลใหม่ 13 ตัว','layers'],['7','workflow บน n8n','ทำงานอัตโนมัติทุกวัน','flow'],['−72%','เคสแจ้งปัญหา IT','ต่อเดือน หลังมีผู้ช่วย AI-IT','down']],
+   statNote:'นับจาก Git และระบบจริง ณ 15 ธ.ค. 2569',
+   ov:['ภาพรวม','ระบบที่ผมดูแลในภาพเดียว','พนักงานทุกสาขาทำงานบน Odoo 14 ของ 5 บริษัท ส่วนข้อมูลที่อยู่นอก Odoo เช่น อีเมลธนาคาร แชทลูกค้า และไฟล์ภาษี ผมเชื่อมเข้ามาด้วย n8n กดหัวข้อตรงกลางเพื่อไปดูผลงานในหมวดนั้น'],
+   users:'ผู้ใช้งาน', ext:'บริการภายนอก',
+   uNodes:[['พนักงานสาขาและบัญชี','เว็บ Odoo + ผู้ช่วย AI-IT'],['ผู้บริหาร','ดูตัวเลขใน Google Sheets'],['ลูกค้า','คุยผ่าน LINE OA']],
+   eNodes:[['n8n · 7 workflow','อีเมลธนาคาร บิล แชท และไฟล์ภาษี'],['AI','Gemini · Claude · Qwen'],['Google','Sheets · Drive · Gmail'],['กรมสรรพากร','ไฟล์นำเข้า RD Prep']],
+   core:['Odoo 14 · 5 บริษัท','ระบบที่ใช้งานจริง ที่ผมพัฒนาโมดูลเพิ่ม'],
+   tiles:[['เช่าและขาย','#g-sales'],['บัญชีและภาษี','#g-acc'],['AI ตรวจเอกสาร','#receipt'],['เอกสารและการพิมพ์','#g-docs'],['ข้อมูลลงชีท','#sheets'],['ผู้ช่วย AI-IT','#ai-it']],
+   flow:['Odoo 14 · 5 ฐานข้อมูล','พอร์ตโมดูลและข้อมูล (งานทีม)','Odoo 18 · ฐานเดียว'],
+   work:['ผลงาน','ผลงานแยกตามระบบงาน','จัดเป็น 5 หมวดตามระบบที่บริษัทใช้จริง แต่ละงานบอกโจทย์และผลลัพธ์ กด “ดูสิ่งที่ทำ” เพื่ออ่านรายละเอียด ภาพทั้งหมดเป็นภาพหน้าจอจริง เบลอชื่อลูกค้าและข้อมูลส่วนบุคคลแล้ว กดที่ภาพเพื่อขยาย'],
+   catOf:'หมวด', jobs:'งาน', prob:'โจทย์', res:'ผลลัพธ์', more:'ดูสิ่งที่ทำและรายละเอียด', shots:'ภาพหน้าจอ', team:'งานทีม',
+   n8n:['n8n Automation','งานอัตโนมัตินอก Odoo','ข้อมูลหลายอย่างไม่ได้เกิดใน Odoo แต่มาทางอีเมล แชท หรือไฟล์ ผมใช้ n8n ดึงข้อมูลเหล่านี้ลง Google Sheets และ Drive ให้ทีมใช้ต่อได้ทันที โดยไม่ต้องคีย์มือ','workflow ที่ Published อยู่บน n8n'],
+   ap:['วิธีทำงาน','ทำอย่างไรให้ระบบใช้ได้จริง','หลักที่ใช้กับทุกงานในหน้านี้'],
+   sk:['ทักษะ','เครื่องมือที่ใช้งานจริง','ทุกอย่างในหน้านี้ใช้งานจริงในองค์กรแล้ว'],
+   tl:['ไทม์ไลน์','จังหวะการทำงานตลอดปี 2569','จำนวน commit รายเดือนของผมใน repo Odoo 14 และ 18 กับเหตุการณ์สำคัญ','commit รายเดือน (2569)','เหตุการณ์สำคัญ','นับเฉพาะ commit ของผม (ไม่รวม merge) · repo ของทีมเริ่ม 11 พ.ค. 2569'],
+   md:['โมดูล','โมดูลที่สร้างเองบน Odoo 14','13 โมดูลที่ผมเขียนขึ้นใหม่ตั้งแต่ ก.ค. 2569 เรียงจากล่าสุด วันที่คือ commit แรก ส่วนอีก 44 โมดูลที่ลงมือแก้รวมอยู่ในผลงานด้านบน','ค้นหาจากชื่อหรือคำอธิบาย…','ทั้งหมด','แสดง','จาก','โมดูล','ไม่พบโมดูลที่ตรงกับคำค้น'],
+   ct:['ติดต่อ','มาคุยกันได้','ยินดีพูดคุยเรื่องงาน Odoo ระบบ ERP และงานอัตโนมัติ','ส่งอีเมล'],
+   foot:['ตัวเลขนับจาก Git และระบบจริง ณ 15 ธ.ค. 2569 · ภาพหน้าจอเบลอชื่อลูกค้าและข้อมูลส่วนบุคคลแล้ว · ภาพ Odoo 18 ถ่ายจากฐานทดสอบ','© 2569 อภิสิทธิ์ ชัยสิริรุ่งเรือง'],
+   mon:['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'], yr:y=>y+543},
+ en:{name:'Apisit Chaisirirungruang', first:'Apisit', last:'Chaisirirungruang', role:'Odoo Developer · ERP & Automation',
+   nav:[['overview','Overview'],['work','Work'],['n8n','n8n'],['approach','Approach'],['skills','Skills'],['timeline','Timeline'],['modules','Modules'],['contact','Contact']],
+   pill:'ERP and automation work',
+   lead:'I build Odoo modules for a group of five companies — rental, sales, accounting and Thai tax — use AI to check receipts and payment slips, build n8n workflows that move email, chat and file data into Sheets, and helped the team move to Odoo 18.',
+   cta:['See the work','n8n work','Email me'],
+   info:['Napadol Group — five companies (construction equipment rental · trading · logistics)','Work from Feb to Dec 2026'],
+   fl:['commits in Git','new modules','n8n workflows'],
+   stats:[['116','commits in Git','May–Dec 2026 · Odoo 14 and 18','git'],['13','new Odoo 14 modules','built Jul–Oct 2026','plus'],['57','modules changed','including the 13 new ones','layers'],['7','n8n workflows','running every day','flow'],['−72%','IT support cases','per month, after the AI-IT assistant','down']],
+   statNote:'Counted from Git and live systems on 15 Dec 2026',
+   ov:['Overview','Everything I look after, in one picture','Branch staff work in the five companies’ Odoo 14. Data that lives outside Odoo — bank emails, customer chats, tax files — I bring in with n8n. Click a topic in the middle to jump to that work.'],
+   users:'Users', ext:'External services',
+   uNodes:[['Branch & accounting staff','Odoo web + AI-IT assistant'],['Management','Numbers in Google Sheets'],['Customers','Chat through LINE OA']],
+   eNodes:[['n8n · 7 workflows','Bank emails, bills, chats and tax files'],['AI','Gemini · Claude · Qwen'],['Google','Sheets · Drive · Gmail'],['Revenue Department','RD Prep import files']],
+   core:['Odoo 14 · 5 companies','The live system I build modules for'],
+   tiles:[['Rental & sales','#g-sales'],['Accounting & tax','#g-acc'],['AI document checks','#receipt'],['Forms & printing','#g-docs'],['Data to Sheets','#sheets'],['AI-IT assistant','#ai-it']],
+   flow:['Odoo 14 · 5 databases','Modules and data ported (team)','Odoo 18 · one database'],
+   work:['Work','Work by business area','Five areas the company actually runs on. Each piece states the problem and the result; open “What I built” for details. Every image is a real screenshot with customer and personal data blurred — click to enlarge.'],
+   catOf:'Area', jobs:'items', prob:'Problem', res:'Result', more:'What I built and details', shots:'screenshots', team:'Team',
+   n8n:['n8n Automation','Automation outside Odoo','A lot of data never starts in Odoo — it arrives by email, chat or file. I use n8n to bring it into Google Sheets and Drive so the team can use it right away, with no manual keying.','Workflows published on n8n'],
+   ap:['Approach','How I make systems work in practice','Principles behind everything on this page'],
+   sk:['Skills','Tools I use in production','Everything here is in real use at the company'],
+   tl:['Timeline','How 2026 went','My monthly commits in the Odoo 14 and 18 repos, with key milestones','Monthly commits (2026)','Milestones','My commits only (no merges) · the team repo starts 11 May 2026'],
+   md:['Modules','Modules I created on Odoo 14','The 13 modules I wrote from scratch since Jul 2026, newest first; dates are the first commit. The other 44 modules I changed are covered in the work above.','Search by name or description…','All','Showing','of','modules','No module matches your search'],
+   ct:['Contact','Let’s talk','Happy to talk about Odoo, ERP systems and automation work','Send an email'],
+   foot:['Numbers from Git and live systems on 15 Dec 2026 · customer and personal data blurred in screenshots · Odoo 18 shots from the test database','© 2026 Apisit Chaisirirungruang'],
+   mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], yr:y=>y}
+};
+
+/* ---------- helpers ---------- */
+const L = () => document.documentElement.lang === 'en' ? 'en' : 'th';
+const U = () => UI[L()];
 const T = v => typeof v === 'string' ? v : v[L()];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $ = id => document.getElementById(id);
 const ALL = [...P, ...N];
-const catHtml = p => p.cat.map(c => `<span class="${c}">${c === 'Data' ? (L()==='th' ? 'ข้อมูล' : 'Data') : c}</span>`).join('')
-  + (p.team ? `<span class="team">${L()==='th' ? 'งานทีม' : 'Team'}</span>` : '');
+const kDot = k => ({'Odoo 14':'o14','Odoo 18':'o18','n8n':'n8n','LINE':'line'})[k] || 'gray';
+const eyebrow = (n, t) => `<div class="eyebrow"><em>0${n}</em>${esc(t)}</div>`;
+const monthLabel = ym => { const [y, m] = ym.split('-').map(Number); return `${U().mon[m-1]} ${U().yr(y)}`; };
 
-const wideHtml = (p, g) => `
-  <article class="featured" id="${p.id}" data-id="${p.id}" tabindex="0" style="--tint:${g.tint}">
-    <div class="pic"><img src="images/${p.imgs[0]}" alt="${esc(p[L()].t)}" loading="lazy"></div>
-    <div class="txt">
-      <div class="cat">${catHtml(p)}</div>
-      <h3>${esc(p[L()].t)}</h3>
-      <p>${esc(p[L()].s)}</p>
-      ${p.stat ? `<div class="result"><b>${p.stat.n}</b><span>${esc(p.stat[L()])}</span></div>` : ''}
-      <div class="more">${L()==='th' ? 'ดูรายละเอียด →' : 'Read the case study →'}</div>
+/* ---------- render pieces ---------- */
+function hero(){
+  const u = U();
+  $('brandName').textContent = u.name;
+  $('nav').innerHTML = u.nav.map(n => `<a href="#${n[0]}" data-sec="${n[0]}">${n[1]}</a>`).join('');
+  $('hero').innerHTML = `<div class="hero-grid">
+    <div>
+      <span class="pill"><i></i>${esc(u.pill)}</span>
+      <h1><span class="grad">${esc(u.first)}</span> ${esc(u.last)}</h1>
+      <div class="role">${esc(u.role)}</div>
+      <p class="lead">${esc(u.lead)}</p>
+      <div class="chips">${['Odoo 14 / 18','Python','PostgreSQL','n8n','Gemini / Claude','Google Sheets API'].map(c => `<span class="chip">${c}</span>`).join('')}</div>
+      <div class="ctas">
+        <a class="btn primary" href="#work">${esc(u.cta[0])} ${ic('arrow')}</a>
+        <a class="btn" href="#n8n">${ic('flow')} ${esc(u.cta[1])}</a>
+        <a class="btn ghost" href="mailto:apisit.chai.m@gmail.com">${ic('mail')} ${esc(u.cta[2])}</a>
+      </div>
     </div>
-  </article>`;
-const cardHtml = p => `
-  <article class="card" id="${p.id}" data-id="${p.id}" tabindex="0">
-    <div class="pic"><img src="images/${p.imgs[0]}" alt="${esc(p[L()].t)}" loading="lazy"></div>
-    <div class="txt">
-      <div class="cat">${catHtml(p)}</div>
-      <h3>${esc(p[L()].t)}</h3>
-      <p>${esc(p[L()].s)}</p>
-      <div class="tools">${p.tools.map(t => `<span>${esc(t)}</span>`).join('')}</div>
+    <div class="photo-wrap">
+      <div class="photo"><img src="profile.jpg" alt="${esc(u.name)}"></div>
+      <div class="float f1 tone-indigo"><span class="tile">${ic('git')}</span><div><b>116</b><small>${esc(u.fl[0])}</small></div></div>
+      <div class="float f2 tone-violet"><span class="tile">${ic('layers')}</span><div><b>13</b><small>${esc(u.fl[1])}</small></div></div>
+      <div class="float f3 tone-pink"><span class="tile">${ic('flow')}</span><div><b>7</b><small>${esc(u.fl[2])}</small></div></div>
+      <div class="info"><div>${ic('building')}<span>${esc(u.info[0])}</span></div><div>${ic('cal')}<span>${esc(u.info[1])}</span></div></div>
+    </div></div>`;
+  $('stats').innerHTML = u.stats.map(s => `<div class="stat"><span class="sic">${ic(s[3])}</span><b>${s[0]}</b><div class="k">${esc(s[1])}</div><small>${esc(s[2])}</small></div>`).join('');
+  $('statNote').textContent = u.statNote;
+}
+
+function overview(){
+  const u = U();
+  $('overviewInner').innerHTML = `${eyebrow(1, u.ov[0])}<h2 class="h2">${esc(u.ov[1])}</h2><p class="sub">${esc(u.ov[2])}</p>
+   <div class="map">
+     <div class="mcol"><h4>${esc(u.users)}</h4>${u.uNodes.map(n => `<div class="node"><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('')}</div>
+     <div class="conn"><span>Odoo Web</span><span>Sheets</span><span>LINE</span></div>
+     <div class="core"><h3>${esc(u.core[0])}</h3><p>${esc(u.core[1])}</p>
+       <div class="grid">${u.tiles.map(t => `<a href="${t[1]}">${esc(t[0])} ${ic('arrow')}</a>`).join('')}</div></div>
+     <div class="conn"><span>XML-RPC</span><span>Webhook</span><span>Gmail API</span></div>
+     <div class="mcol right"><h4>${esc(u.ext)}</h4>${u.eNodes.map(n => `<div class="node"><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('')}</div>
+   </div>
+   <div class="flowbar"><b><i class="dot o14"></i>${esc(u.flow[0])}</b>${ic('arrow')}<span>${esc(u.flow[1])}</span>${ic('arrow')}<b><i class="dot o18"></i>${esc(u.flow[2])}</b></div>`;
+}
+
+function gallery(p){
+  const u = U(), multi = p.imgs.length > 1;
+  return `<div class="gal ${multi ? 'multi' : 'single'}">
+    ${multi ? `<div class="galhead"><span>${p.imgs.length} ${esc(u.shots)}</span><div>
+      <button class="icon-btn" data-scroll="-1" aria-label="prev">${ic('chevL')}</button><button class="icon-btn" data-scroll="1" aria-label="next">${ic('chev')}</button></div></div>` : ''}
+    <div class="track">${p.imgs.map((im, i) => `<figure style="--ar:${im.ar}">
+      <div class="win" data-lb="${p.id}" data-i="${i}"><div class="bar"><i></i><i></i><i></i><span><i class="dot ${kDot(im.k)}"></i>${esc(im.k)}</span></div>
+      <img src="images/${im.f}" alt="${esc(im[L()])}" loading="lazy"></div>
+      <figcaption>${esc(im[L()])}</figcaption></figure>`).join('')}</div></div>`;
+}
+
+function projHtml(p, tone){
+  const u = U(), d = p[L()];
+  const vers = (p.v || []).map(v => `<span class="chip"><i class="dot o${v}"></i>Odoo ${v}</span>`).join('');
+  return `<article class="proj tone-${tone}" id="${p.id}">
+    <div class="ph"><span class="tile">${ic(p.icon)}</span>
+      <div><div class="eye">${esc(d.e)}${p.team ? `<span class="badge-team">${ic('users')}${esc(u.team)}</span>` : ''}</div><h3>${esc(d.t)}</h3><p class="lede">${esc(d.s)}</p></div>
+      ${p.stat ? `<div class="pstat"><b>${p.stat.n}</b><span>${esc(p.stat[L()])}</span></div>` : ''}
     </div>
+    <div class="chips">${vers}${p.tools.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>
+    ${d.team ? `<div class="teamnote">${ic('users')}<span>${esc(d.team)}</span></div>` : ''}
+    <div class="pgrid"><div><h4>${esc(u.prob)}</h4><p>${esc(d.p)}</p></div>
+      <div class="resbox"><h4>${ic('check')} ${esc(u.res)}</h4><ul>${d.r.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>
+    ${gallery(p)}
+    <details><summary>${ic('chev')} ${esc(u.more)}</summary><div class="inner"><ul class="build">${d.b.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></details>
   </article>`;
+}
+
+function work(){
+  const u = U();
+  $('workInner').innerHTML = `${eyebrow(2, u.work[0])}<h2 class="h2">${esc(u.work[1])}</h2><p class="sub">${esc(u.work[2])}</p>
+   <div class="tabs">${G.map((g, i) => `<a class="tab tone-${g.tone}" href="#${g.id}"><i>${i+1}</i>${esc(g[L()].t)}</a>`).join('')}</div>
+   ${G.map((g, i) => { const items = P.filter(p => p.g === g.id); return `<div class="cat tone-${g.tone}" id="${g.id}">
+     <div class="cat-head"><span class="tile">${ic(g.icon)}</span><div><small>${esc(u.catOf)} ${i+1} / ${G.length}</small><h3>${esc(g[L()].t)}</h3><p>${esc(g[L()].d)}</p></div>
+     <span class="count">${items.length} ${esc(u.jobs)}</span></div>
+     ${items.map(p => projHtml(p, g.tone)).join('')}</div>`; }).join('')}`;
+}
+
+function n8n(){
+  const u = U();
+  $('n8nInner').innerHTML = `${eyebrow(3, u.n8n[0])}<h2 class="h2">${esc(u.n8n[1])}</h2>
+   <div class="n8n-intro"><div><p class="sub" style="margin-bottom:18px">${esc(u.n8n[2])}</p>
+     <ul>${N.map(n => `<li><a href="#${n.id}"><span class="tile tone-${n.tone}">${ic(n.icon)}</span>${esc(n[L()].t)}</a></li>`).join('')}</ul></div>
+     ${gallery({id:'n8n-list', imgs:[S('shot-n8n-list.png','n8n',1209,697,u.n8n[3],u.n8n[3])]})}</div>
+   ${N.map(n => projHtml(n, n.tone)).join('')}`;
+}
+
+function approach(){
+  const u = U();
+  $('approachInner').innerHTML = `${eyebrow(4, u.ap[0])}<h2 class="h2">${esc(u.ap[1])}</h2><p class="sub">${esc(u.ap[2])}</p>
+   <div class="steps">${STEPS.map((s, i) => `<div class="step tone-${s.tone}"><div class="top"><span class="tile">${ic(s.icon)}</span><em>0${i+1}</em></div>
+     <b>${esc(s[L()][0])}</b><p>${esc(s[L()][1])}</p></div>`).join('')}</div>`;
+}
+
+function skills(){
+  const u = U();
+  $('skillsInner').innerHTML = `${eyebrow(5, u.sk[0])}<h2 class="h2">${esc(u.sk[1])}</h2><p class="sub">${esc(u.sk[2])}</p>
+   <div class="skills">${SKILLS.map(s => `<div class="skill tone-${s.tone}"><h4><span class="tile">${ic(s.icon)}</span>${esc(T(s.t))}</h4>
+     <div class="chips">${s.c.map(c => `<span class="chip">${esc(T(c))}</span>`).join('')}</div></div>`).join('')}</div>`;
+}
+
+function timeline(){
+  const u = U(), max = Math.max(...MONTHS.map(m => m[2] + m[3])), H = 200;
+  $('timelineInner').innerHTML = `${eyebrow(6, u.tl[0])}<h2 class="h2">${esc(u.tl[1])}</h2><p class="sub">${esc(u.tl[2])}</p>
+   <div class="tl-grid">
+    <div class="panel"><h4>${esc(u.tl[3])}<span class="legend"><span><i style="background:var(--o14)"></i>Odoo 14</span><span><i style="background:var(--o18)"></i>Odoo 18</span></span></h4>
+      <div class="chart">${MONTHS.map(m => `<div class="col"><em>${m[2] + m[3]}</em><div class="stack">
+        <i style="height:${Math.round(m[2] / max * H)}px;background:var(--o14)"></i>${m[3] ? `<i style="height:${Math.round(m[3] / max * H)}px;background:var(--o18)"></i>` : ''}</div></div>`).join('')}</div>
+      <div class="months">${MONTHS.map(m => `<span>${L() === 'th' ? m[0] : m[1]}</span>`).join('')}</div>
+      <div class="chart-note">${esc(u.tl[5])}</div></div>
+    <div class="panel"><h4>${esc(u.tl[4])}</h4><ul class="tl">${EVENTS.map(e => `<li><b>${esc(e[L()][0])}</b><span>${esc(e[L()][1])}</span></li>`).join('')}</ul></div>
+   </div>`;
+}
+
+let modFilter = 'all', modQuery = '';
+function modules(){
+  const u = U(), m = u.md;
+  const counts = {all: MODS.length};
+  MODS.forEach(x => counts[x[1]] = (counts[x[1]] || 0) + 1);
+  $('modulesInner').innerHTML = `${eyebrow(7, m[0])}<h2 class="h2">${esc(m[1])}</h2><p class="sub">${esc(m[2])}</p>
+   <div class="mod-tools"><label class="search">${ic('search')}<input id="modQ" type="search" placeholder="${esc(m[3])}" value="${esc(modQuery)}"></label></div>
+   <div class="mod-tools">${['all', ...Object.keys(MODCATS)].map(k => `<button class="fchip ${modFilter === k ? 'on' : ''}" data-mf="${k}">${esc(k === 'all' ? m[4] : MODCATS[k][L()])}<small>${counts[k]}</small></button>`).join('')}</div>
+   <p class="mcount" id="modCount"></p><div class="mods" id="modList"></div>`;
+  $('modQ').addEventListener('input', e => { modQuery = e.target.value; modList(); });
+  modList();
+}
+function modList(){
+  const m = U().md, q = modQuery.trim().toLowerCase();
+  const rows = MODS.filter(x => (modFilter === 'all' || x[1] === modFilter) &&
+    (!q || (x[0] + ' ' + x[3].th.join(' ') + ' ' + x[3].en.join(' ')).toLowerCase().includes(q)));
+  $('modCount').textContent = `${m[5]} ${rows.length} ${m[6]} ${MODS.length} ${m[7]}`;
+  $('modList').innerHTML = rows.length ? rows.map(x => `<div class="mod"><div><b>${esc(x[3][L()][0])}</b><code>${x[0]}</code><p>${esc(x[3][L()][1])}</p></div>
+    <div class="meta"><span class="v"><i class="dot o14"></i>Odoo 14</span><span>${monthLabel(x[2])}</span><span class="c">${esc(MODCATS[x[1]][L()])}</span></div></div>`).join('')
+    : `<div class="empty">${esc(m[8])}</div>`;
+}
+
+function contact(){
+  const u = U();
+  $('contactInner').innerHTML = `<div class="contact"><img src="profile.jpg" alt="">
+    <div><div class="eyebrow"><em>08</em>${esc(u.ct[0])}</div><h2>${esc(u.ct[1])}</h2><p>${esc(u.ct[2])}</p><p><b>${esc(u.name)} · ${esc(u.role)}</b></p></div>
+    <a class="btn" href="mailto:apisit.chai.m@gmail.com">${ic('mail')} ${esc(u.ct[3])}</a></div>`;
+  $('footer').innerHTML = `<span>${esc(u.foot[0])}</span><span>${esc(u.foot[1])}</span>`;
+}
 
 function render(){
-  const lang = L();
-  document.getElementById('gnav').innerHTML = G.map((g, i) => `<a href="#${g.id}">${i+1}. ${esc(g[lang].t)}</a>`).join('') + `<a href="#n8n">n8n</a>`;
-  document.getElementById('groups').innerHTML = G.map((g, i) => {
-    const items = P.filter(p => p.g === g.id);
-    const rest = items.filter(p => !p.wide);
-    return `<div class="group" id="${g.id}" style="--tone:${g.tone}">
-      <div class="ghead"><div class="gnum">${i+1}</div><h3>${esc(g[lang].t)}</h3></div>
-      <p class="gdesc">${esc(g[lang].d)}</p>
-      ${items.filter(p => p.wide).map(p => wideHtml(p, g)).join('')}
-      ${rest.length ? `<div class="cards">${rest.map(cardHtml).join('')}</div>` : ''}
-    </div>`;
-  }).join('');
-  document.getElementById('n8nList').innerHTML = N.map(n => `<li>${esc(n[lang].t)}</li>`).join('');
-  document.getElementById('n8nCards').innerHTML = N.map(cardHtml).join('');
-  document.getElementById('steps').innerHTML = STEPS[lang].map((s, i) => `<div class="step"><em>0${i+1}</em><b>${esc(s[0])}</b><p>${esc(s[1])}</p></div>`).join('');
-  document.getElementById('skillList').innerHTML = SKILLS.map(s => `<div><b>${esc(T(s[0]))}</b><p>${T(s[1]).split(' · ').map(x => `<span>${esc(x)}</span>`).join('')}</p></div>`).join('');
-  const max = Math.max(...MONTHS.map(m => m[2]));
-  document.getElementById('bars').innerHTML = MONTHS.map(m => `<div class="bar"><em>${m[2]}</em><i style="height:${Math.round(m[2] / max * 100)}px"></i><small>${lang==='th' ? m[0] : m[1]}</small></div>`).join('');
+  hero(); overview(); work(); n8n(); approach(); skills(); timeline(); modules(); contact();
+  document.querySelectorAll('#langSwitch button').forEach(b => b.classList.toggle('on', b.dataset.lang === L()));
+  watchNav();
 }
 
-const modal = document.getElementById('modal');
-function openP(id){
-  const p = ALL.find(x => x.id === id), d = p[L()], main = document.getElementById('mImg');
-  main.src = `images/${p.imgs[0]}`; main.alt = d.t;
-  document.getElementById('mThumbs').innerHTML = p.imgs.length < 2 ? '' : p.imgs.map((f, i) =>
-    `<button class="${i ? '' : 'on'}" data-img="${f}"><img src="images/${f}" alt=""></button>`).join('');
-  document.getElementById('mCat').innerHTML = catHtml(p);
-  document.getElementById('mTitle').textContent = d.t;
-  const tm = document.getElementById('mTeam');
-  tm.textContent = d.team || ''; tm.classList.toggle('hide', !d.team);
-  document.getElementById('mProb').textContent = d.p;
-  document.getElementById('mBuild').innerHTML = d.b.map(x => `<li>${esc(x)}</li>`).join('');
-  document.getElementById('mRes').textContent = d.r;
-  document.getElementById('mTools').innerHTML = p.tools.map(t => `<span>${esc(t)}</span>`).join('');
-  modal.showModal(); modal.scrollTop = 0;
-}
-document.addEventListener('click', e => {
-  const t = e.target.closest('[data-img]');
-  if (t){ document.getElementById('mImg').src = `images/${t.dataset.img}`;
-          document.querySelectorAll('#mThumbs button').forEach(x => x.classList.toggle('on', x === t)); return; }
-  const c = e.target.closest('[data-id]'); if (c) openP(c.dataset.id);
-});
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset && e.target.dataset.id) openP(e.target.dataset.id); });
-document.getElementById('closeBtn').onclick = () => modal.close();
-modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
-
-const btn = document.getElementById('langBtn');
-function setLang(l){
-  document.body.dataset.lang = l; document.documentElement.lang = l;
-  btn.textContent = l === 'th' ? 'EN' : 'TH';
-  try { localStorage.setItem('lang', l); } catch(e){}
+/* ---------- theme & language ---------- */
+function themeIcon(){ $('themeBtn').innerHTML = ic(document.documentElement.getAttribute('data-theme') === 'light' ? 'moon' : 'sun'); }
+$('themeBtn').onclick = () => {
+  const t = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t); try { localStorage.setItem('pf-theme', t); } catch(e){}
+  themeIcon();
+};
+$('langSwitch').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  document.documentElement.lang = b.dataset.lang; try { localStorage.setItem('pf-lang', b.dataset.lang); } catch(e){}
   render();
-}
-btn.onclick = () => setLang(L() === 'th' ? 'en' : 'th');
-let saved = null; try { saved = localStorage.getItem('lang'); } catch(e){}
-setLang(saved === 'en' ? 'en' : 'th');
+};
 
-const nav = document.getElementById('nav');
-addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10));
+/* ---------- nav highlight ---------- */
+let io;
+function watchNav(){
+  if (io) io.disconnect();
+  io = new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.sec === en.target.id));
+  }), {rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('main section[id]').forEach(s => io.observe(s));
+}
+
+/* ---------- clicks: gallery scroll, module filter, lightbox ---------- */
+let lb = null;
+function lbShow(){
+  const p = lb.p, im = p.imgs[lb.i];
+  $('lbImg').src = `images/${im.f}`; $('lbImg').alt = im[L()]; $('lbCap').textContent = im[L()];
+  $('lbPrev').style.visibility = $('lbNext').style.visibility = p.imgs.length > 1 ? 'visible' : 'hidden';
+}
+function lbOpen(id, i){
+  const p = ALL.find(x => x.id === id) || {imgs:[S('shot-n8n-list.png','n8n',1209,697,U().n8n[3],U().n8n[3])]};
+  lb = {p, i}; lbShow(); $('lightbox').hidden = false; document.body.style.overflow = 'hidden';
+}
+function lbClose(){ $('lightbox').hidden = true; document.body.style.overflow = ''; lb = null; }
+function lbStep(d){ if (!lb) return; lb.i = (lb.i + d + lb.p.imgs.length) % lb.p.imgs.length; lbShow(); }
+$('lbClose').innerHTML = ic('x'); $('lbPrev').innerHTML = ic('chevL'); $('lbNext').innerHTML = ic('chev');
+$('lbClose').onclick = lbClose; $('lbPrev').onclick = () => lbStep(-1); $('lbNext').onclick = () => lbStep(1);
+$('lightbox').addEventListener('click', e => { if (e.target.id === 'lightbox') lbClose(); });
+document.addEventListener('keydown', e => {
+  if (!lb) return;
+  if (e.key === 'Escape') lbClose(); if (e.key === 'ArrowRight') lbStep(1); if (e.key === 'ArrowLeft') lbStep(-1);
+});
+document.addEventListener('click', e => {
+  const w = e.target.closest('[data-lb]'); if (w) return lbOpen(w.dataset.lb, +w.dataset.i);
+  const s = e.target.closest('[data-scroll]');
+  if (s){ const t = s.closest('.gal').querySelector('.track'); t.scrollBy({left: +s.dataset.scroll * t.clientWidth * .8, behavior:'smooth'}); return; }
+  const f = e.target.closest('[data-mf]');
+  if (f){ modFilter = f.dataset.mf; document.querySelectorAll('[data-mf]').forEach(b => b.classList.toggle('on', b === f)); modList(); }
+});
+
+themeIcon(); render();
 </script>
 </body>
 </html>
