@@ -671,7 +671,7 @@ const EVENTS = [
 
 /* module catalog: team modules (Odoo 18 written/ported + Odoo 14 created since May 2026) merged with every module I committed to — data in modules.js
    row = [version, ported, category, last change, mine (new/mod/port or ''), technical name, title TH, desc TH, title EN, desc EN] */
-const MODCATS = {ai:{th:'AI',en:'AI'}, hr:{th:'HR & เงินเดือน',en:'HR & payroll'}, accounting:{th:'บัญชี & ภาษี',en:'Accounting & tax'}, sales:{th:'เช่า ขาย & ลูกค้า',en:'Rental, sales & customers'}, logistics:{th:'ขนส่ง & คลัง',en:'Logistics & inventory'}, forms:{th:'แบบฟอร์มเอกสาร',en:'Document templates'}, system:{th:'ระบบ & เครื่องมือ',en:'Systems & tools'}};
+const MODCATS = {ai:{th:'AI',en:'AI'}, accounting:{th:'บัญชี & ภาษี',en:'Accounting & tax'}, sales:{th:'เช่า ขาย & ลูกค้า',en:'Rental, sales & customers'}, logistics:{th:'ขนส่ง & คลัง',en:'Logistics & inventory'}, forms:{th:'แบบฟอร์มเอกสาร',en:'Document templates'}, system:{th:'ระบบ & เครื่องมือ',en:'Systems & tools'}};
 const MODKIND = {new:{th:'ของผม · สร้างเอง',en:'Mine · built from scratch'}, port:{th:'ของผม · พอร์ตจาก 14',en:'Mine · ported from 14'}, mod:{th:'ของผม · ปรับแก้',en:'Mine · changed'}};
 const MODS = window.MODDATA || [];
 
@@ -683,7 +683,7 @@ const UI = {
    cta:['ดูผลงาน','งาน n8n','ติดต่อทางอีเมล'],
    info:['กลุ่มบริษัท นภดล — 5 บริษัทในเครือ (เช่าอุปกรณ์ก่อสร้าง · ขายสินค้า · ขนส่ง)','ผลงานช่วง ก.พ. – ธ.ค. 2569'],
    fl:['commit ใน Git','โมดูลใหม่','workflow บน n8n'],
-   stats:[['116','commit ใน Git','พ.ค.–ธ.ค. 2569 · Odoo 14 และ 18','git'],['13','โมดูลใหม่บน Odoo 14','สร้างเอง ก.ค.–ต.ค. 2569','plus'],['65','โมดูลที่ลงมือทำ','Odoo 14 57 ตัว · Odoo 18 8 ตัว','layers'],['7','workflow บน n8n','ทำงานอัตโนมัติทุกวัน','flow'],['−72%','เคสแจ้งปัญหา IT','ต่อเดือน หลังมีผู้ช่วย AI-IT','down']],
+   stats:[['116','commit ใน Git','พ.ค.–ธ.ค. 2569 · Odoo 14 และ 18','git'],['13','โมดูลใหม่บน Odoo 14','สร้างเอง ก.ค.–ต.ค. 2569','plus'],['62','โมดูลที่ลงมือทำ','Odoo 14 54 ตัว · Odoo 18 8 ตัว','layers'],['7','workflow บน n8n','ทำงานอัตโนมัติทุกวัน','flow'],['−72%','เคสแจ้งปัญหา IT','ต่อเดือน หลังมีผู้ช่วย AI-IT','down']],
    statNote:'นับจาก Git และระบบจริง ณ 15 ธ.ค. 2569',
    ov:['ภาพรวม','ระบบที่ผมดูแลในภาพเดียว','พนักงานทุกสาขาทำงานบน Odoo 14 ของ 5 บริษัท ส่วนข้อมูลที่อยู่นอก Odoo เช่น อีเมลธนาคาร แชทลูกค้า และไฟล์ภาษี ผมเชื่อมเข้ามาด้วย n8n กดหัวข้อตรงกลางเพื่อไปดูผลงานในหมวดนั้น'],
    users:'ผู้ใช้งาน', ext:'บริการภายนอก',
@@ -709,7 +709,7 @@ const UI = {
    cta:['See the work','n8n work','Email me'],
    info:['Napadol Group — five companies (construction equipment rental · trading · logistics)','Work from Feb to Dec 2026'],
    fl:['commits in Git','new modules','n8n workflows'],
-   stats:[['116','commits in Git','May–Dec 2026 · Odoo 14 and 18','git'],['13','new Odoo 14 modules','built Jul–Oct 2026','plus'],['65','modules worked on','57 on Odoo 14 · 8 on Odoo 18','layers'],['7','n8n workflows','running every day','flow'],['−72%','IT support cases','per month, after the AI-IT assistant','down']],
+   stats:[['116','commits in Git','May–Dec 2026 · Odoo 14 and 18','git'],['13','new Odoo 14 modules','built Jul–Oct 2026','plus'],['62','modules worked on','54 on Odoo 14 · 8 on Odoo 18','layers'],['7','n8n workflows','running every day','flow'],['−72%','IT support cases','per month, after the AI-IT assistant','down']],
    statNote:'Counted from Git and live systems on 15 Dec 2026',
    ov:['Overview','Everything I look after, in one picture','Branch staff work in the five companies’ Odoo 14. Data that lives outside Odoo — bank emails, customer chats, tax files — I bring in with n8n. Click a topic in the middle to jump to that work.'],
    users:'Users', ext:'External services',
