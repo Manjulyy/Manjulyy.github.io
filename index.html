@@ -293,6 +293,12 @@ details .inner{padding:0 0 20px}
 .mod-meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right;white-space:nowrap}
 .ver{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--ink)}
 .soft{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 8px}
+.mine-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:11px 16px;cursor:pointer;font:inherit;font-size:14.5px;font-weight:700}
+.mine-btn i{width:10px;height:10px;border-radius:50%;background:var(--brand-2);box-shadow:0 0 0 3px var(--accent-soft)}
+.mine-btn span{opacity:.7;font-weight:600}
+.mine-btn[aria-pressed="true"]{background:var(--grad);border-color:transparent;color:#fff}
+.mine-btn[aria-pressed="true"] i{background:#fff}
+.mod.mine{box-shadow:inset 3px 0 0 var(--brand-2)}
 .soft.hl{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
 .when{font-size:12px;color:var(--muted)}
 .more-wrap{display:flex;justify-content:center;margin-top:18px}
@@ -383,6 +389,7 @@ details .inner{padding:0 0 20px}
   <button class="icon-btn" id="lbNext" aria-label="Next"></button>
 </div>
 
+<script src="modules.js"></script>
 <script>
 /* ---------- icons ---------- */
 const I = {
@@ -662,76 +669,11 @@ const EVENTS = [
  {th:['ธ.ค. 2569','สั่งพิมพ์ข้ามสาขา: ลงทะเบียนคอมสาขาครบ 27 เครื่อง (งานทีม)'], en:['Dec 2026','Branch printing: 27 branch PCs registered (team project)']}
 ];
 
-/* every module I committed to in Git, May–Dec 2026 (date = my latest commit). k: new = written from scratch, port = ported from 14, mod = changed */
+/* module catalog: team modules (Odoo 18 written/ported + Odoo 14 created since May 2026) merged with every module I committed to — data in modules.js
+   row = [version, ported, category, last change, mine (new/mod/port or ''), technical name, title TH, desc TH, title EN, desc EN] */
 const MODCATS = {ai:{th:'AI',en:'AI'}, hr:{th:'HR & เงินเดือน',en:'HR & payroll'}, accounting:{th:'บัญชี & ภาษี',en:'Accounting & tax'}, sales:{th:'เช่า ขาย & ลูกค้า',en:'Rental, sales & customers'}, logistics:{th:'ขนส่ง & คลัง',en:'Logistics & inventory'}, forms:{th:'แบบฟอร์มเอกสาร',en:'Document templates'}, system:{th:'ระบบ & เครื่องมือ',en:'Systems & tools'}};
-const MODKIND = {new:{th:'สร้างเอง',en:'Built from scratch'}, port:{th:'พอร์ตจาก 14',en:'Ported from 14'}, mod:{th:'ปรับแก้',en:'Changed'}};
-const MODS = [
- ['account_advance','14','accounting','mod','2026-12-04','เงินทดรองจ่าย (Advance)','ใบขอเบิก ใบเบิก และ Advance Clear ของพนักงาน','Employee advances','Advance requests, advances and Advance Clear for staff'],
- ['pfb_npd_inventory_overview_rental_return_form','14','forms','mod','2026-12-03','ใบคืนการเช่า','แบบฟอร์มใบคืนสินค้าเช่า พร้อมค่าเช่าส่วนเกิน ค่าปรับ และเงินประกันที่คืน','Rental return form','Return form with extra rent, penalties and the deposit refund'],
- ['npd_product_wht','14','accounting','mod','2026-11-21','ภาษีหัก ณ ที่จ่ายตามสินค้า','ผูกสินค้ากับประเภทหัก ณ ที่จ่าย แล้วสร้างใบหัก ณ ที่จ่ายให้อัตโนมัติ','Product withholding tax','Links products to withholding-tax types and creates WHT certificates automatically'],
- ['pfb_npd_payment_form_receipt','14','forms','mod','2026-11-18','ใบเสร็จรับเงิน','แบบฟอร์มใบกำกับภาษี/ใบเสร็จรับเงินจากใบรับชำระ','Receipt form','Tax invoice / receipt form printed from payments'],
- ['account_payment_wht_flag','14','accounting','mod','2026-11-18','ช่องติ๊กใบหัก ณ ที่จ่ายในรับชำระ','เพิ่มช่องติ๊ก “ใบหัก ณ ที่จ่าย” ในใบรับชำระ (ค่าเริ่มต้นไม่ติ๊ก)','WHT flag on payments','Adds a “withholding certificate” tick box to payments (off by default)'],
- ['npd_advance_clear_partner_tooltip','14','accounting','new','2026-11-13','ที่อยู่และเลขผู้เสียภาษีใน Advance Clear','ชี้ที่ Partner ใน Advance Clear บิลผู้ขาย และการรับ แล้วเห็นที่อยู่และเลขผู้เสียภาษีทันที','Partner details in Advance Clear','Hover a partner on Advance Clear, vendor bills or receipts to see address and tax ID'],
- ['npd_bill_auto_pay','14','accounting','new','2026-10-28','จ่ายบิลผู้ขายอัตโนมัติ','ยืนยันบิลและสร้างการจ่ายให้เองเมื่อถึงวันกำหนดจ่าย (เฉพาะใบที่ติ๊ก)','Automatic vendor-bill payment','Posts the bill and registers the payment on the due date (ticked bills only)'],
- ['npd_partner_change_log','14','sales','new','2026-10-28','ประวัติแก้ไขข้อมูลลูกค้า','เก็บค่าเดิม → ค่าใหม่รายช่อง แยกเป็นรายงาน เห็นเฉพาะผู้มีสิทธิ์','Customer change log','Old → new value per field, as a separate report for permitted users only'],
- ['npd_tax_lock','14','accounting','mod','2026-10-28','ล็อกภาษีงานขายและเช่า','ล็อกรหัสภาษีในใบสั่งขาย/เช่าและสมุดรายวันที่กำหนด และแมปภาษีตอนกลับรายการ','Tax lock for sales and rental','Locks tax codes on sale/rental orders and set journals, and maps taxes on reversals'],
- ['npd_partner_tax_branch','14','sales','mod','2026-10-27','ตรวจรหัสสาขาลูกค้านิติบุคคล','บังคับกรอกรหัสสาขา (Tax Branch) ของลูกค้าที่เป็นนิติบุคคล','Customer tax-branch check','Requires a tax branch code for company customers'],
- ['pfb_npd_office_rent_billing_sheet','14','forms','new','2026-10-22','ใบแจ้งหนี้ค่าเช่าพื้นที่สำนักงาน','แบบฟอร์มใบแจ้งหนี้/ใบวางบิลค่าเช่าสำนักงานบนใบแจ้งหนี้','Office-rent invoice','Office-rent invoice / billing-sheet form on invoices'],
- ['pfb_npd_sale_form_Billing_sheet','14','forms','mod','2026-10-22','ใบแจ้งหนี้/ใบวางบิล','แบบฟอร์มใบแจ้งหนี้และใบวางบิลของงานเช่า','Invoice / billing sheet','Invoice and billing-sheet form for rentals'],
- ['pfb_npd_sale_form_Billing_sheet_rent','14','forms','mod','2026-10-22','ใบแจ้งหนี้/ใบวางบิล (เฉพาะค่าเช่า)','ใบวางบิลค่าเช่า พร้อม QR และบาร์โค้ดสำหรับชำระผ่านธนาคาร','Billing sheet (rent only)','Rent billing sheet with QR code and barcode for bank payment'],
- ['pfb_npd_sale_form_delivery_note','14','forms','mod','2026-10-22','ใบส่งมอบสินค้า','แบบฟอร์มใบส่งมอบสินค้าเช่า','Delivery note','Delivery-note form for rented goods'],
- ['pfb_npd_sale_form_rent_invoice','14','forms','mod','2026-10-22','ใบกำกับการเช่า','แบบฟอร์มใบกำกับการเช่าจากใบสั่งเช่า','Rental invoice','Rental invoice form printed from rental orders'],
- ['pfb_npd_sale_form_rental_quatation','14','forms','mod','2026-10-22','ใบเสนอราคาเช่าสินค้า','แบบฟอร์มใบเสนอราคางานเช่า','Rental quotation','Quotation form for rentals'],
- ['npd_rent_invoice_overdue','14','forms','mod','2026-10-22','ใบกำกับการเช่าหนี้ค้างชำระ','ใบกำกับการเช่าสำหรับยอดค้างชำระ','Overdue rental invoice','Rental invoice form for overdue balances'],
- ['npd_payment_late_post_lock','14','accounting','new','2026-10-19','ล็อกรับชำระเลยกำหนด','ห้ามยืนยันใบรับชำระที่วันที่โอนตามสลิปเลยวันที่ 10 ของเดือนถัดไป','Late payment lock','Blocks posting payments whose slip date is past the 10th of the next month'],
- ['payment_slip_date_ai','14','ai','mod','2026-10-19','AI อ่านวันที่จากสลิป','ให้ AI อ่านวันที่โอนจากรูปสลิปที่แนบในใบรับชำระ','AI slip-date reader','AI reads the transfer date from the slip attached to a payment'],
- ['account_voucher_npd','14','accounting','mod','2026-10-19','ใบสำคัญรับ/จ่าย','สร้างใบสำคัญรับและใบสำคัญจ่ายจากลูกค้าและผู้ขายโดยตรง','Sale & purchase vouchers','Sale and purchase receipts created directly from customers and vendors'],
- ['partner_insurance_deposit','14','sales','mod','2026-10-19','เงินประกันสะสมของลูกค้า','ค่าประกันสะสมตามสายใบสั่งเช่าและประเภทลูกค้าในข้อมูลคู่ค้า','Customer deposit balance','Running deposit along each rental-order chain, plus customer type'],
- ['npd_convert_order_partner_check','14','sales','new','2026-10-07','ตรวจข้อมูลลูกค้าก่อน Convert to Order','ห้ามแปลงเป็นใบสั่งขายถ้าข้อมูลลูกค้าไม่ครบหรือเลขผู้เสียภาษียังเป็น 0','Customer check before Convert to Order','Blocks conversion while customer data is incomplete or the tax ID is all zeros'],
- ['npd_custom_contact_required_fields','14','sales','mod','2026-10-07','บังคับกรอกข้อมูลผู้ติดต่อ','เลขผู้เสียภาษี รหัสไปรษณีย์ และเบอร์โทรต้องกรอกในรายชื่อผู้ติดต่อ','Required contact fields','Tax ID, postcode and phone become mandatory on contacts'],
- ['advance_clear_ai_check','14','ai','mod','2026-10-06','AI ตรวจใบเสร็จ Advance Clear','ให้ AI อ่านใบเสร็จที่แนบแล้วเทียบยอด วันที่ และผู้ขายกับที่กรอก','Advance Clear AI receipt check','AI reads attached receipts and checks amount, date and vendor against the entry'],
- ['npd_rent_price_round','14','sales','mod','2026-10-06','ปัดเศษราคาเช่าหลังถอด VAT','ปัดราคาต่อหน่วยหลังถอด VAT ให้ยอดตรงกับรายงาน','Rent price rounding','Rounds unit prices after removing VAT so totals match the reports'],
- ['npd_shipping_cost_approval','14','logistics','new','2026-10-06','อนุมัติค่าขนส่งพิเศษ','ค่าขนส่งพิเศษที่เป็น 0 หรือต่ำกว่า 30% ต้องอนุมัติก่อนยืนยัน','Delivery-fee approval','Zero fees, or fees under 30%, need approval before confirming'],
- ['npd_scb_auto_payment','14','ai','mod','2026-09-29','ตรวจการโอนเงินด้วย AI','AI อ่านสลิปของใบรับชำระแล้วเทียบกับรายการเดินบัญชีจริงของธนาคาร','AI transfer check','AI reads payment slips and matches them with the real bank statement'],
- ['npd_scb_cashflow','14','accounting','mod','2026-09-29','รายงานกระแสเงินสดธนาคาร','กระแสเงินสด SCB / KBank / กรุงไทย ดึงจาก Google Sheet','Bank cash-flow report','SCB / KBank / Krungthai cash flow pulled from Google Sheets'],
- ['employee_salary','14','hr','mod','2026-09-24','ทะเบียนพนักงานและเงินเดือน','ข้อมูลเงินเดือนพนักงานและรัศมีเช็คอิน','Employee salary','Employee salary records and check-in radius'],
- ['npd_bill_expense_payment_date','14','accounting','new','2026-09-24','วันที่ลงบัญชีตามวันที่จ่าย','ย้ายวันที่ลงบัญชีของบิลผู้ขายไปตามวันที่จ่ายจริง (ปิดใช้ ธ.ค. 2569)','Accounting date by payment date','Moves the vendor-bill accounting date to the payment date (switched off Dec 2026)'],
- ['npd_branch_pl_report','14','accounting','mod','2026-09-24','งบรายรับ-รายจ่ายรายสาขา','แยกตามรหัสบัญชี × รายเดือน ดึงจากบัญชีแยกประเภท','Branch P&L report','By account code × month, pulled from the general ledger'],
- ['npd_commission_report','14','hr','mod','2026-09-24','รายงานค่าคอมมิชชั่น','คำนวณค่าคอมจากใบรับชำระและใบแจ้งหนี้','Commission report','Commissions calculated from payments and invoices'],
- ['pfb_npd_debt_reduction','14','forms','mod','2026-09-21','ใบลดหนี้','แบบฟอร์มใบลดหนี้ พร้อมหมายเหตุและวันที่อ้างอิง','Credit note form','Credit-note form with notes and reference dates'],
- ['npd_cancel_period_lock','14','accounting','new','2026-09-18','ล็อกยกเลิกเอกสารข้ามงวด','ห้ามยกเลิกใบแจ้งหนี้/ใบรับชำระของเดือนก่อน (ยกเว้นฝ่ายการเงิน)','Cross-period cancel lock','No cancelling last month’s invoices or payments (finance excepted)'],
- ['npd_expense_review_state','14','accounting','new','2026-09-16','สถานะตรวจสอบเอกสารรายจ่าย','ปุ่ม รอตรวจสอบ / ตรวจสอบแล้ว ในบิลผู้ขาย Advance Clear และการรับ','Expense review state','To-review / reviewed on vendor bills, Advance Clear and receipts'],
- ['npd_ai_it_assistant','14','ai','mod','2026-09-08','ตัวช่วย AI-IT','แท็บในกล่องสนทนาให้พนักงานแจ้งปัญหาเป็นหัวข้อ แล้วให้ AI แก้ให้','AI-IT assistant','A chat tab where staff pick a problem topic and AI fixes it'],
- ['pfb_npd_payment_form_receipt_scaffold','14','forms','new','2026-09-03','ใบเสร็จค่าเช่านั่งร้านพร้อมอุปกรณ์','ใบกำกับภาษี/ใบเสร็จรับเงิน สำหรับค่าเช่านั่งร้านแบบเหมา','Scaffolding-rent receipt','Tax invoice / receipt for package scaffolding rental'],
- ['baankheaw','14','hr','mod','2026-08-21','ข้อมูลพนักงานบ้านเขียว','จัดการข้อมูลพนักงานของบริษัทบ้านเขียว','Baankheaw staff','Staff records for the Baankheaw company'],
- ['sale_order_cancel_wizard','14','sales','mod','2026-08-20','ยกเลิกใบสั่งขาย','หน้าต่างยกเลิกใบสั่งขายพร้อมใบส่งและใบแจ้งหนี้ที่เกี่ยวข้อง','Sale order cancel','Cancels a sale order together with its pickings and invoices'],
- ['sale_order_cancel_document','14','sales','mod','2026-08-20','ยกเลิกเอกสารพร้อมเหตุผล','บันทึกเหตุผลและประวัติการยกเลิกเอกสาร แยกตามสาขา','Cancel with reason & log','Records the reason and history of each cancellation, per branch'],
- ['npd_scrap_buttons','14','logistics','mod','2026-08-20','ปุ่มจัดการใบตัดชำรุด','รีเซ็ต / ยกเลิก / ส่งซ่อม ใบตัดสินค้าชำรุด (Scrap)','Scrap order buttons','Reset / cancel / repair flow for scrap orders'],
- ['npd_rental_stock_overview','14','logistics','mod','2026-08-20','ภาพรวมสต็อกเช่ารายสาขา','สต็อกเช่าแยกสาขา พร้อมจำนวนที่ถูกเช่าอยู่และยังไม่คืน','Rental stock overview','Rental stock per branch, with quantities still out on rent'],
- ['custom_refund_payment','14','accounting','mod','2026-08-15','โอนคืนเงินลูกค้า','สร้างรายการโอนคืนเงินให้ลูกค้าจากใบแจ้งหนี้','Customer refund payment','Refund transfers to customers from invoices'],
- ['pfb_npd_add_date_quatation_order','14','sales','mod','2026-08-15','ช่องวันที่ในใบสั่งเช่า','เพิ่มช่องวันที่ในใบเสนอราคาและใบสั่งเช่า','Dates on rental orders','Extra date fields on quotations and rental orders'],
- ['pfb_npd_add_date_stock_picking','14','logistics','mod','2026-08-15','ช่องวันที่ในใบส่งสินค้า','เพิ่มช่องวันที่ในใบส่ง/ใบรับสินค้า','Dates on pickings','Extra date fields on delivery and receipt pickings'],
- ['so_auto_stock_cut','14','logistics','mod','2026-08-15','ตัดสต็อกอัตโนมัติจากใบสั่งขาย','จองและยืนยันใบส่งสินค้าให้เองตามจำนวนในใบสั่งขาย','Auto stock cut from SO','Reserves and validates pickings from the sale order quantities'],
- ['npd_sale_order_rounding','14','sales','mod','2026-08-05','ปัดเศษยอดรวมใบสั่งขาย','ปุ่มปัดเศษทศนิยมยอดรวม เลือกขั้นและทิศทางการปัดได้','Sale order rounding','A button to round the order total, with step and direction'],
- ['pfb_npd_payment_disappeared','14','forms','mod','2026-08-03','ใบเสร็จค่าปรับสินค้าหาย','แบบฟอร์มใบกำกับภาษี/ใบเสร็จรับเงินค่าปรับสินค้าหาย','Lost-item penalty receipt','Tax invoice / receipt for lost-item penalties'],
- ['pfb_npd_so_qweb','14','forms','mod','2026-07-20','แบบฟอร์มใบสั่งขาย','แบบพิมพ์ใบสั่งขายพร้อมจำนวนเงินเป็นตัวอักษรไทย','Sale order form','Printed sale order with the amount in Thai words'],
- ['npd_tax_report','14','accounting','new','2026-07-15','รายงานภาษี (VAT/TAX Report)','ดูและกรองรายงานภาษีในระบบ แล้วออกเป็น PDF หรือ Excel','VAT / tax report','View and filter the tax report in Odoo, export to PDF or Excel'],
- ['pfb_npd_payment_form_receipt_place_rent','14','forms','new','2026-07-15','ใบเสร็จค่าเช่าสถานที่','แบบฟอร์มใบเสร็จรับเงินค่าเช่าสถานที่','Property-rent receipt','Receipt form for property rental'],
- ['pfb_npd_all_customs','14','sales','mod','2026-06-22','ส่วนเสริมงานขายและเช่า','รวมส่วนปรับแต่งใบสั่งเช่า เช่น ปุ่มดึงส่วนลดค่าเช่าจากใบคืนเข้าใบลดหนี้','Sales & rental customisations','Rental-order extras, e.g. pulling return discounts into credit notes'],
- ['npd_insurance_premium_control','14','sales','mod','2026-05-29','ควบคุมการแก้ค่าประกัน','จำกัดสิทธิ์แก้ช่อง “จำนวนค่าประกันที่ต้องการ” ในใบสั่งขายตามการตั้งค่า','Deposit edit control','Limits who can edit the requested deposit on sale orders'],
- ['bypass_branch_filter','14','system','mod','2026-05-26','ข้ามตัวกรองสาขาตามผู้ใช้','ตั้งค่ารายผู้ใช้ให้เห็นเอกสารบัญชีทุกสาขา','Branch filter bypass','A per-user setting to see accounting documents from every branch'],
- ['npd_print_select_account','14','forms','mod','2026-05-25','เลือกประเภทเอกสารก่อนพิมพ์','เลือกประเภทเอกสาร/การรับชำระในใบแจ้งหนี้ และปุ่มดึงสินค้าชำรุด-สูญหาย','Document type before printing','Pick the document and payment type on invoices, and pull damaged or lost items'],
- ['npd_sync_order_date_to_rent','14','sales','mod','2026-05-19','ซิงก์วันที่สั่งซื้อไปวันเริ่มเช่า','ปุ่มอัปเดตวันที่สั่งซื้อและวันที่ใบแจ้งหนี้ให้ตรงกับวันเริ่มเช่า','Sync order date to rent start','Aligns order and invoice dates with the rent start date'],
- ['stock_report_dashboard','14','logistics','mod','2026-05-13','รวมรายงานสต็อก','รวมรายงานสต็อกทั้งหมดไว้ในหน้าเดียว','Stock report dashboard','All stock reports on one page'],
- ['bi_sale_purchase_discount_with_tax','18','sales','mod','2026-09-04','ส่วนลดท้ายบิลพร้อมคำนวณภาษี','ส่วนลดรวมในใบขาย ใบซื้อ และใบแจ้งหนี้ ที่คิดภาษีให้ถูก','Global discount with tax','Order-level discounts on sales, purchases and invoices with correct tax'],
- ['jasper_reports','18','system','mod','2026-09-04','Jasper Reports','เครื่องมือออกรายงาน Jasper — แก้ CSV ภาษาไทย (UTF-8) และหน้าจอให้ใช้กับ 18','Jasper Reports','Jasper report engine — fixed Thai (UTF-8) CSV and views for 18'],
- ['web_responsive','18','system','mod','2026-09-04','หน้าจอรองรับมือถือ','ปรับเมนูแอปของ Odoo ให้ใช้บนจอเล็กได้','Web Responsive','Makes the Odoo app menu work on small screens'],
- ['multi_branch_management_aagam','18','system','mod','2026-06-23','จัดการหลายสาขา','ตัวสลับสาขา และแก้สิทธิ์ข้ามบริษัทในการค้นหาสาขา','Multi-branch management','Branch switcher, and cross-company access fixes in branch lookups'],
- ['pfb_npd_all_customs','18','sales','mod','2026-06-23','ส่วนเสริมงานขายและเช่า','แก้การค้นหาภาษีเช่าข้ามบริษัทบน Odoo 18','Sales & rental customisations','Fixed cross-company rental-tax lookups on Odoo 18'],
- ['advance_clear_ai_check','18','ai','port','2026-06-23','AI ตรวจใบเสร็จ Advance Clear','พอร์ตระบบ AI ตรวจใบเสร็จจาก Odoo 14 มา 18','Advance Clear AI receipt check','The AI receipt check, ported from Odoo 14 to 18'],
- ['account_advance','18','accounting','mod','2026-06-18','เงินทดรองจ่าย (Advance)','แก้สาขาข้ามบริษัทในใบเบิกและ Advance Clear','Employee advances','Fixed cross-company branches on advances and Advance Clear'],
- ['npd_account_code_dash','18','accounting','new','2026-06-09','รหัสบัญชีมีขีด (-) ได้','ให้รหัสบัญชีมีขีดได้เหมือน Odoo 14 เพื่อนำผังบัญชีเดิมเข้า','Dashes in account codes','Allows “-” in account codes, as in Odoo 14, so the old chart could be imported']
-];
+const MODKIND = {new:{th:'ของผม · สร้างเอง',en:'Mine · built from scratch'}, port:{th:'ของผม · พอร์ตจาก 14',en:'Mine · ported from 14'}, mod:{th:'ของผม · ปรับแก้',en:'Mine · changed'}};
+const MODS = window.MODDATA || [];
 
 const UI = {
  th:{name:'อภิสิทธิ์ ชัยสิริรุ่งเรือง', first:'อภิสิทธิ์', last:'ชัยสิริรุ่งเรือง', role:'Odoo Developer · ERP & Automation',
@@ -756,7 +698,7 @@ const UI = {
    ap:['วิธีทำงาน','ทำอย่างไรให้ระบบใช้ได้จริง','หลักที่ใช้กับทุกงานในหน้านี้'],
    sk:['ทักษะ','เครื่องมือที่ใช้งานจริง','ทุกอย่างในหน้านี้ใช้งานจริงในองค์กรแล้ว'],
    tl:['ไทม์ไลน์','จังหวะการทำงานตลอดปี 2569','จำนวน commit รายเดือนของผมใน repo Odoo 14 และ 18 กับเหตุการณ์สำคัญ','commit รายเดือน (2569)','เหตุการณ์สำคัญ','นับเฉพาะ commit ของผม (ไม่รวม merge) · repo ของทีมเริ่ม 11 พ.ค. 2569'],
-   md:['โมดูลทั้งหมด','โมดูลที่สร้างและปรับแก้','ทุกโมดูลที่ผม commit ใน Git ตั้งแต่ พ.ค. 2569 ทั้ง Odoo 14 และ 18 · ป้าย “สร้างเอง” คือเขียนขึ้นใหม่ทั้งโมดูล ที่เหลือคือโมดูลที่ลงมือแก้ · วันที่คือ commit ล่าสุดของผม','ค้นหาจากชื่อหรือคำอธิบาย…','ทั้งหมด','แสดง','จาก','โมดูล','ไม่พบโมดูลที่ตรงกับคำค้น','ทุกหมวด','เรียงตาม','แก้ล่าสุด','ชื่อ ก-ฮ','แสดงเพิ่ม'],
+   md:['โมดูลทั้งหมด','โมดูลที่พัฒนาและพอร์ต','โมดูลหลักในระบบ Odoo ที่ผมทำร่วมกับทีม IT: Odoo 18 ทุกโมดูลที่ทีมเขียนหรือพอร์ต, Odoo 14 ที่สร้างใหม่ตั้งแต่ พ.ค. 2569 และโมดูล Odoo 14 ที่ผมเข้าไปแก้ · ป้ายสีม่วง “ของผม” คือโมดูลที่ผม commit เอง · คำอธิบายดึงจากไฟล์ manifest ของแต่ละโมดูล','ค้นหาจากชื่อหรือคำอธิบาย…','ทั้งหมด','แสดง','จาก','โมดูล','ไม่พบโมดูลที่ตรงกับคำค้น','ทุกหมวด','เรียงตาม','แก้ล่าสุด','ชื่อ ก-ฮ','แสดงเพิ่ม','เฉพาะที่ผมทำ','พอร์ตจาก 14'],
    ct:['ติดต่อ','มาคุยกันได้','ยินดีพูดคุยเรื่องงาน Odoo ระบบ ERP และงานอัตโนมัติ','ส่งอีเมล'],
    foot:['ตัวเลขนับจาก Git และระบบจริง ณ 15 ธ.ค. 2569 · ภาพหน้าจอเบลอชื่อลูกค้าและข้อมูลส่วนบุคคลแล้ว · ภาพ Odoo 18 ถ่ายจากฐานทดสอบ','© 2569 อภิสิทธิ์ ชัยสิริรุ่งเรือง'],
    mon:['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'], yr:y=>y+543},
@@ -782,7 +724,7 @@ const UI = {
    ap:['Approach','How I make systems work in practice','Principles behind everything on this page'],
    sk:['Skills','Tools I use in production','Everything here is in real use at the company'],
    tl:['Timeline','How 2026 went','My monthly commits in the Odoo 14 and 18 repos, with key milestones','Monthly commits (2026)','Milestones','My commits only (no merges) · the team repo starts 11 May 2026'],
-   md:['All modules','Modules built and changed','Every module I committed to in Git since May 2026, on Odoo 14 and 18 · “Built from scratch” marks modules I wrote whole; the rest are modules I changed · dates are my latest commit','Search by name or description…','All','Showing','of','modules','No module matches your search','All categories','Sort by','Recently updated','Name','Show more'],
+   md:['All modules','Modules built and ported','The main Odoo modules I worked on with the IT team: every Odoo 18 module the team wrote or ported, the Odoo 14 modules created since May 2026, and the Odoo 14 modules I changed · the purple “Mine” tag marks modules I committed myself · descriptions come from each module’s manifest','Search by name or description…','All','Showing','of','modules','No module matches your search','All categories','Sort by','Recently updated','Name','Show more','Only mine','Ported from 14'],
    ct:['Contact','Let’s talk','Happy to talk about Odoo, ERP systems and automation work','Send an email'],
    foot:['Numbers from Git and live systems on 15 Dec 2026 · customer and personal data blurred in screenshots · Odoo 18 shots from the test database','© 2026 Apisit Chaisirirungruang'],
    mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], yr:y=>y}
@@ -916,17 +858,17 @@ function timeline(){
    </div>`;
 }
 
-let modFilter = 'all', modQuery = '', modVer = 'all', modSort = 'recent', modLimit = 20;
-const modT = x => L() === 'en' ? [x[7], x[8]] : [x[5], x[6]];
+let modFilter = 'all', modQuery = '', modVer = 'all', modSort = 'recent', modLimit = 20, modMine = false;
+const modT = x => L() === 'en' && x[8] ? [x[8], x[9]] : [x[6], x[7]];
+const modBase = () => MODS.filter(x => !modMine || x[4]);
 function modules(){
   const m = U().md;
-  const vc = {all: MODS.length}; MODS.forEach(x => vc[x[1]] = (vc[x[1]] || 0) + 1);
-  const seg = `<div class="seg" role="group" aria-label="Odoo">${[['all', m[4]], ['18', 'Odoo 18'], ['14', 'Odoo 14']].map(([k, l]) =>
-    `<button type="button" data-mv="${k}" aria-pressed="${modVer === k}">${k === 'all' ? '' : `<i class="dot o${k}"></i>`}${esc(l)} <span>${vc[k] || 0}</span></button>`).join('')}</div>`;
+  const seg = `<div class="seg" role="group" aria-label="Odoo" id="modSeg"></div>`;
   const sort = `<select class="select" id="modSort" aria-label="${esc(m[10])}">${[['recent', m[11]], ['name', m[12]]].map(([k, l]) =>
     `<option value="${k}"${modSort === k ? ' selected' : ''}>${esc(m[10] + ': ' + l)}</option>`).join('')}</select>`;
+  const mine = `<button type="button" class="mine-btn" id="modMine" aria-pressed="${modMine}"><i></i>${esc(m[14])} <span>${MODS.filter(x => x[4]).length}</span></button>`;
   $('modulesInner').innerHTML = `${eyebrow(7, m[0])}<h2 class="h2">${esc(m[1])}</h2><p class="sub">${esc(m[2])}</p>
-   <div class="catalog"><div class="ctrl-row"><label class="search">${ic('search')}<input id="modQ" type="search" autocomplete="off" placeholder="${esc(m[3])}" value="${esc(modQuery)}"></label>${seg}${sort}</div>
+   <div class="catalog"><div class="ctrl-row"><label class="search">${ic('search')}<input id="modQ" type="search" autocomplete="off" placeholder="${esc(m[3])}" value="${esc(modQuery)}"></label>${seg}${mine}${sort}</div>
    <div class="cat-chips" id="modCats"></div><p class="mcount" id="modCount" aria-live="polite"></p></div>
    <ul class="mods" id="modList"></ul><div class="more-wrap" id="modMore"></div>`;
   $('modQ').addEventListener('input', e => { modQuery = e.target.value; modLimit = 20; modList(); });
@@ -934,7 +876,11 @@ function modules(){
   modCats(); modList();
 }
 function modCats(){
-  const m = U().md, base = MODS.filter(x => modVer === 'all' || x[1] === modVer), c = {};
+  const m = U().md, all = modBase(), vc = {all: all.length};
+  all.forEach(x => vc[x[0]] = (vc[x[0]] || 0) + 1);
+  $('modSeg').innerHTML = [['all', m[4]], ['18', 'Odoo 18'], ['14', 'Odoo 14']].map(([k, l]) =>
+    `<button type="button" data-mv="${k}" aria-pressed="${modVer === k}">${k === 'all' ? '' : `<i class="dot o${k}"></i>`}${esc(l)} <span>${vc[k] || 0}</span></button>`).join('');
+  const base = all.filter(x => modVer === 'all' || x[0] === modVer), c = {};
   base.forEach(x => c[x[2]] = (c[x[2]] || 0) + 1);
   if (modFilter !== 'all' && !c[modFilter]) modFilter = 'all';
   $('modCats').innerHTML = `<button type="button" data-mf="all" aria-pressed="${modFilter === 'all'}">${esc(m[9])}<span>${base.length}</span></button>` +
@@ -942,13 +888,13 @@ function modCats(){
 }
 function modList(){
   const m = U().md, q = modQuery.trim().toLowerCase();
-  const rows = MODS.filter(x => (modVer === 'all' || x[1] === modVer) && (modFilter === 'all' || x[2] === modFilter) &&
+  const rows = modBase().filter(x => (modVer === 'all' || x[0] === modVer) && (modFilter === 'all' || x[2] === modFilter) &&
     (!q || x.join(' ').toLowerCase().includes(q)));
-  rows.sort((a, b) => modSort === 'name' ? modT(a)[0].localeCompare(modT(b)[0], L()) : b[4].localeCompare(a[4]) || a[0].localeCompare(b[0]));
+  rows.sort((a, b) => modSort === 'name' ? modT(a)[0].localeCompare(modT(b)[0], L()) : b[3].localeCompare(a[3]) || modT(a)[0].localeCompare(modT(b)[0], L()));
   const shown = rows.slice(0, modLimit);
   $('modCount').textContent = `${m[5]} ${shown.length} ${m[6]} ${rows.length} ${m[7]}`;
-  $('modList').innerHTML = shown.length ? shown.map(x => { const [t, d] = modT(x); return `<li class="mod"><div><p class="mod-title">${esc(t)}</p><p class="mod-name">${x[0]}</p><p class="mod-desc">${esc(d)}</p></div>
-    <div class="mod-meta"><span class="ver"><i class="dot o${x[1]}"></i>Odoo ${x[1]}</span>${x[3] !== 'mod' ? `<span class="soft hl">${esc(MODKIND[x[3]][L()])}</span>` : ''}<span class="soft">${esc(MODCATS[x[2]][L()])}</span><span class="when">${monthLabel(x[4].slice(0, 7))}</span></div></li>`; }).join('')
+  $('modList').innerHTML = shown.length ? shown.map(x => { const [t, d] = modT(x); return `<li class="mod${x[4] ? ' mine' : ''}"><div><p class="mod-title">${esc(t)}</p>${x[5] ? `<p class="mod-name">${x[5]}</p>` : ''}${d ? `<p class="mod-desc">${esc(d)}</p>` : ''}</div>
+    <div class="mod-meta"><span class="ver"><i class="dot o${x[0]}"></i>Odoo ${x[0]}</span>${x[4] ? `<span class="soft hl">${esc(MODKIND[x[4]][L()])}</span>` : x[1] ? `<span class="soft">${esc(m[15])}</span>` : ''}<span class="soft">${esc(MODCATS[x[2]][L()])}</span>${x[3] ? `<span class="when">${monthLabel(x[3].slice(0, 7))}</span>` : ''}</div></li>`; }).join('')
     : `<li class="empty">${esc(m[8])}</li>`;
   $('modMore').innerHTML = rows.length > shown.length ? `<button type="button" class="btn" data-mm="1">${esc(m[13])} (${rows.length - shown.length})</button>` : '';
 }
@@ -1017,7 +963,9 @@ document.addEventListener('click', e => {
   const f = e.target.closest('[data-mf]');
   if (f){ modFilter = f.dataset.mf; modLimit = 20; modCats(); modList(); }
   const mv = e.target.closest('[data-mv]');
-  if (mv){ modVer = mv.dataset.mv; modLimit = 20; document.querySelectorAll('[data-mv]').forEach(b => b.setAttribute('aria-pressed', b === mv)); modCats(); modList(); }
+  if (mv){ modVer = mv.dataset.mv; modLimit = 20; modCats(); modList(); }
+  const mn = e.target.closest('#modMine');
+  if (mn){ modMine = !modMine; modLimit = 20; mn.setAttribute('aria-pressed', modMine); modCats(); modList(); }
   if (e.target.closest('[data-mm]')){ modLimit += 20; modList(); }
 });
 
