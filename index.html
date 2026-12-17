@@ -227,6 +227,7 @@ details .inner{padding:0 0 20px}
 
 /* n8n intro */
 .n8n-intro{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;margin-bottom:40px}
+.sub-h{font-family:var(--display);font-size:22px;margin:0 0 10px}
 .n8n-intro ul{list-style:none;margin:0;padding:0}
 .n8n-intro li a{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);color:var(--ink-2);font-weight:500}
 .n8n-intro li a:hover{color:var(--ink)}
@@ -701,7 +702,7 @@ const MODS = window.MODDATA || [];
 
 const UI = {
  th:{name:'อภิสิทธิ์ ชัยสิริรุ่งเรือง', first:'อภิสิทธิ์', last:'ชัยสิริรุ่งเรือง', role:'Odoo Developer · ERP & Automation',
-   nav:[['overview','ภาพรวม'],['work','ผลงาน'],['n8n','n8n'],['approach','วิธีทำงาน'],['skills','ทักษะ'],['timeline','ไทม์ไลน์'],['modules','โมดูล'],['contact','ติดต่อ']],
+   nav:[['overview','ภาพรวม'],['work','ผลงาน'],['n8n','โปรเจกต์อื่น'],['approach','วิธีทำงาน'],['skills','ทักษะ'],['timeline','ไทม์ไลน์'],['modules','โมดูล'],['contact','ติดต่อ']],
    pill:'ผลงานพัฒนาระบบ ERP และ Automation',
    lead:'พัฒนาโมดูล Odoo ให้กลุ่มบริษัท 5 บริษัท ทั้งงานเช่า ขาย บัญชี และภาษีไทย ใช้ AI ช่วยตรวจใบเสร็จและสลิป ทำ workflow บน n8n ดึงข้อมูลจากอีเมล แชท และไฟล์ลงชีท และร่วมกับทีมย้ายระบบขึ้น Odoo 18',
    cta:['ดูผลงาน','งาน n8n','ติดต่อทางอีเมล'],
@@ -718,16 +719,16 @@ const UI = {
    flow:['Odoo 14 · 5 ฐานข้อมูล','พอร์ตโมดูลและข้อมูล (งานทีม)','Odoo 18 · ฐานเดียว'],
    work:['ผลงาน','ผลงานแยกตามระบบงาน','จัดเป็น 5 หมวดตามระบบที่บริษัทใช้จริง แต่ละงานบอกโจทย์และผลลัพธ์ กด “ดูสิ่งที่ทำ” เพื่ออ่านรายละเอียด ภาพทั้งหมดเป็นภาพหน้าจอจริง เบลอชื่อลูกค้าและข้อมูลส่วนบุคคลแล้ว กดที่ภาพเพื่อขยาย'],
    catOf:'หมวด', jobs:'งาน', prob:'โจทย์', res:'ผลลัพธ์', flowT:'เส้นทางของใบเช่า 1 ใบในระบบ', more:'ดูสิ่งที่ทำและรายละเอียด', shots:'ภาพหน้าจอ', team:'งานทีม',
-   n8n:['n8n Automation','งานอัตโนมัตินอก Odoo','ข้อมูลหลายอย่างไม่ได้เกิดใน Odoo แต่มาทางอีเมล แชท หรือไฟล์ จึงใช้ n8n ดึงข้อมูลเหล่านี้ลง Google Sheets และ Drive ให้ทีมใช้ต่อได้ทันที โดยไม่ต้องคีย์มือ','workflow ที่ Published อยู่บน n8n'],
+   n8n:['โปรเจกต์อื่น','งานนอกเหนือจาก ERP','งานอัตโนมัติด้วย n8n และงาน IT Support ที่ทำควบคู่กับการพัฒนา Odoo','n8n Automation','ข้อมูลหลายอย่างไม่ได้เกิดใน Odoo แต่มาทางอีเมล แชท หรือไฟล์ จึงใช้ n8n ดึงข้อมูลเหล่านี้ลง Google Sheets และ Drive ให้ทีมใช้ต่อได้ทันที โดยไม่ต้องคีย์มือ','workflow ที่ Published อยู่บน n8n'],
    ap:['วิธีทำงาน','ทำอย่างไรให้ระบบใช้ได้จริง','หลักที่ใช้กับทุกงานในหน้านี้'],
    sk:['ทักษะ','เครื่องมือที่ใช้งานจริง','ทุกอย่างในหน้านี้ใช้งานจริงในองค์กรแล้ว'],
    tl:['ไทม์ไลน์','จังหวะการทำงานตลอดปี 2569','จำนวน commit รายเดือนที่ทำเองใน repo Odoo 14 และ 18 กับเหตุการณ์สำคัญ','commit รายเดือน (2569)','เหตุการณ์สำคัญ','นับเฉพาะ commit ที่ทำเอง (ไม่รวม merge) · repo ของทีมเริ่ม 11 พ.ค. 2569'],
-   md:['โมดูลทั้งหมด','โมดูลที่พัฒนาและพอร์ต','โมดูลหลักในระบบ Odoo ที่ทำร่วมกับทีม IT: Odoo 18 ทุกโมดูลที่ทีมเขียนหรือพอร์ต, Odoo 14 ที่สร้างใหม่ตั้งแต่ พ.ค. 2569 และโมดูล Odoo 14 ที่เข้าไปแก้ · ป้ายสีม่วงคือโมดูลที่สร้างหรือพอร์ตเอง · คำอธิบายดึงจากไฟล์ manifest ของแต่ละโมดูล','ค้นหาจากชื่อหรือคำอธิบาย…','ทั้งหมด','แสดง','จาก','โมดูล','ไม่พบโมดูลที่ตรงกับคำค้น','ทุกหมวด','เรียงตาม','แก้ล่าสุด','ชื่อ ก-ฮ','แสดงเพิ่ม','เฉพาะที่ทำเอง','พอร์ตจาก 14'],
+   md:['โมดูลทั้งหมด','โมดูลที่พัฒนาและพอร์ต','Odoo 18 ทุกโมดูลที่เขียนหรือพอร์ตเอง และ Odoo 14 เฉพาะโมดูลที่สร้างเองตั้งแต่ พ.ค. 2569 · คำอธิบายดึงจากไฟล์ manifest ของแต่ละโมดูล','ค้นหาจากชื่อหรือคำอธิบาย…','ทั้งหมด','แสดง','จาก','โมดูล','ไม่พบโมดูลที่ตรงกับคำค้น','ทุกหมวด','เรียงตาม','แก้ล่าสุด','ชื่อ ก-ฮ','แสดงเพิ่ม','เฉพาะที่ทำเอง','พอร์ตจาก 14'],
    ct:['ติดต่อ','มาคุยกันได้','ยินดีพูดคุยเรื่องงาน Odoo ระบบ ERP และงานอัตโนมัติ','ส่งอีเมล'],
    foot:['ตัวเลขนับจาก Git และระบบจริง ณ 15 ธ.ค. 2569 · ภาพหน้าจอเบลอชื่อลูกค้าและข้อมูลส่วนบุคคลแล้ว · ภาพ Odoo 18 ถ่ายจากฐานทดสอบ','© 2569 อภิสิทธิ์ ชัยสิริรุ่งเรือง'],
    mon:['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'], yr:y=>y+543},
  en:{name:'Apisit Chaisirirungruang', first:'Apisit', last:'Chaisirirungruang', role:'Odoo Developer · ERP & Automation',
-   nav:[['overview','Overview'],['work','Work'],['n8n','n8n'],['approach','Approach'],['skills','Skills'],['timeline','Timeline'],['modules','Modules'],['contact','Contact']],
+   nav:[['overview','Overview'],['work','Work'],['n8n','Projects'],['approach','Approach'],['skills','Skills'],['timeline','Timeline'],['modules','Modules'],['contact','Contact']],
    pill:'ERP and automation work',
    lead:'I build Odoo modules for a group of five companies — rental, sales, accounting and Thai tax — use AI to check receipts and payment slips, build n8n workflows that move email, chat and file data into Sheets, and helped the team move to Odoo 18.',
    cta:['See the work','n8n work','Email me'],
@@ -744,11 +745,11 @@ const UI = {
    flow:['Odoo 14 · 5 databases','Modules and data ported (team)','Odoo 18 · one database'],
    work:['Work','Work by business area','Five areas the company actually runs on. Each piece states the problem and the result; open “What I built” for details. Every image is a real screenshot with customer and personal data blurred — click to enlarge.'],
    catOf:'Area', jobs:'items', prob:'Problem', res:'Result', flowT:'The life of one rental order', more:'What I built and details', shots:'screenshots', team:'Team',
-   n8n:['n8n Automation','Automation outside Odoo','A lot of data never starts in Odoo — it arrives by email, chat or file. I use n8n to bring it into Google Sheets and Drive so the team can use it right away, with no manual keying.','Workflows published on n8n'],
+   n8n:['Other projects','Beyond the ERP','n8n automation and IT support work done alongside Odoo development.','n8n Automation','A lot of data never starts in Odoo — it arrives by email, chat or file. I use n8n to bring it into Google Sheets and Drive so the team can use it right away, with no manual keying.','Workflows published on n8n'],
    ap:['Approach','How I make systems work in practice','Principles behind everything on this page'],
    sk:['Skills','Tools I use in production','Everything here is in real use at the company'],
    tl:['Timeline','How 2026 went','My monthly commits in the Odoo 14 and 18 repos, with key milestones','Monthly commits (2026)','Milestones','My commits only (no merges) · the team repo starts 11 May 2026'],
-   md:['All modules','Modules built and ported','The main Odoo modules I worked on with the IT team: every Odoo 18 module the team wrote or ported, the Odoo 14 modules created since May 2026, and the Odoo 14 modules I changed · the purple tag marks modules I built or ported myself · descriptions come from each module’s manifest','Search by name or description…','All','Showing','of','modules','No module matches your search','All categories','Sort by','Recently updated','Name','Show more','Only mine','Ported from 14'],
+   md:['All modules','Modules built and ported','Every Odoo 18 module I wrote or ported, plus the Odoo 14 modules I created since May 2026. Descriptions come straight from each module manifest, so many are in Thai.','Search by name or description…','All','Showing','of','modules','No module matches your search','All categories','Sort by','Recently updated','Name','Show more','Only mine','Ported from 14'],
    ct:['Contact','Let’s talk','Happy to talk about Odoo, ERP systems and automation work','Send an email'],
    foot:['Numbers from Git and live systems on 15 Dec 2026 · customer and personal data blurred in screenshots · Odoo 18 shots from the test database','© 2026 Apisit Chaisirirungruang'],
    mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], yr:y=>y}
@@ -850,10 +851,10 @@ function work(){
 
 function n8n(){
   const u = U();
-  $('n8nInner').innerHTML = `${eyebrow(3, u.n8n[0])}<h2 class="h2">${esc(u.n8n[1])}</h2>
-   <div class="n8n-intro"><div><p class="sub" style="margin-bottom:18px">${esc(u.n8n[2])}</p>
+  $('n8nInner').innerHTML = `${eyebrow(3, u.n8n[0])}<h2 class="h2">${esc(u.n8n[1])}</h2><p class="sub">${esc(u.n8n[2])}</p>
+   <div class="n8n-intro"><div><h3 class="sub-h">${esc(u.n8n[3])}</h3><p class="sub" style="margin-bottom:18px">${esc(u.n8n[4])}</p>
      <ul>${N.map(n => `<li><a href="#${n.id}"><span class="tile tone-${n.tone}">${ic(n.icon)}</span>${esc(n[L()].t)}</a></li>`).join('')}</ul></div>
-     ${gallery({id:'n8n-list', imgs:[S('shot-n8n-list.png','n8n',1209,697,u.n8n[3],u.n8n[3])]})}</div>
+     ${gallery({id:'n8n-list', imgs:[S('shot-n8n-list.png','n8n',1209,697,u.n8n[5],u.n8n[5])]})}</div>
    ${N.map(n => projHtml(n, n.tone)).join('')}`;
 }
 
@@ -970,7 +971,7 @@ function lbShow(){
   $('lbPrev').style.visibility = $('lbNext').style.visibility = p.imgs.length > 1 ? 'visible' : 'hidden';
 }
 function lbOpen(id, i){
-  const p = ALL.find(x => x.id === id) || {imgs:[S('shot-n8n-list.png','n8n',1209,697,U().n8n[3],U().n8n[3])]};
+  const p = ALL.find(x => x.id === id) || {imgs:[S('shot-n8n-list.png','n8n',1209,697,U().n8n[5],U().n8n[5])]};
   lb = {p, i}; lbShow(); $('lightbox').hidden = false; document.body.style.overflow = 'hidden';
 }
 function lbClose(){ $('lightbox').hidden = true; document.body.style.overflow = ''; lb = null; }
