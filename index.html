@@ -697,7 +697,7 @@ const UI = {
    cta:['ดูผลงาน','งาน n8n','ติดต่อทางอีเมล'],
    info:['กลุ่มบริษัท นภดล — 5 บริษัทในเครือ (เช่าอุปกรณ์ก่อสร้าง · ขายสินค้า · ขนส่ง)','ผลงานช่วง ก.พ. – ธ.ค. 2569'],
    fl:['commit ใน Git','โมดูลบน Odoo 18','workflow บน n8n'],
-   stats:[['129','commit ใน Git','พ.ค.–ธ.ค. 2569 · Odoo 14 และ 18','git'],['164','โมดูลบน Odoo 18','พอร์ตจาก 14 จำนวน 154 · เขียนใหม่ 10','layers'],['14','โมดูลใหม่บน Odoo 14/18','สร้างเอง มิ.ย.–ต.ค. 2569 · Odoo 14 13 ตัว · Odoo 18 1 ตัว','plus'],['7','workflow บน n8n','ทำงานอัตโนมัติทุกวัน','flow'],['−72%','เคสแจ้งปัญหา IT','ต่อเดือน หลังมีผู้ช่วย AI-IT','down']],
+   stats:[['539','commit ใน Git','พ.ค.–ธ.ค. 2569 · Odoo 14 และ 18','git'],['164','โมดูลบน Odoo 18','พอร์ตจาก 14 จำนวน 154 · เขียนใหม่ 10','layers'],['60','โมดูลใหม่บน Odoo 14/18','สร้างเอง พ.ค.–ธ.ค. 2569','plus'],['7','workflow บน n8n','ทำงานอัตโนมัติทุกวัน','flow'],['−72%','เคสแจ้งปัญหา IT','ต่อเดือน หลังมีผู้ช่วย AI-IT','down']],
    statNote:'นับจาก Git และระบบจริง ณ 17 ธ.ค. 2569',
    ov:['ภาพรวม','ระบบที่ดูแลในภาพเดียว','ระบบหลักคือ Odoo 18 ฐานเดียวของ 5 บริษัท ที่ย้ายมาจาก Odoo 14 ส่วนข้อมูลที่อยู่นอก Odoo เช่น อีเมลธนาคาร แชทลูกค้า และไฟล์ภาษี เชื่อมเข้ามาด้วย n8n กดหัวข้อตรงกลางเพื่อไปดูผลงานในหมวดนั้น'],
    users:'ผู้ใช้งาน', ext:'บริการภายนอก',
@@ -723,7 +723,7 @@ const UI = {
    cta:['See the work','n8n work','Email me'],
    info:['Napadol Group — five companies (construction equipment rental · trading · logistics)','Work from Feb to Dec 2026'],
    fl:['commits in Git','modules on Odoo 18','n8n workflows'],
-   stats:[['129','commits in Git','May–Dec 2026 · Odoo 14 and 18','git'],['164','modules on Odoo 18','154 ported from 14 · 10 written new','layers'],['14','new modules on Odoo 14/18','built Jun–Oct 2026 · 13 on Odoo 14 · 1 on Odoo 18','plus'],['7','n8n workflows','running every day','flow'],['−72%','IT support cases','per month, after the AI-IT assistant','down']],
+   stats:[['539','commits in Git','May–Dec 2026 · Odoo 14 and 18','git'],['164','modules on Odoo 18','154 ported from 14 · 10 written new','layers'],['60','new modules on Odoo 14/18','created May–Dec 2026','plus'],['7','n8n workflows','running every day','flow'],['−72%','IT support cases','per month, after the AI-IT assistant','down']],
    statNote:'Counted from Git and live systems on 17 Dec 2026',
    ov:['Overview','Everything I look after, in one picture','The core is one Odoo 18 database for all five companies, moved over from Odoo 14. Data that lives outside Odoo — bank emails, customer chats, tax files — I bring in with n8n. Click a topic in the middle to jump to that work.'],
    users:'Users', ext:'External services',
@@ -770,12 +770,11 @@ function hero(){
       <div class="ctas">
         <a class="btn primary" href="#work">${esc(u.cta[0])} ${ic('arrow')}</a>
         <a class="btn" href="#n8n">${ic('flow')} ${esc(u.cta[1])}</a>
-        <a class="btn ghost" href="mailto:apisit.chai.m@gmail.com">${ic('mail')} ${esc(u.cta[2])}</a>
       </div>
     </div>
     <div class="photo-wrap">
       <div class="photo"><img src="profile.jpg" alt="${esc(u.name)}"></div>
-      <div class="float f1 tone-indigo"><span class="tile">${ic('git')}</span><div><b>129</b><small>${esc(u.fl[0])}</small></div></div>
+      <div class="float f1 tone-indigo"><span class="tile">${ic('git')}</span><div><b>539</b><small>${esc(u.fl[0])}</small></div></div>
       <div class="float f2 tone-violet"><span class="tile">${ic('layers')}</span><div><b>164</b><small>${esc(u.fl[1])}</small></div></div>
       <div class="float f3 tone-pink"><span class="tile">${ic('flow')}</span><div><b>7</b><small>${esc(u.fl[2])}</small></div></div>
       <div class="info"><div>${ic('building')}<span>${esc(u.info[0])}</span></div><div>${ic('cal')}<span>${esc(u.info[1])}</span></div></div>
