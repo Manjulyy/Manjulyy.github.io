@@ -582,15 +582,15 @@ const P = [
 
  { id:'devops', g:'g-plat', icon:'server', v:[14], tools:['Docker','Linux','Git','PostgreSQL'],
    imgs:[S('shot-devops.png','Terminal',1457,496,'ตรวจไฟล์ในคอนเทนเนอร์ Docker ของเซิร์ฟเวอร์จริงก่อนและหลังขึ้นระบบ','Checking files inside the production Docker container before and after a release')],
-   stat:{n:'116', th:'commit ใน Git (พ.ค.–ธ.ค. 2569)', en:'commits in Git (May–Dec 2026)'},
+   stat:{n:'129', th:'commit ใน Git (พ.ค.–ธ.ค. 2569)', en:'commits in Git (May–Dec 2026)'},
    th:{e:'เซิร์ฟเวอร์ · Git', t:'ขึ้นระบบจริงอย่างปลอดภัย', s:'ทดสอบบนสำเนาฐานข้อมูล สำรองก่อนแก้ และมีลำดับการขึ้นระบบที่ชัดเจน',
        p:'Odoo ของ 5 บริษัทใช้งานพร้อมกันทั้งวัน การอัปเดตโมดูลผิดจังหวะทำให้ตารางลูกค้าถูกล็อกทั้งบริษัท และการติดตั้งซ้ำโมดูลที่มีอยู่แล้วเคยทับรูปแบบเลขเอกสาร',
        b:['ทดสอบทุกการแก้บนสำเนาฐานข้อมูลก่อน','สำรองตารางก่อนแก้ข้อมูลจริงทุกครั้ง เพื่อย้อนกลับได้','ลำดับขึ้นระบบ: รีสตาร์ท 1 ครั้ง → อัปเดตบริษัทแม่ก่อน → ค่อยบริษัทอื่น และอัปเดตนอกเวลางาน','ตรวจไฟล์ในคอนเทนเนอร์ Docker ของเซิร์ฟเวอร์จริงก่อนและหลังขึ้น แล้วดันโค้ดเข้า Git'],
-       r:['116 commit ใน Git ช่วง พ.ค.–ธ.ค. 2569','ขั้นตอนที่จดไว้ใช้ซ้ำได้ทุกครั้งที่ขึ้นระบบ']},
+       r:['129 commit ใน Git ช่วง พ.ค.–ธ.ค. 2569','ขั้นตอนที่จดไว้ใช้ซ้ำได้ทุกครั้งที่ขึ้นระบบ']},
    en:{e:'Servers · Git', t:'Releasing to production safely', s:'Test on a database copy, back up before changing data, and a fixed release order.',
        p:'Five companies use Odoo all day. Updating a module at the wrong moment locked the customer table for a whole company, and re-installing an existing module once overwrote document-number formats.',
        b:['Every change is tested on a copy of the database first','Tables are backed up before any data fix, so it can be rolled back','Release order: one restart → the parent company first → then the others, outside working hours','Files are checked inside the production Docker container before and after release, then pushed to Git'],
-       r:['116 commits in Git from May to Dec 2026','A written procedure reused for every release']}}
+       r:['129 commits in Git from May to Dec 2026','A written procedure reused for every release']}}
 ];
 
 /* ---------- n8n workflows ---------- */
@@ -707,9 +707,9 @@ const UI = {
    lead:'พัฒนาโมดูล Odoo ให้กลุ่มบริษัท 5 บริษัท ทั้งงานเช่า ขาย บัญชี และภาษีไทย ใช้ AI ช่วยตรวจใบเสร็จและสลิป ทำ workflow บน n8n ดึงข้อมูลจากอีเมล แชท และไฟล์ลงชีท และร่วมกับทีมย้ายระบบขึ้น Odoo 18',
    cta:['ดูผลงาน','งาน n8n','ติดต่อทางอีเมล'],
    info:['กลุ่มบริษัท นภดล — 5 บริษัทในเครือ (เช่าอุปกรณ์ก่อสร้าง · ขายสินค้า · ขนส่ง)','ผลงานช่วง ก.พ. – ธ.ค. 2569'],
-   fl:['commit ใน Git','โมดูลใหม่','workflow บน n8n'],
-   stats:[['116','commit ใน Git','พ.ค.–ธ.ค. 2569 · Odoo 14 และ 18','git'],['13','โมดูลใหม่บน Odoo 14','สร้างเอง ก.ค.–ต.ค. 2569','plus'],['62','โมดูลที่ลงมือทำ','Odoo 14 54 ตัว · Odoo 18 8 ตัว','layers'],['7','workflow บน n8n','ทำงานอัตโนมัติทุกวัน','flow'],['−72%','เคสแจ้งปัญหา IT','ต่อเดือน หลังมีผู้ช่วย AI-IT','down']],
-   statNote:'นับจาก Git และระบบจริง ณ 15 ธ.ค. 2569',
+   fl:['commit ใน Git','โมดูลบน Odoo 18','workflow บน n8n'],
+   stats:[['129','commit ใน Git','พ.ค.–ธ.ค. 2569 · Odoo 14 และ 18','git'],['164','โมดูลบน Odoo 18','พอร์ตจาก 14 จำนวน 154 · เขียนใหม่ 10','layers'],['14','โมดูลใหม่บน Odoo 14/18','สร้างเอง มิ.ย.–ต.ค. 2569 · Odoo 14 13 ตัว · Odoo 18 1 ตัว','plus'],['7','workflow บน n8n','ทำงานอัตโนมัติทุกวัน','flow'],['−72%','เคสแจ้งปัญหา IT','ต่อเดือน หลังมีผู้ช่วย AI-IT','down']],
+   statNote:'นับจาก Git และระบบจริง ณ 17 ธ.ค. 2569',
    ov:['ภาพรวม','ระบบที่ดูแลในภาพเดียว','พนักงานทุกสาขาทำงานบน Odoo 14 ของ 5 บริษัท ส่วนข้อมูลที่อยู่นอก Odoo เช่น อีเมลธนาคาร แชทลูกค้า และไฟล์ภาษี เชื่อมเข้ามาด้วย n8n กดหัวข้อตรงกลางเพื่อไปดูผลงานในหมวดนั้น'],
    users:'ผู้ใช้งาน', ext:'บริการภายนอก',
    uNodes:[['พนักงานสาขาและบัญชี','เว็บ Odoo + ผู้ช่วย AI-IT'],['ผู้บริหาร','ดูตัวเลขใน Google Sheets'],['ลูกค้า','คุยผ่าน LINE OA']],
@@ -733,9 +733,9 @@ const UI = {
    lead:'I build Odoo modules for a group of five companies — rental, sales, accounting and Thai tax — use AI to check receipts and payment slips, build n8n workflows that move email, chat and file data into Sheets, and helped the team move to Odoo 18.',
    cta:['See the work','n8n work','Email me'],
    info:['Napadol Group — five companies (construction equipment rental · trading · logistics)','Work from Feb to Dec 2026'],
-   fl:['commits in Git','new modules','n8n workflows'],
-   stats:[['116','commits in Git','May–Dec 2026 · Odoo 14 and 18','git'],['13','new Odoo 14 modules','built Jul–Oct 2026','plus'],['62','modules worked on','54 on Odoo 14 · 8 on Odoo 18','layers'],['7','n8n workflows','running every day','flow'],['−72%','IT support cases','per month, after the AI-IT assistant','down']],
-   statNote:'Counted from Git and live systems on 15 Dec 2026',
+   fl:['commits in Git','modules on Odoo 18','n8n workflows'],
+   stats:[['129','commits in Git','May–Dec 2026 · Odoo 14 and 18','git'],['164','modules on Odoo 18','154 ported from 14 · 10 written new','layers'],['14','new modules on Odoo 14/18','built Jun–Oct 2026 · 13 on Odoo 14 · 1 on Odoo 18','plus'],['7','n8n workflows','running every day','flow'],['−72%','IT support cases','per month, after the AI-IT assistant','down']],
+   statNote:'Counted from Git and live systems on 17 Dec 2026',
    ov:['Overview','Everything I look after, in one picture','Branch staff work in the five companies’ Odoo 14. Data that lives outside Odoo — bank emails, customer chats, tax files — I bring in with n8n. Click a topic in the middle to jump to that work.'],
    users:'Users', ext:'External services',
    uNodes:[['Branch & accounting staff','Odoo web + AI-IT assistant'],['Management','Numbers in Google Sheets'],['Customers','Chat through LINE OA']],
@@ -786,8 +786,8 @@ function hero(){
     </div>
     <div class="photo-wrap">
       <div class="photo"><img src="profile.jpg" alt="${esc(u.name)}"></div>
-      <div class="float f1 tone-indigo"><span class="tile">${ic('git')}</span><div><b>116</b><small>${esc(u.fl[0])}</small></div></div>
-      <div class="float f2 tone-violet"><span class="tile">${ic('layers')}</span><div><b>13</b><small>${esc(u.fl[1])}</small></div></div>
+      <div class="float f1 tone-indigo"><span class="tile">${ic('git')}</span><div><b>129</b><small>${esc(u.fl[0])}</small></div></div>
+      <div class="float f2 tone-violet"><span class="tile">${ic('layers')}</span><div><b>164</b><small>${esc(u.fl[1])}</small></div></div>
       <div class="float f3 tone-pink"><span class="tile">${ic('flow')}</span><div><b>7</b><small>${esc(u.fl[2])}</small></div></div>
       <div class="info"><div>${ic('building')}<span>${esc(u.info[0])}</span></div><div>${ic('cal')}<span>${esc(u.info[1])}</span></div></div>
     </div></div>`;
