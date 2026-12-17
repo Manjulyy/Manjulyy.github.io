@@ -714,7 +714,7 @@ const UI = {
    tl:['ไทม์ไลน์','จังหวะการทำงานตลอดปี 2569','จำนวน commit รายเดือนที่ทำเองใน repo Odoo 14 และ 18 กับเหตุการณ์สำคัญ','commit รายเดือน (2569)','เหตุการณ์สำคัญ','นับเฉพาะ commit ที่ทำเอง (ไม่รวม merge) · repo ของทีมเริ่ม 11 พ.ค. 2569'],
    md:['โมดูลทั้งหมด','โมดูลที่พัฒนาและพอร์ต','Odoo 18 ทุกโมดูลที่เขียนหรือพอร์ตเอง และ Odoo 14 เฉพาะโมดูลที่สร้างเองตั้งแต่ พ.ค. 2569 · คำอธิบายดึงจากไฟล์ manifest ของแต่ละโมดูล','ค้นหาจากชื่อหรือคำอธิบาย…','ทั้งหมด','แสดง','จาก','โมดูล','ไม่พบโมดูลที่ตรงกับคำค้น','ทุกหมวด','เรียงตาม','แก้ล่าสุด','ชื่อ ก-ฮ','แสดงเพิ่ม','เฉพาะที่ทำเอง','พอร์ตจาก 14'],
    ct:['ติดต่อ','มาคุยกันได้','ยินดีพูดคุยเรื่องงาน Odoo ระบบ ERP และงานอัตโนมัติ','ส่งอีเมล'],
-   foot:['ตัวเลขนับจาก Git และระบบจริง ณ 15 ธ.ค. 2569 · ภาพหน้าจอเบลอชื่อลูกค้าและข้อมูลส่วนบุคคลแล้ว · ภาพ Odoo 18 ถ่ายจากฐานทดสอบ','© 2569 อภิสิทธิ์ ชัยสิริรุ่งเรือง'],
+   foot:['ตัวเลขนับจาก Git และระบบจริง ณ 17 ธ.ค. 2569 · ภาพหน้าจอเบลอชื่อลูกค้าและข้อมูลส่วนบุคคลแล้ว · ภาพ Odoo 18 ถ่ายจากฐานทดสอบ','© 2569 อภิสิทธิ์ ชัยสิริรุ่งเรือง'],
    mon:['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'], yr:y=>y+543},
  en:{name:'Apisit Chaisirirungruang', first:'Apisit', last:'Chaisirirungruang', role:'Odoo Developer · ERP & Automation',
    nav:[['overview','Overview'],['work','Work'],['n8n','Projects'],['approach','Approach'],['skills','Skills'],['timeline','Timeline'],['modules','Modules'],['contact','Contact']],
@@ -740,7 +740,7 @@ const UI = {
    tl:['Timeline','How 2026 went','My monthly commits in the Odoo 14 and 18 repos, with key milestones','Monthly commits (2026)','Milestones','My commits only (no merges) · the team repo starts 11 May 2026'],
    md:['All modules','Modules built and ported','Every Odoo 18 module I wrote or ported, plus the Odoo 14 modules I created since May 2026. Descriptions come straight from each module manifest, so many are in Thai.','Search by name or description…','All','Showing','of','modules','No module matches your search','All categories','Sort by','Recently updated','Name','Show more','Only mine','Ported from 14'],
    ct:['Contact','Let’s talk','Happy to talk about Odoo, ERP systems and automation work','Send an email'],
-   foot:['Numbers from Git and live systems on 15 Dec 2026 · customer and personal data blurred in screenshots · Odoo 18 shots from the test database','© 2026 Apisit Chaisirirungruang'],
+   foot:['Numbers from Git and live systems on 17 Dec 2026 · customer and personal data blurred in screenshots · Odoo 18 shots from the test database','© 2026 Apisit Chaisirirungruang'],
    mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], yr:y=>y}
 };
 
@@ -917,8 +917,7 @@ function modList(){
 function contact(){
   const u = U();
   $('contactInner').innerHTML = `<div class="contact"><img src="profile.jpg" alt="">
-    <div><div class="eyebrow"><em>08</em>${esc(u.ct[0])}</div><h2>${esc(u.ct[1])}</h2><p>${esc(u.ct[2])}</p><p><b>${esc(u.name)} · ${esc(u.role)}</b></p></div>
-    <a class="btn" href="mailto:apisit.chai.m@gmail.com">${ic('mail')} ${esc(u.ct[3])}</a></div>`;
+    <div><div class="eyebrow"><em>08</em>${esc(u.ct[0])}</div><h2>${esc(u.ct[1])}</h2><p>${esc(u.ct[2])}</p><p><b>${esc(u.name)} · ${esc(u.role)}</b></p></div></div>`;
   $('footer').innerHTML = `<span>${esc(u.foot[0])}</span><span>${esc(u.foot[1])}</span>`;
 }
 
