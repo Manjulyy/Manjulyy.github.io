@@ -882,9 +882,8 @@ function modules(){
   const seg = `<div class="seg" role="group" aria-label="Odoo" id="modSeg"></div>`;
   const sort = `<select class="select" id="modSort" aria-label="${esc(m[10])}">${[['recent', m[11]], ['name', m[12]]].map(([k, l]) =>
     `<option value="${k}"${modSort === k ? ' selected' : ''}>${esc(m[10] + ': ' + l)}</option>`).join('')}</select>`;
-  const mine = `<button type="button" class="mine-btn" id="modMine" aria-pressed="${modMine}"><i></i>${esc(m[14])} <span>${MODS.filter(x => x[4]).length}</span></button>`;
   $('modulesInner').innerHTML = `${eyebrow(7, m[0])}<h2 class="h2">${esc(m[1])}</h2><p class="sub">${esc(m[2])}</p>
-   <div class="catalog"><div class="ctrl-row"><label class="search">${ic('search')}<input id="modQ" type="search" autocomplete="off" placeholder="${esc(m[3])}" value="${esc(modQuery)}"></label>${seg}${mine}${sort}</div>
+   <div class="catalog"><div class="ctrl-row"><label class="search">${ic('search')}<input id="modQ" type="search" autocomplete="off" placeholder="${esc(m[3])}" value="${esc(modQuery)}"></label>${seg}${sort}</div>
    <div class="cat-chips" id="modCats"></div><p class="mcount" id="modCount" aria-live="polite"></p></div>
    <ul class="mods" id="modList"></ul><div class="more-wrap" id="modMore"></div>`;
   $('modQ').addEventListener('input', e => { modQuery = e.target.value; modLimit = 20; modList(); });
@@ -980,8 +979,6 @@ document.addEventListener('click', e => {
   if (f){ modFilter = f.dataset.mf; modLimit = 20; modCats(); modList(); }
   const mv = e.target.closest('[data-mv]');
   if (mv){ modVer = mv.dataset.mv; modLimit = 20; modCats(); modList(); }
-  const mn = e.target.closest('#modMine');
-  if (mn){ modMine = !modMine; modLimit = 20; mn.setAttribute('aria-pressed', modMine); modCats(); modList(); }
   if (e.target.closest('[data-mm]')){ modLimit += 20; modList(); }
 });
 
