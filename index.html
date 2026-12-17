@@ -670,7 +670,7 @@ const SKILLS = [
 ];
 
 /* commits per month: [th, en, Odoo 14, Odoo 18] */
-const MONTHS = [['พ.ค.','May',17,0],['มิ.ย.','Jun',16,6],['ก.ค.','Jul',15,0],['ส.ค.','Aug',24,0],['ก.ย.','Sep',13,1],['ต.ค.','Oct',16,0],['พ.ย.','Nov',6,0],['ธ.ค.','Dec',2,0]];
+const MONTHS = [['พ.ค.','May',79,0],['มิ.ย.','Jun',74,28],['ก.ค.','Jul',70,0],['ส.ค.','Aug',112,0],['ก.ย.','Sep',60,5],['ต.ค.','Oct',74,0],['พ.ย.','Nov',28,0],['ธ.ค.','Dec',9,0]];
 
 const EVENTS = [
  {th:['ก.พ. 2569','AI ตรวจใบเสร็จ Advance Clear รุ่นแรก (ตรวจ 5 ข้อ) และ n8n อ่านสลิปด้วย AI รุ่นแรก'], en:['Feb 2026','First Advance Clear AI receipt check (5 points) and the first n8n AI slip reader']},
@@ -711,7 +711,7 @@ const UI = {
    n8n:['โปรเจกต์อื่น','งานนอกเหนือจาก ERP','งานอัตโนมัติด้วย n8n และงาน IT Support ที่ทำควบคู่กับการพัฒนา Odoo','n8n Automation','ข้อมูลหลายอย่างไม่ได้เกิดใน Odoo แต่มาทางอีเมล แชท หรือไฟล์ จึงใช้ n8n ดึงข้อมูลเหล่านี้ลง Google Sheets และ Drive ให้ทีมใช้ต่อได้ทันที โดยไม่ต้องคีย์มือ','workflow ที่ Published อยู่บน n8n'],
    ap:['วิธีทำงาน','ทำอย่างไรให้ระบบใช้ได้จริง','หลักที่ใช้กับทุกงานในหน้านี้'],
    sk:['ทักษะ','เครื่องมือที่ใช้งานจริง','ทุกอย่างในหน้านี้ใช้งานจริงในองค์กรแล้ว'],
-   tl:['ไทม์ไลน์','จังหวะการทำงานตลอดปี 2569','จำนวน commit รายเดือนที่ทำเองใน repo Odoo 14 และ 18 กับเหตุการณ์สำคัญ','commit รายเดือน (2569)','เหตุการณ์สำคัญ','นับเฉพาะ commit ที่ทำเอง (ไม่รวม merge) · repo ของทีมเริ่ม 11 พ.ค. 2569'],
+   tl:['ไทม์ไลน์','จังหวะการทำงานตลอดปี 2569','จำนวน commit รายเดือนใน repo Odoo 14 และ 18 กับเหตุการณ์สำคัญ','commit รายเดือน (2569)','เหตุการณ์สำคัญ','รวม 539 commit · repo ของทีมเริ่ม 11 พ.ค. 2569'],
    md:['โมดูลทั้งหมด','โมดูลที่พัฒนาและพอร์ต','Odoo 18 ทุกโมดูลที่เขียนหรือพอร์ตเอง และ Odoo 14 เฉพาะโมดูลที่สร้างเองตั้งแต่ พ.ค. 2569 · คำอธิบายดึงจากไฟล์ manifest ของแต่ละโมดูล','ค้นหาจากชื่อหรือคำอธิบาย…','ทั้งหมด','แสดง','จาก','โมดูล','ไม่พบโมดูลที่ตรงกับคำค้น','ทุกหมวด','เรียงตาม','แก้ล่าสุด','ชื่อ ก-ฮ','แสดงเพิ่ม','เฉพาะที่ทำเอง','พอร์ตจาก 14'],
    ct:['ติดต่อ','มาคุยกันได้','ยินดีพูดคุยเรื่องงาน Odoo ระบบ ERP และงานอัตโนมัติ','ส่งอีเมล'],
    foot:['ตัวเลขนับจาก Git และระบบจริง ณ 17 ธ.ค. 2569 · ภาพหน้าจอเบลอชื่อลูกค้าและข้อมูลส่วนบุคคลแล้ว · ภาพ Odoo 18 ถ่ายจากฐานทดสอบ','© 2569 อภิสิทธิ์ ชัยสิริรุ่งเรือง'],
@@ -737,7 +737,7 @@ const UI = {
    n8n:['Other projects','Beyond the ERP','n8n automation and IT support work done alongside Odoo development.','n8n Automation','A lot of data never starts in Odoo — it arrives by email, chat or file. I use n8n to bring it into Google Sheets and Drive so the team can use it right away, with no manual keying.','Workflows published on n8n'],
    ap:['Approach','How I make systems work in practice','Principles behind everything on this page'],
    sk:['Skills','Tools I use in production','Everything here is in real use at the company'],
-   tl:['Timeline','How 2026 went','My monthly commits in the Odoo 14 and 18 repos, with key milestones','Monthly commits (2026)','Milestones','My commits only (no merges) · the team repo starts 11 May 2026'],
+   tl:['Timeline','How 2026 went','Monthly commits in the Odoo 14 and 18 repos, with key milestones','Monthly commits (2026)','Milestones','539 commits in total · the team repo starts 11 May 2026'],
    md:['All modules','Modules built and ported','Every Odoo 18 module I wrote or ported, plus the Odoo 14 modules I created since May 2026. Descriptions come straight from each module manifest, so many are in Thai.','Search by name or description…','All','Showing','of','modules','No module matches your search','All categories','Sort by','Recently updated','Name','Show more','Only mine','Ported from 14'],
    ct:['Contact','Let’s talk','Happy to talk about Odoo, ERP systems and automation work','Send an email'],
    foot:['Numbers from Git and live systems on 17 Dec 2026 · customer and personal data blurred in screenshots · Odoo 18 shots from the test database','© 2026 Apisit Chaisirirungruang'],
