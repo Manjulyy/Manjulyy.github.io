@@ -406,6 +406,7 @@ const I = {
  flow:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/>',
  down:'<path d="m22 17-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/>',
  refresh:'<path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/>',
+ truck:'<path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>',
  box:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
  receipt:'<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
  printer:'<path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',
@@ -444,9 +445,10 @@ const S = (f, k, w, h, th, en) => ({f, k, ar:(w/h).toFixed(3), th, en});
 const G = [
  { id:'g-mig',   tone:'indigo',  icon:'refresh', th:{t:'ย้ายระบบ Odoo 14 → 18', d:'โครงการหลักของทีม IT ที่ครอบทุกระบบด้านล่าง'}, en:{t:'Odoo 14 → 18 migration', d:'The IT team’s main project, covering every system below.'} },
  { id:'g-sales', tone:'rose',    icon:'box',     th:{t:'ขายและเช่า', d:'ธุรกิจหลักคือเช่าอุปกรณ์ก่อสร้าง ตั้งแต่ข้อมูลลูกค้าจนคืนเงินประกัน'}, en:{t:'Sales & rental', d:'The core business is construction equipment rental, from customer data to deposit refund.'} },
+ { id:'g-log',   tone:'sky',     icon:'truck',   th:{t:'ขนส่ง', d:'ส่งของและรับคืนอุปกรณ์เช่าทุกวัน: จองรถ ติดตาม GPS และรายงาน'}, en:{t:'Logistics', d:'Daily deliveries and pick-ups: truck booking, GPS tracking and reports'} },
  { id:'g-acc',   tone:'amber',   icon:'receipt', th:{t:'บัญชีและภาษี', d:'กฎภาษีไทยที่ Odoo มาตรฐานไม่มี และ AI ที่ช่วยตรวจเอกสารบัญชี'}, en:{t:'Accounting & tax', d:'Thai tax rules standard Odoo lacks, and AI that checks accounting documents.'} },
  { id:'g-docs',  tone:'emerald', icon:'printer', th:{t:'เอกสารและการพิมพ์', d:'แบบฟอร์มที่ต้องตรงกับกระดาษเดิมของบริษัท และสั่งพิมพ์ข้ามสาขา'}, en:{t:'Forms & printing', d:'Forms that must match the company’s paper documents, and printing across branches.'} },
- { id:'g-plat',  tone:'sky',     icon:'spark',   th:{t:'AI ข้อมูล และการขึ้นระบบ', d:'ผู้ช่วย AI สำหรับพนักงาน ข้อมูลสำหรับผู้บริหาร และการขึ้นระบบจริงอย่างปลอดภัย'}, en:{t:'AI, data & releases', d:'An AI assistant for staff, data for management, and safe production releases.'} }
+ { id:'g-plat',  tone:'slate',     icon:'spark',   th:{t:'AI ข้อมูล และการขึ้นระบบ', d:'ผู้ช่วย AI สำหรับพนักงาน ข้อมูลสำหรับผู้บริหาร และการขึ้นระบบจริงอย่างปลอดภัย'}, en:{t:'AI, data & releases', d:'An AI assistant for staff, data for management, and safe production releases.'} }
 ];
 
 const P = [
@@ -478,6 +480,19 @@ const P = [
        b:['Cumulative deposits along the order chain, with warnings for negative balances or the wrong customer, plus a menu that flags over-withdrawn deposits','Daily rent shown to 4 decimals across 7 rental reports, with totals computed from the tax-inclusive amount so VAT does not drift','13-digit tax ID enforced, and Convert to Order blocked while customer data is incomplete','Zero delivery fees, or fees under 30%, need approval before the order is confirmed','A per-field customer change log (old → new) visible only to chosen groups'],
        r:['These rules run on the group’s live systems','Users see the reason the moment they save, instead of accounting finding it at month-end']}},
 
+ { id:'transport', g:'g-log', icon:'truck', team:true, v:[18], tools:['Python','GPS API','Dashboard'],
+   imgs:[S('shot-o18-booking.jpg','Odoo 18',1523,784,'รายการจองคิวรถ: เที่ยวไป-กลับ ประเภทการจัดส่ง สาขา (เบลอชื่อลูกค้า ที่อยู่ และทะเบียนรถ)','Vehicle bookings: round trips, delivery type, branch (customers, addresses and plates blurred)'),
+         S('shot-o18-gps.jpg','Odoo 18',1523,784,'GPS ติดตามรถ: สถานะ ความเร็ว เลขไมล์ เครื่องยนต์ (เบลอทะเบียนและพิกัด)','GPS tracking: status, speed, mileage, engine (plates and coordinates blurred)'),
+         S('shot-o18-transport-dashboard.jpg','Odoo 18',1523,784,'แดชบอร์ดรายได้/เที่ยววิ่ง/การจอง (เบลอยอดเงินและชื่อคนขับ)','Revenue / trips / bookings dashboard (amounts and driver names blurred)')],
+   stat:{n:'4,736', th:'รายการจองคิวรถในระบบ', en:'vehicle bookings in the system'},
+   th:{e:'ขนส่ง · ทุกสาขา', t:'ระบบขนส่งบน Odoo 18: จองคิวรถ ติดตาม GPS และรายงาน', s:'',
+       p:'งานส่งของและรับคืนอุปกรณ์เช่าเกิดทุกวันจากหลายสาขา ต้องรู้ว่ารถคันไหนวิ่งงานไหน อยู่ที่ไหน และคิดค่าเที่ยวคนขับให้ถูก',
+       b:['จองคิวรถจากใบสั่งขายหรือใบโอนสินค้า ระบุเที่ยวไป-กลับ ประเภทการจัดส่ง และใบรับคืนสินค้าเช่า','เชื่อม GPS ติดตามรถ: สถานะจอด/วิ่ง ความเร็ว เลขไมล์ และเครื่องยนต์ของรถทุกคัน','แอปคนขับรับงาน ส่งตำแหน่ง ปิดงานพร้อมหลักฐาน และตรวจสภาพรถประจำวัน','แดชบอร์ดรายงานรถ/คนขับ รายได้/เที่ยววิ่ง และค่าใช้จ่าย/งานซ่อม','ซิงก์ข้อมูลขนส่งจาก Odoo 14 ระหว่างช่วงใช้งานคู่ขนาน'],
+       r:['รายการจองคิวรถ 4,736 รายการ และรถติด GPS 23 คัน (ณ 8 ธ.ค. 2569)','ค่าเที่ยวคนขับจากงานที่ปิดแล้วไหลเข้าเงินเดือนอัตโนมัติ']},
+   en:{e:'Logistics · every branch', t:'Logistics on Odoo 18: vehicle booking, GPS tracking and reports', s:'',
+       p:'Deliveries and rental returns happen every day across branches. We needed to know which truck runs which job, where it is, and to pay drivers correctly.',
+       b:['Book vehicles from sales orders or stock transfers, with round-trip status, delivery type and rental return slips','GPS tracking for every truck: parked/moving, speed, mileage and engine status','Driver app to take jobs, share location, close jobs with proof and run daily vehicle checks','Dashboards for vehicles/drivers, revenue/trips, and expenses/repairs','Logistics data synced from Odoo 14 during the parallel run'],
+       r:['4,736 vehicle bookings and 23 GPS-tracked trucks (as of 8 Dec 2026)','Trip pay from closed jobs flows into payroll automatically']}},
  { id:'receipt', g:'g-acc', icon:'spark', v:[14,18], tools:['Python','Gemini 2.5 Flash'],
    imgs:[S('shot-receipt-2.png','Odoo 14',1600,913,'ผลตรวจ AI: แยกใบเสร็จและสลิป แล้วเทียบยอดกับรายการในเอกสาร','AI result: receipts and slips sorted, then checked against the document lines'),
          S('shot-receipt.png','Odoo 14',972,946,'รุ่นแรก (ก.พ. 2569) ตรวจ 5 ข้อ','First version (Feb 2026) with 5 checks')],
@@ -810,7 +825,7 @@ function projHtml(p, tone){
   const vers = vs.map(v => `<span class="chip"><i class="dot o${v}"></i>Odoo ${v}</span>`).join('');
   return `<article class="proj tone-${tone}" id="${p.id}">
     <div class="ph"><span class="tile">${ic(p.icon)}</span>
-      <div><div class="eye">${esc(d.e)}${p.team ? `<span class="badge-team">${ic('users')}${esc(u.team)}</span>` : ''}</div><h3>${esc(d.t)}</h3><p class="lede">${esc(d.s)}</p></div>
+      <div><div class="eye">${esc(d.e)}${p.team ? `<span class="badge-team">${ic('users')}${esc(u.team)}</span>` : ''}</div><h3>${esc(d.t)}</h3>${d.s ? `<p class="lede">${esc(d.s)}</p>` : ""}</div>
       ${p.stat ? `<div class="pstat"><b>${p.stat.n}</b><span>${esc(p.stat[L()])}</span></div>` : ''}
     </div>
     <div class="chips">${vers}${p.tools.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>
