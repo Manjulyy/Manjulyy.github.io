@@ -449,7 +449,7 @@ const G = [
  { id:'g-log',   tone:'sky',     icon:'truck',   th:{t:'ขนส่ง', d:'ส่งของและรับคืนอุปกรณ์เช่าทุกวัน: จองรถ ติดตาม GPS และรายงาน'}, en:{t:'Logistics', d:'Daily deliveries and pick-ups: truck booking, GPS tracking and reports'} },
  { id:'g-acc',   tone:'amber',   icon:'receipt', th:{t:'บัญชีและภาษี', d:'กฎภาษีไทยที่ Odoo มาตรฐานไม่มี และ AI ที่ช่วยตรวจเอกสารบัญชี'}, en:{t:'Accounting & tax', d:'Thai tax rules standard Odoo lacks, and AI that checks accounting documents.'} },
  { id:'g-docs',  tone:'emerald', icon:'printer', th:{t:'เอกสารและการพิมพ์', d:'แบบฟอร์มที่ต้องตรงกับกระดาษเดิมของบริษัท และสั่งพิมพ์ข้ามสาขา'}, en:{t:'Forms & printing', d:'Forms that must match the company’s paper documents, and printing across branches.'} },
- { id:'g-plat',  tone:'slate',     icon:'spark',   th:{t:'AI ข้อมูล และการขึ้นระบบ', d:'ผู้ช่วย AI สำหรับพนักงาน ข้อมูลสำหรับผู้บริหาร และการขึ้นระบบจริงอย่างปลอดภัย'}, en:{t:'AI, data & releases', d:'An AI assistant for staff, data for management, and safe production releases.'} }
+ { id:'g-plat',  tone:'slate',     icon:'spark',   th:{t:'AI และข้อมูล', d:'ผู้ช่วย AI สำหรับพนักงาน และข้อมูลสำหรับผู้บริหาร'}, en:{t:'AI & data', d:'An AI assistant for staff and data for management.'} }
 ];
 
 const P = [
@@ -471,15 +471,15 @@ const P = [
    flow:{th:['ใบเสนอราคา + ผู้อนุมัติ','ใบสั่งเช่า + เงินประกัน','ตัดสต๊อก + จองรถส่ง','ระหว่างเช่า: ใกล้ครบ / เกินกำหนด','รับคืน: ครบ / หาย / ชำรุด','แจ้งหนี้ส่วนต่าง + รับชำระ','คืนเงินประกัน → ปิดบิล'],
          en:['Quotation + approver','Rental order + deposit','Stock out + truck booking','In rent: nearly due / overdue','Return: complete / lost / damaged','Bill the difference + collect','Refund deposit → close']}, tools:['Python','PostgreSQL','QWeb'],
    imgs:[S('shot-rental-so.png','Odoo 18',1440,876,'ใบเช่าบน Odoo 18 ฐานทดสอบ (เบลอชื่อลูกค้า)','A rental order on the Odoo 18 test database (customer blurred)')],
-   stat:{n:'30%', th:'เกณฑ์ค่าขนส่งที่ต้องขออนุมัติ', en:'delivery-fee threshold for approval'},
+   stat:{n:'3,000+', th:'ใบเช่าต่อเดือน (พ.ย. 2569)', en:'rental orders a month (Nov 2026)'},
    th:{e:'เช่า · ขาย · ลูกค้า', t:'ระบบเช่า: เงินประกัน ราคาเช่า และด่านตรวจก่อนยืนยัน', s:'กฎของธุรกิจเช่าที่ Odoo มาตรฐานไม่มี ตั้งแต่ข้อมูลลูกค้าจนถึงการคืนเงินประกัน',
        p:'ใบเช่าหนึ่งสายมีเอกสารต่อกันหลายใบ เงินประกันต้องเดินตามสายใบสั่งขาย ราคาเช่ารายวันปัดเศษแล้ว VAT คลาด และถ้าข้อมูลลูกค้าไม่ครบ ใบกำกับภาษีจะผิดตั้งแต่ต้น',
        b:['ค่าประกันสะสมตามสายใบสั่งขาย เตือนเมื่อยอดติดลบหรือเลือกชื่อลูกค้าผิด และเมนูตรวจการเบิกเงินประกันเกินยอดที่รับ','ค่าเช่าต่อวันแสดง 4 ตำแหน่งในรายงานเช่า 7 แบบ และคิดยอดรวมจากยอดรวมภาษี กัน VAT คลาด','บังคับเลขผู้เสียภาษี 13 หลัก และล็อกปุ่ม Convert to Order เมื่อข้อมูลลูกค้าไม่ครบ','ค่าขนส่งที่เป็น 0 หรือต่ำกว่า 30% ต้องอนุมัติก่อนยืนยันใบขาย','เก็บประวัติแก้ไขข้อมูลลูกค้ารายช่อง ค่าเดิม → ค่าใหม่ เห็นเฉพาะกลุ่มที่กำหนด'],
-       r:['กฎเหล่านี้ทำงานบนระบบจริงของบริษัทในเครือ','ผู้ใช้เห็นเหตุผลทันทีตอนบันทึก แทนที่ฝ่ายบัญชีจะมาเจอตอนปิดงวด']},
+       r:['สถานะการเช่าเปลี่ยนเองตามวันที่และการชำระเงิน: ทำราคา → อยู่ระหว่างการเช่า → ใกล้ครบกำหนด → ครบกำหนด → เกินกำหนด → ปิดบิล','ราคาเช่าบน Odoo 18 ตรงกับ Odoo 14 ทุกบรรทัด และรายการราคาแยกบริษัท/สาขาตรงกันครบ','ทดสอบครบวงจรบน Odoo 18 แล้ว ตั้งแต่ใบเสนอราคาจนถึงคืนเงินประกัน']},
    en:{e:'Rental · sales · customers', t:'Rental: deposits, rental pricing and checks before confirming', s:'Rental-business rules standard Odoo lacks, from customer data to deposit refunds.',
        p:'One rental chain links many documents. Deposits must follow the sales-order chain, rounded daily rates made VAT drift, and missing customer data produced wrong tax invoices from the start.',
        b:['Cumulative deposits along the order chain, with warnings for negative balances or the wrong customer, plus a menu that flags over-withdrawn deposits','Daily rent shown to 4 decimals across 7 rental reports, with totals computed from the tax-inclusive amount so VAT does not drift','13-digit tax ID enforced, and Convert to Order blocked while customer data is incomplete','Zero delivery fees, or fees under 30%, need approval before the order is confirmed','A per-field customer change log (old → new) visible only to chosen groups'],
-       r:['These rules run on the group’s live systems','Users see the reason the moment they save, instead of accounting finding it at month-end']}},
+       r:['Rental status moves by itself with dates and payments: pricing → in rent → nearly due → due → overdue → closed','Rental prices on Odoo 18 match Odoo 14 on every line, and pricelists per company/branch match in full','Tested end to end on Odoo 18, from quotation to deposit refund']}},
 
  { id:'transport', g:'g-log', icon:'truck', team:true, v:[18], tools:['Python','GPS API','Dashboard'],
    imgs:[S('shot-o18-booking.jpg','Odoo 18',1523,784,'รายการจองคิวรถ: เที่ยวไป-กลับ ประเภทการจัดส่ง สาขา (เบลอชื่อลูกค้า ที่อยู่ และทะเบียนรถ)','Vehicle bookings: round trips, delivery type, branch (customers, addresses and plates blurred)'),
@@ -580,17 +580,6 @@ const P = [
        b:['Scheduled SQL in Connect Spreadsheet pushes data to the sheets','Trial balance across five databases and AR/AP aging (found and fixed an SQL bug in the old module)','Sales bills to the PSO sheet, and debit notes (extra rent, loss and damage charges)','Purchase/sales tax to the VAT-return tab, and payments from five companies to the daily reconciliation sheet'],
        r:['All five companies’ numbers live in the sheets the team already uses','Current without re-keying']}},
 
- { id:'devops', g:'g-plat', icon:'server', v:[14], tools:['Docker','Linux','Git','PostgreSQL'],
-   imgs:[S('shot-devops.png','Terminal',1457,496,'ตรวจไฟล์ในคอนเทนเนอร์ Docker ของเซิร์ฟเวอร์จริงก่อนและหลังขึ้นระบบ','Checking files inside the production Docker container before and after a release')],
-   stat:{n:'129', th:'commit ใน Git (พ.ค.–ธ.ค. 2569)', en:'commits in Git (May–Dec 2026)'},
-   th:{e:'เซิร์ฟเวอร์ · Git', t:'ขึ้นระบบจริงอย่างปลอดภัย', s:'ทดสอบบนสำเนาฐานข้อมูล สำรองก่อนแก้ และมีลำดับการขึ้นระบบที่ชัดเจน',
-       p:'Odoo ของ 5 บริษัทใช้งานพร้อมกันทั้งวัน การอัปเดตโมดูลผิดจังหวะทำให้ตารางลูกค้าถูกล็อกทั้งบริษัท และการติดตั้งซ้ำโมดูลที่มีอยู่แล้วเคยทับรูปแบบเลขเอกสาร',
-       b:['ทดสอบทุกการแก้บนสำเนาฐานข้อมูลก่อน','สำรองตารางก่อนแก้ข้อมูลจริงทุกครั้ง เพื่อย้อนกลับได้','ลำดับขึ้นระบบ: รีสตาร์ท 1 ครั้ง → อัปเดตบริษัทแม่ก่อน → ค่อยบริษัทอื่น และอัปเดตนอกเวลางาน','ตรวจไฟล์ในคอนเทนเนอร์ Docker ของเซิร์ฟเวอร์จริงก่อนและหลังขึ้น แล้วดันโค้ดเข้า Git'],
-       r:['129 commit ใน Git ช่วง พ.ค.–ธ.ค. 2569','ขั้นตอนที่จดไว้ใช้ซ้ำได้ทุกครั้งที่ขึ้นระบบ']},
-   en:{e:'Servers · Git', t:'Releasing to production safely', s:'Test on a database copy, back up before changing data, and a fixed release order.',
-       p:'Five companies use Odoo all day. Updating a module at the wrong moment locked the customer table for a whole company, and re-installing an existing module once overwrote document-number formats.',
-       b:['Every change is tested on a copy of the database first','Tables are backed up before any data fix, so it can be rolled back','Release order: one restart → the parent company first → then the others, outside working hours','Files are checked inside the production Docker container before and after release, then pushed to Git'],
-       r:['129 commits in Git from May to Dec 2026','A written procedure reused for every release']}}
 ];
 
 /* ---------- n8n workflows ---------- */
@@ -717,7 +706,7 @@ const UI = {
    core:['Odoo 18 · ฐานเดียว 5 บริษัท','ระบบที่ใช้งานจริง พร้อมโมดูลที่พัฒนาเพิ่ม'],
    tiles:[['เช่า & ขาย','#g-sales'],['ขนส่ง & คลัง','#g-log'],['บัญชี & ภาษีไทย','#g-acc'],['รายงาน QWeb + Jasper','#g-docs'],['AI ตรวจเอกสาร','#receipt'],['ผู้ช่วย AI-IT','#ai-it'],['ข้อมูลลงชีท','#sheets'],['ย้ายระบบ 14 → 18','#migration']],
    flow:['Odoo 14 · 5 ฐานข้อมูล','พอร์ตโมดูลและข้อมูล (งานทีม)','Odoo 18 · ฐานเดียว'],
-   work:['ผลงาน','ผลงานแยกตามระบบงาน','จัดเป็น 5 หมวดตามระบบที่บริษัทใช้จริง แต่ละงานบอกโจทย์และผลลัพธ์ กด “ดูสิ่งที่ทำ” เพื่ออ่านรายละเอียด ภาพทั้งหมดเป็นภาพหน้าจอจริง เบลอชื่อลูกค้าและข้อมูลส่วนบุคคลแล้ว กดที่ภาพเพื่อขยาย'],
+   work:['ผลงาน','ผลงานแยกตามระบบงาน','จัดเป็น 6 หมวดตามระบบที่บริษัทใช้จริง แต่ละงานบอกโจทย์และผลลัพธ์ กด “ดูสิ่งที่ทำ” เพื่ออ่านรายละเอียด ภาพทั้งหมดเป็นภาพหน้าจอจริง เบลอชื่อลูกค้าและข้อมูลส่วนบุคคลแล้ว กดที่ภาพเพื่อขยาย'],
    catOf:'หมวด', jobs:'งาน', prob:'โจทย์', res:'ผลลัพธ์', flowT:'เส้นทางของใบเช่า 1 ใบในระบบ', more:'ดูสิ่งที่ทำและรายละเอียด', shots:'ภาพหน้าจอ', team:'งานทีม',
    n8n:['โปรเจกต์อื่น','งานนอกเหนือจาก ERP','งานอัตโนมัติด้วย n8n และงาน IT Support ที่ทำควบคู่กับการพัฒนา Odoo','n8n Automation','ข้อมูลหลายอย่างไม่ได้เกิดใน Odoo แต่มาทางอีเมล แชท หรือไฟล์ จึงใช้ n8n ดึงข้อมูลเหล่านี้ลง Google Sheets และ Drive ให้ทีมใช้ต่อได้ทันที โดยไม่ต้องคีย์มือ','workflow ที่ Published อยู่บน n8n'],
    ap:['วิธีทำงาน','ทำอย่างไรให้ระบบใช้ได้จริง','หลักที่ใช้กับทุกงานในหน้านี้'],
@@ -743,7 +732,7 @@ const UI = {
    core:['Odoo 18 · one database, 5 companies','The live system I build modules for'],
    tiles:[['Rental & sales','#g-sales'],['Logistics & inventory','#g-log'],['Accounting & Thai tax','#g-acc'],['QWeb + Jasper reports','#g-docs'],['AI document checks','#receipt'],['AI-IT assistant','#ai-it'],['Data to Sheets','#sheets'],['Migration 14 → 18','#migration']],
    flow:['Odoo 14 · 5 databases','Modules and data ported (team)','Odoo 18 · one database'],
-   work:['Work','Work by business area','Five areas the company actually runs on. Each piece states the problem and the result; open “What I built” for details. Every image is a real screenshot with customer and personal data blurred — click to enlarge.'],
+   work:['Work','Work by business area','Six areas the company actually runs on. Each piece states the problem and the result; open “What I built” for details. Every image is a real screenshot with customer and personal data blurred — click to enlarge.'],
    catOf:'Area', jobs:'items', prob:'Problem', res:'Result', flowT:'The life of one rental order', more:'What I built and details', shots:'screenshots', team:'Team',
    n8n:['Other projects','Beyond the ERP','n8n automation and IT support work done alongside Odoo development.','n8n Automation','A lot of data never starts in Odoo — it arrives by email, chat or file. I use n8n to bring it into Google Sheets and Drive so the team can use it right away, with no manual keying.','Workflows published on n8n'],
    ap:['Approach','How I make systems work in practice','Principles behind everything on this page'],
