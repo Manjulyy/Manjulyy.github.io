@@ -652,11 +652,11 @@ const N = [
 ];
 
 const STEPS = [
- {tone:'indigo', icon:'chart', th:['เริ่มจากข้อมูลจริง','ก่อนออกแบบผู้ช่วย AI-IT วิเคราะห์แชทแจ้งปัญหา 22,938 ข้อความ เพื่อดูว่าปัญหาไหนเกิดบ่อยที่สุด'], en:['Start from real data','Before designing AI-IT I analysed 22,938 support messages to see which problems happened most.']},
- {tone:'cyan', icon:'shield', th:['ทดสอบบนสำเนาก่อน','ทุกโมดูลทดสอบบนสำเนาฐานข้อมูลจริง แล้วค่อยขึ้นระบบตามลำดับบริษัท'], en:['Test on a copy first','Every module is tested on a copy of the real database, then released company by company.']},
- {tone:'emerald', icon:'db', th:['สำรองก่อนแก้','แก้ข้อมูลจริงเมื่อไหร่ สำรองตารางไว้ก่อนเสมอ เพื่อย้อนกลับได้ทันที'], en:['Back up before fixing','Before touching live data, the tables are backed up so any change can be rolled back.']},
- {tone:'amber', icon:'users', th:['เขียนให้คนหน้างานเข้าใจ','ตัวเลือกในระบบใช้ภาษาคน และแสดงค่าเดิม → ค่าใหม่ของเอกสารจริงก่อนยืนยัน'], en:['Write for the people using it','Choices use plain language and show the real document’s old → new values before confirming.']},
- {tone:'violet', icon:'spark', th:['AI อ่าน กฎตัดสิน','AI ช่วยอ่านเอกสาร แต่ผ่าน/ไม่ผ่านใช้กฎในโค้ดที่ตรวจสอบได้ เอกสารที่ต้องตรวจยืนยันไม่ได้จนกว่าจะผ่าน'], en:['AI reads, rules decide','AI helps read documents, but pass/fail comes from rules in code; checked documents cannot be posted until they pass.']}
+ {tone:'indigo', icon:'chat', th:['เริ่มจากคนใช้งานจริง','คุยกับฝ่ายบัญชี HR ขนส่ง และสาขา แล้วสรุปโจทย์เป็นขั้นตอนที่ตรวจได้ก่อนลงมือเขียน'], en:['Start with the people who use it','Talk to accounting, HR, logistics and branch staff, then turn the request into steps that can be checked before writing code.']},
+ {tone:'cyan', icon:'layers', th:['ทดสอบก่อนขึ้นจริงทุกครั้ง','ขึ้นฐานสาธิต → ฐานทดสอบ → ฐานจริง และสำรองข้อมูลก่อนแก้ระบบทุกครั้ง'], en:['Test before every release','Demo database → test database → production, with a backup before every change.']},
+ {tone:'emerald', icon:'check', th:['เทียบกับข้อมูลจริง','เทียบผลกับระบบเดิมระดับสตางค์ เช่น เงินเดือนและราคาเช่า ก่อนให้ผู้ใช้เปิดใช้'], en:['Prove it against real data','Compare results with the old system to the satang — payroll, rental prices — before users switch over.']},
+ {tone:'amber', icon:'file', th:['ทำเอกสารให้คนใช้ต่อได้','คู่มือผู้ใช้ คู่มือติดตั้งสำหรับสาขา และเอกสารสรุปเป็นภาษาธุรกิจสำหรับผู้บริหาร'], en:['Document it so others can run it','User guides, branch installation manuals and business-language summaries for management.']},
+ {tone:'violet', icon:'spark', th:['ใช้ AI แบบมีขั้นตอนตรวจ','AI ช่วยอ่านเอกสารและสรุปผล แต่การตัดสินใช้กฎที่ตรวจสอบได้ และระบบไม่ปล่อยผ่านเมื่อ AI ใช้งานไม่ได้'], en:['Use AI with checks in place','AI reads documents and summarises, but decisions come from auditable rules, and nothing passes silently when AI is unavailable.']}
 ];
 
 const SKILLS = [
