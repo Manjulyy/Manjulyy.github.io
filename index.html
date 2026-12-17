@@ -190,6 +190,13 @@ h1,h2,h3,h4{font-family:var(--display);margin:0;line-height:1.25;letter-spacing:
 .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:22px}
 .pgrid h4{font-size:15.5px;margin-bottom:8px;display:flex;gap:8px;align-items:center}
 .pgrid p{margin:0;color:var(--ink-2)}
+.flow-wrap{margin-top:24px}.flow .nw{white-space:nowrap}.flow-wrap h4{font-size:15.5px;margin-bottom:12px}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}
+.flow li{position:relative;padding:12px 12px 14px;border-radius:14px;font-size:14px;line-height:1.5;color:var(--ink-2);background:color-mix(in srgb,var(--tone) 6%,var(--surface));border:1px solid color-mix(in srgb,var(--tone) 22%,var(--line))}
+.flow li b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;margin-bottom:8px;color:#fff;font-size:13px;background:linear-gradient(135deg,var(--tone),var(--tone-2))}
+.flow li:not(:last-child)::after{content:"";position:absolute;top:24px;right:-11px;width:10px;height:2px;background:var(--tone);opacity:.7}
+@media (max-width:1000px){.flow{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr))}.flow li::after{display:none}}
+@media (max-width:620px){.flow{grid-template-columns:1fr;gap:8px}.flow li{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;padding:8px 12px}.flow li b{margin-bottom:0}}
 .resbox{padding:18px 20px;border-radius:16px;background:color-mix(in srgb,var(--tone) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--tone) 30%,var(--line))}
 .resbox ul,.build{margin:0;padding:0;list-style:none}
 .resbox li,.build li{position:relative;padding-left:22px;margin:6px 0;color:var(--ink-2)}
@@ -457,7 +464,9 @@ const P = [
        b:['Ported modules from Odoo 14 to 18 and reworked the views for the new version (with the team)','A branch switcher in the navbar, with branches scoped per company','Allowed dashes in account codes, as in Odoo 14, so the old chart of accounts could be imported','Ported the Advance Clear AI receipt check to Odoo 18','Fixed cross-company access in branch and rental-tax lookups, and Thai text in Jasper reports'],
        r:['Odoo 18 holds all five companies in one database, with branch data picked from the navbar','Every change goes through the test database first']}},
 
- { id:'rental', g:'g-sales', icon:'box', v:[14], tools:['Python','PostgreSQL','QWeb'],
+ { id:'rental', g:'g-sales', icon:'box', v:[14,18],
+   flow:{th:['ใบเสนอราคา + ตรวจข้อมูล ลูกค้าครบ','Convert to Order (เลขผู้เสียภาษี 13 หลัก)','ค่าขนส่งต่ำกว่า 30% → รออนุมัติ','ใบสั่งเช่า + เงินประกัน สะสมตามสาย','ส่งของ + ใบกำกับการเช่า','รับคืน: ค่าเช่าส่วนเกิน / ค่าปรับ','คืนเงินประกัน → ปิดบิล'],
+         en:['Quotation + complete customer data','Convert to Order (13-digit tax ID)','Delivery fee under 30% → approval','Rental order + running deposit','Delivery + rental invoice','Return: extra rent / penalties','Refund deposit → close']}, tools:['Python','PostgreSQL','QWeb'],
    imgs:[S('shot-rental-so.png','Odoo 18',1440,876,'ใบเช่าบน Odoo 18 ฐานทดสอบ (เบลอชื่อลูกค้า)','A rental order on the Odoo 18 test database (customer blurred)')],
    stat:{n:'30%', th:'เกณฑ์ค่าขนส่งที่ต้องขออนุมัติ', en:'delivery-fee threshold for approval'},
    th:{e:'เช่า · ขาย · ลูกค้า', t:'ระบบเช่า: เงินประกัน ราคาเช่า และด่านตรวจก่อนยืนยัน', s:'กฎของธุรกิจเช่าที่ Odoo มาตรฐานไม่มี ตั้งแต่ข้อมูลลูกค้าจนถึงการคืนเงินประกัน',
@@ -625,7 +634,7 @@ const N = [
        b:['The first version had AI (Claude Vision) read each slip and write the result to the sheet','The current version pulls income and expense slips from Odoo through the API every 30 minutes','Moved from a Windows Task Scheduler job onto n8n in Nov 2026'],
        r:['Slips reach the sheet and Drive throughout the day','The backlog is filled (53 income + 132 expense records)']}},
  { id:'rdprep', tone:'teal', icon:'file', tools:['n8n','Google Sheets','RD Prep'],
-   imgs:[S('shot-rdprep.png','RD Prep',1600,849,'โปรแกรม RD Prep ของกรมสรรพากร ที่ใช้นำเข้าไฟล์จาก n8n','The Revenue Department’s RD Prep, which imports the files from n8n')],
+   imgs:[S('shot-rdprep-flow.png','n8n',1600,418,'ช่วงสร้างไฟล์ใน workflow: อ่านข้อมูลจากชีท → Build files สร้างไฟล์ txt ต่อบริษัท → Upload to Drive (วาดจาก workflow จริงบน n8n)','The file-building part of the workflow: read the sheet → Build files makes one txt per company → Upload to Drive (drawn from the real n8n workflow)')],
    stat:{n:'4', th:'แบบภาษี (ภ.ง.ด.1/3/53 · ภ.พ.30)', en:'tax forms (PND 1/3/53 · PP 30)'},
    th:{e:'n8n · ภาษี', t:'ข้อมูลภาษีรายเดือนเป็นไฟล์นำเข้า RD Prep', s:'ภ.ง.ด.1/3/53 และ ภ.พ.30 จากชีท ERP เป็นไฟล์ txt สำหรับโปรแกรมของกรมสรรพากร',
        p:'ทุกเดือนต้องคีย์ข้อมูลภาษีหัก ณ ที่จ่ายและภาษีมูลค่าเพิ่มลงโปรแกรม RD Prep ทีละรายการ ทั้งที่ข้อมูลมีอยู่ในชีทแล้ว',
@@ -693,7 +702,7 @@ const UI = {
    tiles:[['เช่าและขาย','#g-sales'],['บัญชีและภาษี','#g-acc'],['AI ตรวจเอกสาร','#receipt'],['เอกสารและการพิมพ์','#g-docs'],['ข้อมูลลงชีท','#sheets'],['ผู้ช่วย AI-IT','#ai-it']],
    flow:['Odoo 14 · 5 ฐานข้อมูล','พอร์ตโมดูลและข้อมูล (งานทีม)','Odoo 18 · ฐานเดียว'],
    work:['ผลงาน','ผลงานแยกตามระบบงาน','จัดเป็น 5 หมวดตามระบบที่บริษัทใช้จริง แต่ละงานบอกโจทย์และผลลัพธ์ กด “ดูสิ่งที่ทำ” เพื่ออ่านรายละเอียด ภาพทั้งหมดเป็นภาพหน้าจอจริง เบลอชื่อลูกค้าและข้อมูลส่วนบุคคลแล้ว กดที่ภาพเพื่อขยาย'],
-   catOf:'หมวด', jobs:'งาน', prob:'โจทย์', res:'ผลลัพธ์', more:'ดูสิ่งที่ทำและรายละเอียด', shots:'ภาพหน้าจอ', team:'งานทีม',
+   catOf:'หมวด', jobs:'งาน', prob:'โจทย์', res:'ผลลัพธ์', flowT:'เส้นทางของใบเช่า 1 ใบ และด่านที่ผมเพิ่ม', more:'ดูสิ่งที่ทำและรายละเอียด', shots:'ภาพหน้าจอ', team:'งานทีม',
    n8n:['n8n Automation','งานอัตโนมัตินอก Odoo','ข้อมูลหลายอย่างไม่ได้เกิดใน Odoo แต่มาทางอีเมล แชท หรือไฟล์ ผมใช้ n8n ดึงข้อมูลเหล่านี้ลง Google Sheets และ Drive ให้ทีมใช้ต่อได้ทันที โดยไม่ต้องคีย์มือ','workflow ที่ Published อยู่บน n8n'],
    ap:['วิธีทำงาน','ทำอย่างไรให้ระบบใช้ได้จริง','หลักที่ใช้กับทุกงานในหน้านี้'],
    sk:['ทักษะ','เครื่องมือที่ใช้งานจริง','ทุกอย่างในหน้านี้ใช้งานจริงในองค์กรแล้ว'],
@@ -719,7 +728,7 @@ const UI = {
    tiles:[['Rental & sales','#g-sales'],['Accounting & tax','#g-acc'],['AI document checks','#receipt'],['Forms & printing','#g-docs'],['Data to Sheets','#sheets'],['AI-IT assistant','#ai-it']],
    flow:['Odoo 14 · 5 databases','Modules and data ported (team)','Odoo 18 · one database'],
    work:['Work','Work by business area','Five areas the company actually runs on. Each piece states the problem and the result; open “What I built” for details. Every image is a real screenshot with customer and personal data blurred — click to enlarge.'],
-   catOf:'Area', jobs:'items', prob:'Problem', res:'Result', more:'What I built and details', shots:'screenshots', team:'Team',
+   catOf:'Area', jobs:'items', prob:'Problem', res:'Result', flowT:'The life of one rental order, and the checks I added', more:'What I built and details', shots:'screenshots', team:'Team',
    n8n:['n8n Automation','Automation outside Odoo','A lot of data never starts in Odoo — it arrives by email, chat or file. I use n8n to bring it into Google Sheets and Drive so the team can use it right away, with no manual keying.','Workflows published on n8n'],
    ap:['Approach','How I make systems work in practice','Principles behind everything on this page'],
    sk:['Skills','Tools I use in production','Everything here is in real use at the company'],
@@ -797,7 +806,8 @@ function gallery(p){
 
 function projHtml(p, tone){
   const u = U(), d = p[L()];
-  const vers = (p.v || []).map(v => `<span class="chip"><i class="dot o${v}"></i>Odoo ${v}</span>`).join('');
+  const vs = [...new Set([...(p.v || []), ...(p.imgs || []).map(im => (/^Odoo (\d+)$/.exec(im.k) || [])[1]).filter(Boolean).map(Number)])].sort((a, b) => a - b);
+  const vers = vs.map(v => `<span class="chip"><i class="dot o${v}"></i>Odoo ${v}</span>`).join('');
   return `<article class="proj tone-${tone}" id="${p.id}">
     <div class="ph"><span class="tile">${ic(p.icon)}</span>
       <div><div class="eye">${esc(d.e)}${p.team ? `<span class="badge-team">${ic('users')}${esc(u.team)}</span>` : ''}</div><h3>${esc(d.t)}</h3><p class="lede">${esc(d.s)}</p></div>
@@ -807,6 +817,7 @@ function projHtml(p, tone){
     ${d.team ? `<div class="teamnote">${ic('users')}<span>${esc(d.team)}</span></div>` : ''}
     <div class="pgrid"><div><h4>${esc(u.prob)}</h4><p>${esc(d.p)}</p></div>
       <div class="resbox"><h4>${ic('check')} ${esc(u.res)}</h4><ul>${d.r.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>
+    ${p.flow ? `<div class="flow-wrap"><h4>${esc(u.flowT)}</h4><ol class="flow">${p.flow[L()].map((x, i) => `<li><b>${i + 1}</b><span>${x.split(' ').map(w => `<span class="nw">${esc(w)}</span>`).join(' ')}</span></li>`).join('')}</ol></div>` : ''}
     ${gallery(p)}
     <details><summary>${ic('chev')} ${esc(u.more)}</summary><div class="inner"><ul class="build">${d.b.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></details>
   </article>`;
@@ -893,8 +904,8 @@ function modList(){
   rows.sort((a, b) => modSort === 'name' ? modT(a)[0].localeCompare(modT(b)[0], L()) : b[3].localeCompare(a[3]) || modT(a)[0].localeCompare(modT(b)[0], L()));
   const shown = rows.slice(0, modLimit);
   $('modCount').textContent = `${m[5]} ${shown.length} ${m[6]} ${rows.length} ${m[7]}`;
-  $('modList').innerHTML = shown.length ? shown.map(x => { const [t, d] = modT(x); return `<li class="mod${x[4] ? ' mine' : ''}"><div><p class="mod-title">${esc(t)}</p>${x[5] ? `<p class="mod-name">${x[5]}</p>` : ''}${d ? `<p class="mod-desc">${esc(d)}</p>` : ''}</div>
-    <div class="mod-meta"><span class="ver"><i class="dot o${x[0]}"></i>Odoo ${x[0]}</span>${x[4] ? `<span class="soft hl">${esc(MODKIND[x[4]][L()])}</span>` : x[1] ? `<span class="soft">${esc(m[15])}</span>` : ''}<span class="soft">${esc(MODCATS[x[2]][L()])}</span>${x[3] ? `<span class="when">${monthLabel(x[3].slice(0, 7))}</span>` : ''}</div></li>`; }).join('')
+  $('modList').innerHTML = shown.length ? shown.map(x => { const [t, d] = modT(x); return `<li class="mod${x[4] && x[4] !== 'mod' ? ' mine' : ''}"><div><p class="mod-title">${esc(t)}</p>${x[5] ? `<p class="mod-name">${x[5]}</p>` : ''}${d ? `<p class="mod-desc">${esc(d)}</p>` : ''}</div>
+    <div class="mod-meta"><span class="ver"><i class="dot o${x[0]}"></i>Odoo ${x[0]}</span>${x[4] && x[4] !== 'mod' ? `<span class="soft hl">${esc(MODKIND[x[4]][L()])}</span>` : x[1] ? `<span class="soft">${esc(m[15])}</span>` : ''}<span class="soft">${esc(MODCATS[x[2]][L()])}</span>${x[3] ? `<span class="when">${monthLabel(x[3].slice(0, 7))}</span>` : ''}</div></li>`; }).join('')
     : `<li class="empty">${esc(m[8])}</li>`;
   $('modMore').innerHTML = rows.length > shown.length ? `<button type="button" class="btn" data-mm="1">${esc(m[13])} (${rows.length - shown.length})</button>` : '';
 }
